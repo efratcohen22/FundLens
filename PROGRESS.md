@@ -18,7 +18,7 @@ Last updated December 13, 2026. Status words: **done** means built and checked, 
 | 11 Assistant | partly checked | Live Claude path never called |
 | 12 Guardrails | done | |
 | 13 UJA case study | done | |
-| 14 Tests and CI | partly checked | CI and Docker never run |
+| 14 Tests and CI | done | |
 | 15 Documentation | done | |
 | 16 Learning guides | done | Personal study notes, kept out of the repository |
 | 17 Execution log and commits | done | |
@@ -68,8 +68,9 @@ Last updated December 13, 2026. Status words: **done** means built and checked, 
 ### 14 Tests and delivery
 - **Built:** CI with four jobs, Docker stack, secret scan.
 - **Files:** `.github/workflows/ci.yml`, `docker-compose.yml`, `docker/`, `scripts/check_secrets.py`, `docs/TESTING.md`.
-- **Checked:** 194 Python tests. The API ran from a clean folder holding only the files the Docker image copies, and the
-  production build works under the security policy in `docker/nginx.conf`.
+- **Checked:** 194 Python tests. CI passes on GitHub, including the full Docker stack. Its first run failed on eight
+  accessibility tests, because the site's security policy blocked the way the test loaded its checker. The test was
+  changed and the policy was kept.
 
 ## Remaining
 

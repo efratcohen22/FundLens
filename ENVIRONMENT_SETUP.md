@@ -11,7 +11,7 @@ State of the development machine on December 13, 2026. Windows 11 Enterprise, no
 | PostgreSQL | 17.12 | Portable copy in `~/.fundlens`, not a Windows service | 127.0.0.1:5544 | Full load and reconciliation | Must be started by hand after a restart |
 | Power BI Desktop | 2.160 | With winget, approved by the owner | Local | Both reports opened, refreshed and compared with SQL | Windows only |
 | Microsoft Edge | Already there | Already there | Local | 25 browser tests | CI uses Chromium |
-| Docker | none | **No** | No | Files pass a syntax check only | Compose has never been run |
+| Docker | none locally | **No** | No | The full stack is built and tested in GitHub Actions | Never run on this machine |
 | Claude API | `claude-opus-5-5` by default | SDK installed | **No key** | Tested with a stand-in client | Live accuracy unknown |
 
 ## Skills, in `.claude/skills/`
@@ -72,5 +72,4 @@ The database files live outside the project because PostgreSQL's setup fails in 
 | Connect Power BI to PostgreSQL | It needs a password typed in Desktop | [POWER_BI_SETUP.md](docs/POWER_BI_SETUP.md) |
 | Turn on live Claude answers | A key and the cost are yours | Put `ANTHROPIC_API_KEY` in `.env` and restart the API |
 | Run the live benchmark | It costs money | [AI_EVALUATION.md](docs/AI_EVALUATION.md) |
-| Publish to GitHub | Needs your decision. CI starts with the first push | Create the repository and push `main` |
-| Test Docker | Docker Desktop needs administrator rights | `docker compose up --build` |
+| Run Docker locally (optional) | Docker Desktop needs administrator rights | `docker compose up --build` |

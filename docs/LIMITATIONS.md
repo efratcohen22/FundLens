@@ -23,8 +23,8 @@
 
 - **The live Claude path has not been run against the real API**, because no key was available. It is covered by tests
   with a stand-in client. All published accuracy figures are for the rule-based demo mode.
-- **Docker and CI have not been run.** Docker is not installed on the development machine and the repository has not
-  been published. The files pass a syntax check, and the API was run from a clean folder holding only the files the image copies.
+- **Docker runs in CI only.** GitHub Actions builds the stack, loads the data and tests the site. It is not installed on
+  the development machine.
 - **Power BI was tested in CSV mode.** PostgreSQL mode uses the same queries and columns but was not opened, because
   it needs the user to enter database credentials in Desktop. The report was not published to the Power BI service.
 - Access control is one shared token, without user accounts or roles. The rate limit and cache live in one process.

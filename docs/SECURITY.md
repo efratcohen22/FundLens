@@ -25,7 +25,7 @@ donor database would have the right starting point.
 - `npm audit`: 0 vulnerabilities.
 - Ruff security rules: pass.
 
-CI repeats these and adds gitleaks. CI has not run yet, because the repository is not published.
+CI repeats the dependency checks and adds gitleaks. All pass.
 
 ## Before real donor data goes in
 

@@ -1,5 +1,7 @@
 # FundLens
 
+[![CI](https://github.com/efratcohen22/FundLens/actions/workflows/ci.yml/badge.svg)](https://github.com/efratcohen22/FundLens/actions/workflows/ci.yml)
+
 **Fundraising Intelligence Platform.** AI-powered business intelligence for fundraising and social impact.
 
 FundLens takes a public crowdfunding dataset from raw files to decisions: a tested data pipeline, a PostgreSQL
@@ -75,7 +77,7 @@ npm ci --prefix frontend && npm run dev --prefix frontend   # http://localhost:5
 ```
 
 With Docker, after creating `.env`: `docker compose up --build`, then open http://localhost:8080.
-The Docker setup has not been run yet: it was written on a machine without Docker. CI is set up to test it.
+CI builds this stack from scratch, loads the real data and runs the browser tests against it.
 
 Windows without Docker or administrator rights: [ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md).
 

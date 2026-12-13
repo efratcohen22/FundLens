@@ -16,7 +16,8 @@
 
 The two skips are the paid live-API test and the browser file, which runs separately.
 
-**Not run:** the Docker stack and the GitHub Actions workflow. See [LIMITATIONS.md](LIMITATIONS.md#the-software).
+GitHub Actions repeats the Python, browser and frontend tests on Linux and builds the full Docker stack. All four jobs
+pass. Power BI is checked only on Windows, by hand.
 
 ## What each part protects
 
