@@ -1,0 +1,467 @@
+# FundLens metric catalog: the single definition of every business metric.
+#
+# status
+#   supported    the data answers the question directly
+#   proxy        a defensible substitute; the name says exactly what it measures
+#   unsupported  the data cannot answer it; every interface returns N/A with the reason
+#
+# The engine builds   SELECT <expression> FROM analytics.<view> WHERE <filters>.
+# {{comparison.*}} values come from stable_window in config/business_rules.yaml.
+defaults:
+  currency: EUR
+  time_grain: "Any period; month is the smallest recommended grain"
+  null_handling: "Amounts are never null after validation"
+  zero_handling: "Returns 0 when nothing matches; ratios return N/A when the denominator is 0"
+
+metrics:
+  # ---------------------------------------------------------------- funding
+  - id: total_collected_funding
+    name: Total Collected Funding
+    group: Funding
+    status: supported
+    unit: eur
+    view: v_donations
+    definition: Money that Goteo actually transferred to campaigns, from individuals and matching institutions.
+    formula: SUM(amount) where status = Collected
+    expression: "COALESCE(SUM(amount_eur) FILTER (WHERE is_collected), 0)"
+    dax: "CALCULATE ( SUM ( 'Donations'[Amount] ), 'Donation Status'[Is Collected] = TRUE () )"
+    filters: "status = Collected"
+    exclusions: Returned and returned-to-wallet donations
+    limitations: Covers the 487 campaigns in the published dataset, not all Goteo activity.
+    synonyms: [collected, total funding, funds raised, money raised, how much did we raise, revenue, funding]
+
+  - id: gross_pledged_funding
+    name: Gross Pledged Funding
+    group: Funding
+    status: supported
+    unit: eur
+    view: v_donations
+    definition: Everything promised to campaigns, including money later returned because a campaign missed its goal.
+    formula: SUM(amount), all statuses
+    expression: "COALESCE(SUM(amount_eur), 0)"
+    dax: "SUM ( 'Donations'[Amount] )"
+    filters: none
+    exclusions: none
+    limitations: Not revenue. Goteo is all-or-nothing, so pledges to failed campaigns are refunded.
+    synonyms: [pledged, pledges, gross, promised]
+
+  - id: individual_contributions
+    name: Individual Contributions
+    group: Funding
+    status: supported
+    unit: eur
+    view: v_donations
+    definition: Collected money given by people, without institutional matches.
+    formula: SUM(amount) where status = Collected and type = individual
+    expression: "COALESCE(SUM(amount_eur) FILTER (WHERE is_collected AND donation_type = 'individual'), 0)"
+    dax: "CALCULATE ( [Total Collected Funding], 'Donations'[Donation Type] = \"individual\" )"
+    filters: "status = Collected; type = individual"
+    exclusions: Rows flagged D_MATCHES = SI
+    limitations: Includes top-ups by the institution ahoracomparte, which the source does not flag as matches.
+    synonyms: [individual giving, individual donors money, given by individuals]
+
+  - id: institutional_matching
+    name: Institutional Matching Contributions
+    group: Funding
+    status: supported
+    unit: eur
+    view: v_donations
+    definition: Collected money added by institutions to match individual gifts during match-funding calls.
+    formula: SUM(amount) where status = Collected and type = institutional_match
+    expression: "COALESCE(SUM(amount_eur) FILTER (WHERE is_collected AND donation_type = 'institutional_match'), 0)"
+    dax: "CALCULATE ( [Total Collected Funding], 'Donations'[Donation Type] = \"institutional_match\" )"
+    filters: "status = Collected; type = institutional_match"
+    exclusions: The individual gift that triggered the match, so nothing is counted twice
+    limitations: Lower bound. End-of-campaign top-ups by ahoracomparte are not flagged in the source.
+    synonyms: [matching contributions, matched money, institutional match, match amount]
+
+  - id: matching_share
+    name: Matching Contribution Share
+    group: Funding
+    status: supported
+    unit: percent
+    view: v_donations
+    definition: Share of collected funding that came from institutional matches.
+    formula: Institutional matching / total collected
+    denominator: Total collected funding
+    expression: "SUM(amount_eur) FILTER (WHERE is_collected AND donation_type = 'institutional_match') / NULLIF(SUM(amount_eur) FILTER (WHERE is_collected), 0)"
+    null_sql_as_zero: true
+    dax: "DIVIDE ( [Institutional Matching Contributions], [Total Collected Funding] )"
+    filters: "status = Collected"
+    exclusions: Returned donations
+    limitations: Lower bound, for the same reason as institutional matching.
+    synonyms: [proportion of funding from matching, matching share, share from institutions, institutional matching proportion]
+
+  - id: refund_rate
+    name: Refund Rate
+    group: Funding
+    status: supported
+    unit: percent
+    view: v_donations
+    definition: Share of pledged money that went back to donors, to their bank or their Goteo wallet.
+    formula: Returned amount / gross pledged
+    denominator: Gross pledged funding
+    expression: "COALESCE(SUM(amount_eur) FILTER (WHERE NOT is_collected), 0) / NULLIF(SUM(amount_eur), 0)"
+    dax: "DIVIDE ( [Gross Pledged Funding] - [Total Collected Funding], [Gross Pledged Funding] )"
+    filters: none
+    exclusions: none
+    limitations: Driven by campaigns missing their goal, not by donor dissatisfaction.
+    synonyms: [refund, refunds, returned money, returned donations]
+
+  - id: funding_growth_rate
+    name: Funding Growth Rate
+    group: Funding
+    status: supported
+    unit: percent
+    view: v_donations
+    definition: Change in collected funding between two comparable ten-month periods, May 2018-Feb 2019 against May 2017-Feb 2018.
+    formula: Collected in current window / collected in prior-year window - 1
+    denominator: Collected funding in the prior-year window
+    expression: >-
+      SUM(amount_eur) FILTER (WHERE is_collected AND donation_date BETWEEN DATE '{{comparison.current_start}}' AND DATE '{{comparison.current_end}}')
+      / NULLIF(SUM(amount_eur) FILTER (WHERE is_collected AND donation_date BETWEEN DATE '{{comparison.prior_start}}' AND DATE '{{comparison.prior_end}}'), 0) - 1
+    dax: "DIVIDE ( [Collected Current Window], [Collected Prior Window] ) - 1"
+    filters: "status = Collected; fixed comparison windows"
+    exclusions: Months with incomplete campaign coverage (Feb-Apr 2017 and Mar-Jun 2019)
+    time_grain: Fixed ten-month windows. The date filter does not apply.
+    ignores_date_filter: true
+    limitations: Reflects which campaigns ran in each window. It is not a like-for-like campaign comparison.
+    synonyms: [growth, grow, year over year, yoy, increase, compared with last year]
+
+  # ------------------------------------------------------------------ gifts
+  - id: total_donations
+    name: Total Donations
+    group: Gifts
+    status: supported
+    unit: count
+    view: v_donations
+    definition: Number of individual gifts whose money was collected.
+    formula: COUNT(rows) where status = Collected and type = individual
+    expression: "COUNT(*) FILTER (WHERE is_collected AND donation_type = 'individual')"
+    dax: "CALCULATE ( COUNTROWS ( 'Donations' ), 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = \"individual\" ) + 0"
+    filters: "status = Collected; type = individual"
+    exclusions: Institutional match rows and returned gifts
+    limitations: "The source paper quotes 55,419 donations; that number is the sum of campaign backers."
+    synonyms: [number of donations, how many donations, donation count, gifts, how many gifts]
+
+  - id: average_donation
+    name: Average Donation Amount
+    group: Gifts
+    status: supported
+    unit: eur2
+    view: v_donations
+    definition: Mean collected individual gift.
+    formula: Individual contributions / total donations
+    denominator: Total donations
+    expression: "AVG(amount_eur) FILTER (WHERE is_collected AND donation_type = 'individual')"
+    dax: "DIVIDE ( [Individual Contributions], [Total Donations] )"
+    filters: "status = Collected; type = individual"
+    exclusions: Institutional matches and returned gifts
+    limitations: A few very large gifts pull the mean up. Read it together with the median.
+    synonyms: [average gift, mean donation, average donation]
+
+  - id: median_donation
+    name: Median Donation Amount
+    group: Gifts
+    status: supported
+    unit: eur2
+    view: v_donations
+    definition: The middle collected individual gift. Half are smaller, half are larger.
+    formula: 50th percentile of collected individual gifts
+    expression: "PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount_eur) FILTER (WHERE is_collected AND donation_type = 'individual')"
+    dax: "CALCULATE ( MEDIAN ( 'Donations'[Amount] ), 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = \"individual\" )"
+    filters: "status = Collected; type = individual"
+    exclusions: Institutional matches and returned gifts
+    limitations: Gifts cluster at round amounts, so the median moves in steps.
+    synonyms: [median gift, typical donation, typical gift]
+
+  - id: anonymous_donation_share
+    name: Anonymous Donation Share
+    group: Gifts
+    status: supported
+    unit: percent
+    view: v_donations
+    definition: Share of individual gifts where the donor chose to be anonymous.
+    formula: Anonymous individual gifts / individual gifts, all statuses
+    denominator: Individual gifts, all statuses
+    expression: "COUNT(*) FILTER (WHERE is_anonymous AND donation_type = 'individual')::numeric / NULLIF(COUNT(*) FILTER (WHERE donation_type = 'individual'), 0)"
+    dax: "DIVIDE ( CALCULATE ( COUNTROWS ( 'Donations' ), 'Donations'[Is Anonymous] = TRUE (), 'Donations'[Donation Type] = \"individual\" ), CALCULATE ( COUNTROWS ( 'Donations' ), 'Donations'[Donation Type] = \"individual\" ) )"
+    filters: "type = individual"
+    exclusions: Institutional matches
+    limitations: Counts gifts, not people. Anonymous gifts stay in every funding total.
+    synonyms: [anonymous, anonymously, anonymity]
+
+  - id: top_gift_concentration
+    name: Top 10% Gift Concentration
+    group: Gifts
+    status: proxy
+    unit: percent
+    view: v_donations
+    base: ranked_gifts
+    definition: Share of individual contributions that comes from the largest 10% of gifts.
+    formula: SUM(largest 10% of collected individual gifts) / individual contributions
+    denominator: Individual contributions
+    expression: "SUM(amount_eur) FILTER (WHERE gift_rank <= CEIL(0.10 * gift_total)) / NULLIF(SUM(amount_eur), 0)"
+    dax: >-
+      VAR Gifts = CALCULATETABLE ( 'Donations', 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = "individual" )
+      VAR N = ROUNDUP ( 0.1 * COUNTROWS ( Gifts ), 0 )
+      VAR Cutoff = MINX ( TOPN ( N, Gifts, 'Donations'[Amount], DESC ), 'Donations'[Amount] )
+      VAR Above = FILTER ( Gifts, 'Donations'[Amount] > Cutoff )
+      RETURN DIVIDE ( SUMX ( Above, 'Donations'[Amount] ) + ( N - COUNTROWS ( Above ) ) * Cutoff, SUMX ( Gifts, 'Donations'[Amount] ) )
+    filters: "status = Collected; type = individual"
+    exclusions: Institutional matches and returned gifts
+    limitations: Measures concentration across gifts, not donors, because donors cannot be linked.
+    synonyms: [concentration, concentrated, largest gifts, top gifts]
+
+  # -------------------------------------------------------------- campaigns
+  - id: campaigns_launched
+    name: Campaigns Launched
+    group: Campaigns
+    status: supported
+    unit: count
+    view: v_campaigns
+    definition: Campaigns published in the period.
+    formula: COUNT(campaigns)
+    expression: "COUNT(*)"
+    dax: "COUNTROWS ( 'Campaign Results' ) + 0"
+    filters: none
+    exclusions: none
+    limitations: The date filter uses the campaign's launch date.
+    synonyms: [number of campaigns, how many campaigns, campaign count]
+
+  - id: campaign_success_rate
+    name: Campaign Success Rate
+    group: Campaigns
+    status: supported
+    unit: percent
+    view: v_campaigns
+    definition: Share of campaigns that Goteo marked as funded.
+    formula: Funded campaigns / campaigns launched
+    denominator: Campaigns launched
+    expression: "COUNT(*) FILTER (WHERE is_successful)::numeric / NULLIF(COUNT(*), 0)"
+    dax: "DIVIDE ( CALCULATE ( COUNTROWS ( 'Campaign Results' ), 'Campaign'[Is Successful] = TRUE () ) + 0, COUNTROWS ( 'Campaign Results' ) )"
+    filters: none
+    exclusions: none
+    limitations: Goteo screens projects before launch, so the rate does not carry over to other platforms. Two campaigns are marked funded below their goal.
+    synonyms: [success rate, successful campaigns, reach their goal, reach their minimum, achieve their goal, funded campaigns]
+
+  - id: campaign_goal_achievement
+    name: Campaign Goal Achievement
+    group: Campaigns
+    status: supported
+    unit: percent
+    view: v_campaigns
+    definition: Pledged money as a share of the minimum goals.
+    formula: SUM(pledged) / SUM(minimum goal)
+    denominator: Sum of minimum goals
+    expression: "SUM(pledged_amount) / NULLIF(SUM(min_goal), 0)"
+    dax: "DIVIDE ( [Gross Pledged by Launch], SUM ( 'Campaign Results'[Minimum Goal] ) )"
+    filters: none
+    exclusions: none
+    limitations: A ratio of sums, so large campaigns weigh more. It can exceed 100%.
+    synonyms: [goal achievement, target versus actual, percent of goal, target vs actual]
+
+  - id: average_days_to_goal
+    name: Average Days to Goal
+    group: Campaigns
+    status: supported
+    unit: number
+    view: v_campaigns
+    definition: Mean number of days from launch until the minimum goal was reached.
+    formula: AVG(days_to_goal)
+    expression: "AVG(days_to_goal)"
+    null_handling: Campaigns that never reached the goal are left out
+    dax: "AVERAGE ( 'Campaign Results'[Days to Goal] )"
+    filters: "goal was reached"
+    exclusions: Campaigns that missed the goal
+    limitations: Covers successful campaigns only, so it understates how hard funding is.
+    synonyms: [how long, days to goal, time to goal, how quickly, how fast]
+
+  # ---------------------------------------------------------------- backers
+  - id: campaign_backers
+    name: Campaign Backers
+    group: Backers
+    status: proxy
+    unit: count
+    view: v_campaigns
+    definition: Backers per campaign, added up over campaigns. Goteo counts each person once per campaign.
+    formula: SUM(backers)
+    expression: "COALESCE(SUM(backers), 0)"
+    dax: "SUM ( 'Campaign Results'[Backers] ) + 0"
+    filters: none
+    exclusions: none
+    limitations: Someone who backs three campaigns counts three times. This is not a number of unique donors.
+    synonyms: [backers, how many backers, supporters]
+
+  - id: new_backers
+    name: New Backers
+    group: Backers
+    status: proxy
+    unit: count
+    view: v_campaigns
+    definition: Backers who opened their Goteo account during the campaign they supported, as reported by Goteo.
+    formula: SUM(new_backers)
+    expression: "COALESCE(SUM(new_backers), 0)"
+    dax: "SUM ( 'Campaign Results'[New Backers] ) + 0"
+    filters: "campaigns with a published split (411 of 487)"
+    exclusions: 76 campaigns that missed their goal, for which Goteo does not publish the split
+    limitations: New to the Goteo platform, not necessarily first-time charitable donors.
+    synonyms: [new donors, first-time donors, first-time observed, acquired, acquisition, new supporters]
+
+  - id: returning_backers
+    name: Returning Backers
+    group: Backers
+    status: proxy
+    unit: count
+    view: v_campaigns
+    definition: Backers who already had a Goteo account before the campaign, as reported by Goteo.
+    formula: SUM(returning_backers)
+    expression: "COALESCE(SUM(returning_backers), 0)"
+    dax: "SUM ( 'Campaign Results'[Returning Backers] ) + 0"
+    filters: "campaigns with a published split (411 of 487)"
+    exclusions: 76 campaigns that missed their goal
+    limitations: Counted per campaign. The dates of earlier gifts are unknown.
+    synonyms: [returning donors, repeat backers, existing donors]
+
+  - id: returning_backer_share
+    name: Returning Backer Share
+    group: Backers
+    status: proxy
+    unit: percent
+    view: v_campaigns
+    definition: Share of a campaign's backers who already belonged to the Goteo community.
+    formula: Returning backers / (new + returning backers)
+    denominator: New plus returning backers
+    expression: "SUM(returning_backers)::numeric / NULLIF(SUM(new_backers + returning_backers), 0)"
+    dax: "DIVIDE ( [Returning Backers], [New Backers] + [Returning Backers] )"
+    filters: "campaigns with a published split (411 of 487)"
+    exclusions: 76 campaigns that missed their goal
+    limitations: The closest available signal of loyalty. It is not a retention rate, because it does not follow the same people over time.
+    synonyms: [loyalty, returning share, share of returning, community share, proportion of returning]
+
+  - id: gifts_per_backer
+    name: Gifts per Backer
+    group: Backers
+    status: proxy
+    unit: number
+    view: v_campaigns
+    definition: Average number of individual gifts a backer makes to the same campaign.
+    formula: Individual gifts / campaign backers
+    denominator: Campaign backers
+    expression: "SUM(individual_gifts)::numeric / NULLIF(SUM(backers), 0)"
+    dax: "DIVIDE ( SUM ( 'Campaign Results'[Individual Gifts] ), [Campaign Backers] )"
+    filters: none
+    exclusions: Institutional match rows
+    limitations: Frequency inside one campaign only. Giving across campaigns cannot be observed.
+    synonyms: [donation frequency, gifts per donor, how often, average frequency]
+
+  # ------------------------------------------------------------ unsupported
+  - id: identifiable_donors
+    name: Identifiable Donors
+    group: Donors
+    status: unsupported
+    unit: count
+    definition: Number of distinct people who gave.
+    formula: COUNT(DISTINCT donor)
+    reason: D_USER is not a person identifier. It rises by one whenever the user differs from the previous row, so one person receives many codes.
+    alternatives: [campaign_backers]
+    synonyms: [unique donors, distinct donors, how many donors, identifiable donors]
+
+  - id: active_donors
+    name: Active Donors
+    group: Donors
+    status: unsupported
+    unit: count
+    definition: Distinct people who gave during the period.
+    formula: COUNT(DISTINCT donor) in period
+    reason: Donors cannot be recognised across gifts, so distinct people cannot be counted.
+    alternatives: [campaign_backers, total_donations]
+    synonyms: [active donors, inactive donors, lapsed donors, inactive]
+
+  - id: donor_retention_rate
+    name: Donor Retention Rate
+    group: Donors
+    status: unsupported
+    unit: percent
+    definition: Share of last period's donors who gave again in this period.
+    formula: Donors active in both periods / donors active in the first period
+    reason: Retention needs the same donor to be recognisable in two periods. The published donor code cannot do that.
+    alternatives: [returning_backer_share]
+    synonyms: [retention, retained, donor retention, retention rate, churn]
+
+  - id: repeat_donation_rate
+    name: Repeat Donation Rate
+    group: Donors
+    status: unsupported
+    unit: percent
+    definition: Share of donors with two or more gifts.
+    formula: Donors with 2+ gifts / donors
+    reason: A second gift by the same person cannot be linked to the first one.
+    alternatives: [gifts_per_backer, returning_backer_share]
+    synonyms: [repeat donation, repeat donors, gave more than once, donated twice]
+
+  - id: donor_reactivation_rate
+    name: Donor Reactivation Rate
+    group: Donors
+    status: unsupported
+    unit: percent
+    definition: Share of lapsed donors who started giving again.
+    formula: Reactivated donors / lapsed donors
+    reason: Lapsed and reactivated donors can only be identified with a persistent donor ID.
+    alternatives: [returning_backer_share]
+    synonyms: [reactivation, reactivated, win back]
+
+  - id: donor_revenue_concentration
+    name: Donor Revenue Concentration
+    group: Donors
+    status: unsupported
+    unit: percent
+    definition: Share of funding that comes from the top donors.
+    formula: SUM(amount of top 10% donors) / total
+    reason: Gifts cannot be added up per person.
+    alternatives: [top_gift_concentration]
+    synonyms: [donor concentration, top donors, biggest donors, major donors]
+
+  - id: historical_donor_value
+    name: Historical Donor Value
+    group: Donors
+    status: unsupported
+    unit: eur2
+    definition: Total observed giving per donor.
+    formula: SUM(amount) per donor
+    reason: Gifts cannot be added up per person. It would also never be a predicted lifetime value.
+    alternatives: [average_donation, median_donation]
+    synonyms: [donor value, lifetime value, ltv, rfm, donor segments, donor segment]
+
+  - id: campaign_roi
+    name: Campaign ROI
+    group: Not in the data
+    status: unsupported
+    unit: percent
+    definition: Return on campaign spending.
+    formula: (Funding - cost) / cost
+    reason: The dataset has no campaign cost data.
+    alternatives: [campaign_goal_achievement]
+    synonyms: [roi, return on investment, campaign cost]
+
+  - id: conversion_rate
+    name: Marketing Conversion Rate
+    group: Not in the data
+    status: unsupported
+    unit: percent
+    definition: Share of visitors who donated.
+    formula: Donors / visitors
+    reason: The dataset has no visitor, impression or email data.
+    alternatives: [campaign_success_rate]
+    synonyms: [conversion, convert, visitors, click]
+
+  - id: donor_acquisition_cost
+    name: Donor Acquisition Cost
+    group: Not in the data
+    status: unsupported
+    unit: eur2
+    definition: Spending needed to win one new donor.
+    formula: Acquisition spending / new donors
+    reason: The dataset has no acquisition spending.
+    alternatives: [new_backers]
+    synonyms: [acquisition cost, cost per donor, cac]

@@ -1,0 +1,32 @@
+# pipeline
+pandas
+numpy
+odfpy
+requests
+PyYAML
+# warehouse
+SQLAlchemy>=2
+alembic
+psycopg[binary]>=3
+# api + ai
+fastapi
+uvicorn[standard]
+pydantic>=2
+pydantic-settings
+anthropic
+sqlglot
+# analysis
+matplotlib
+jupyter-core
+nbformat
+nbclient
+ipykernel
+pdfplumber
+# quality
+pytest
+pytest-cov
+httpx
+playwright
+ruff
+mypy
+pip-audit

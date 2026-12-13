@@ -1,0 +1,98 @@
+# Business rules for the FundLens ETL. Change rules here, not in the code.
+# Evidence for every rule: docs/DATA_LINEAGE.md and the EDA notebook.
+version: 1
+currency: EUR
+
+source:
+  donations: Goteo_donations_detail_v3.csv
+  campaigns: Goteo_dataset_coded_v2.csv
+  categories: Goteo_categories_descriptive.ods
+  null_tokens: ["", "\\N", "#VALUE!"]
+
+# Totals published with the dataset. The load fails if they stop matching.
+control_totals:
+  campaigns: 487
+  published_amount_eur: 3497502
+  published_backers: 55419     # the paper calls this "donations"; it is SUM(BACKERS)
+
+donation_status:
+  Collected: collected
+  Devuelto: returned
+  Devuelto al monedero: returned_to_wallet
+
+donor_identity:
+  anonymous_code: 0
+  # D_USER increases by one whenever the user differs from the previous row, so
+  # it numbers runs of rows, not people. The ETL re-tests this on every run. If a
+  # future extract ships persistent IDs, the test reports "persistent".
+  expected_scope: run_length_token
+
+# Rows whose project is missing from the campaign table have no goal, status or
+# category, so they are quarantined and reported, never silently dropped.
+orphan_campaign_policy: quarantine
+
+# Calendar comparisons only use months in which coverage is stable.
+#  start: first campaign was published 2017-02-08 and campaigns run up to ~80
+#         days, so February-April 2017 under-count running campaigns.
+#  end:   from March 2019 part of the activity belongs to campaigns that are
+#         missing from the campaign table.
+stable_window:
+  start: 2017-05-01
+  end: 2019-02-28
+
+outliers:
+  method: log_iqr
+  multiplier: 3.0
+
+gift_bands:          # inclusive lower bound, EUR
+  - {key: 1, name: "Micro (under €20)", min: 0}
+  - {key: 2, name: "Core (€20–49)", min: 20}
+  - {key: 3, name: "Mid (€50–99)", min: 50}
+  - {key: 4, name: "Major (€100–499)", min: 100}
+  - {key: 5, name: "Leadership (€500+)", min: 500}
+
+labels:
+  funding_type:
+    "NO MATCHFUNDING + NO MATCHER": "Standard crowdfunding"
+    MATCHFUNDING: "Live match-funding"
+    MATCHER: "End-of-campaign matcher"
+  legal_type:
+    "Asociación": Association
+    "Persona física": Individual
+    Otros: Other
+    Cooperativa: Cooperative
+    ONG: NGO
+    "Autónomo": Freelance
+    Empresa: Private company
+  language: {es: Spanish, ca: Catalan, en: English, gl: Galician, eu: Basque, sv: Swedish, fr: French}
+  category:          # keyed by SC ID, cleaned display names for the source titles
+    1: Solidarity
+    2: Free & libre software
+    3: Employment
+    5: Independent journalism
+    6: Education
+    7: Culture
+    8: Ecology
+    10: Open data
+    11: Democratic values
+    12: Citizen participation
+    13: Gender equality
+    14: Health & care
+  sdg:               # official UN short titles
+    1: No Poverty
+    2: Zero Hunger
+    3: Good Health and Well-being
+    4: Quality Education
+    5: Gender Equality
+    6: Clean Water and Sanitation
+    7: Affordable and Clean Energy
+    8: Decent Work and Economic Growth
+    9: Industry, Innovation and Infrastructure
+    10: Reduced Inequalities
+    11: Sustainable Cities and Communities
+    12: Responsible Consumption and Production
+    13: Climate Action
+    14: Life Below Water
+    15: Life on Land
+    16: Peace, Justice and Strong Institutions
+    17: Partnerships for the Goals

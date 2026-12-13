@@ -1,0 +1,766 @@
+{
+  "generated_at": "2026-12-13T10:46:43+00:00",
+  "rows": {
+    "donations_source": 75840,
+    "donations_loaded": 65551,
+    "donations_quarantined": 10289,
+    "campaigns_source": 487,
+    "campaigns_loaded": 487,
+    "individual_gifts": 59844,
+    "institutional_matches": 5707
+  },
+  "date_range": [
+    "2017-02-08 16:27:25",
+    "2019-06-03 16:57:30"
+  ],
+  "donor_id_scope": "run_length_token",
+  "unique_identifiable_donors": null,
+  "campaign_backers": 55419,
+  "anonymous_gifts": 11114,
+  "status_distribution": {
+    "collected": {
+      "rows": 63209,
+      "amount_eur": 3395628.0
+    },
+    "returned": {
+      "rows": 2017,
+      "amount_eur": 91285.0
+    },
+    "returned_to_wallet": {
+      "rows": 325,
+      "amount_eur": 10584.0
+    }
+  },
+  "individual_gift_amount": {
+    "mean": 53.81,
+    "max": 35000.0,
+    "p25": 15.0,
+    "p50": 25.0,
+    "p75": 50.0,
+    "p90": 100.0,
+    "p99": 500.0
+  },
+  "issues": [
+    {
+      "rule_code": "BACKER_SPLIT_DERIVED",
+      "severity": "info",
+      "entity": "campaign",
+      "description": "Returning backers were blank and were derived as BACKERS minus NEW BACKERS",
+      "action": "derived",
+      "record_count": 10,
+      "amount_eur": null,
+      "samples": []
+    },
+    {
+      "rule_code": "BACKER_SPLIT_MISSING",
+      "severity": "warning",
+      "entity": "campaign",
+      "description": "New/returning backer split is not published for campaigns that missed their goal; they are excluded from returning-backer metrics",
+      "action": "loaded with NULL split",
+      "record_count": 76,
+      "amount_eur": null,
+      "samples": []
+    },
+    {
+      "rule_code": "FUNDED_BELOW_GOAL",
+      "severity": "warning",
+      "entity": "campaign",
+      "description": "Source status is 'funded' although the amount is below the minimum goal",
+      "action": "source status kept",
+      "record_count": 2,
+      "amount_eur": null,
+      "samples": [
+        "asociacion-terapia-ecuestre-pegaso",
+        "escuela-de-navidad-con-terapia-para-ninos-y-ninas"
+      ]
+    },
+    {
+      "rule_code": "SDG_FLAG_BLANK",
+      "severity": "warning",
+      "entity": "campaign",
+      "description": "SDG flag is blank; treated as not assigned",
+      "action": "treated as 0",
+      "record_count": 2,
+      "amount_eur": null,
+      "samples": [
+        "bidean-jarraituz-siguiendo-en-el-camino",
+        "en-positivo"
+      ]
+    },
+    {
+      "rule_code": "ORPHAN_CAMPAIGN",
+      "severity": "error",
+      "entity": "donation",
+      "description": "Donation refers to a project that is missing from the campaign table",
+      "action": "quarantined",
+      "record_count": 10289,
+      "amount_eur": 598440.0,
+      "samples": [
+        "pantera-magazine",
+        "salvaje",
+        "vi-festival-agrocuir-da-ulloa",
+        "nosotros-no-olvidamos",
+        "festival-reina-loba-v"
+      ]
+    },
+    {
+      "rule_code": "DUPLICATE_CANDIDATE",
+      "severity": "warning",
+      "entity": "donation",
+      "description": "Same campaign, amount, donor code, timestamp and type as another row",
+      "action": "loaded, flagged",
+      "record_count": 4,
+      "amount_eur": 360.0,
+      "samples": [
+        "rocky-horror-bang-bang-show",
+        "zinebai-cine-accesible-en-euskera"
+      ]
+    },
+    {
+      "rule_code": "AMOUNT_OUTLIER",
+      "severity": "info",
+      "entity": "donation",
+      "description": "Gift is above the log-scale Tukey fence; genuine large gifts are expected",
+      "action": "loaded, flagged",
+      "record_count": 70,
+      "amount_eur": 293342.0,
+      "samples": [
+        "transforma-con-nosotros-la-experiencia-educativa",
+        "lo-posible-y-lo-necesario",
+        "aita-manuelen-ipuinak",
+        "demokratisera-framgang-med-ett-co-working-space-i",
+        "inspirando-una-vocacion"
+      ]
+    },
+    {
+      "rule_code": "BEFORE_LAUNCH",
+      "severity": "warning",
+      "entity": "donation",
+      "description": "Donation is dated before the campaign's published date",
+      "action": "loaded, flagged",
+      "record_count": 22,
+      "amount_eur": 400.0,
+      "samples": [
+        "pago-fianza-para-evitar-ingreso-en-prision-enfermo",
+        "82736c4d258544ec6d58c8175550112e",
+        "un-baluarte-slow-food-chile-ruta-del-queso-de-lech",
+        "ruta-de-la-nalca-turismo-culinario-comunitario-map",
+        "236a57a1c94f25c40908198a66146575"
+      ]
+    },
+    {
+      "rule_code": "STATUS_CONFLICT",
+      "severity": "warning",
+      "entity": "donation",
+      "description": "Money was returned although the campaign succeeded",
+      "action": "loaded, flagged",
+      "record_count": 30,
+      "amount_eur": 975.0,
+      "samples": [
+        "escuela-de-navidad-con-terapia-para-ninos-y-ninas",
+        "posem-en-marxa-som-mobilitat-a-barcelona"
+      ]
+    },
+    {
+      "rule_code": "DONOR_ID_NOT_PERSISTENT",
+      "severity": "error",
+      "entity": "donation",
+      "description": "D_USER numbers runs of consecutive rows, not people. One person gets a new code each time another donor gives in between, so donors cannot be linked across gifts. Retention, cohort, reactivation and RFM metrics per donor are reported as N/A.",
+      "action": "donor-level metrics blocked",
+      "record_count": 63243,
+      "amount_eur": null,
+      "samples": []
+    },
+    {
+      "rule_code": "ANONYMOUS_GIFT",
+      "severity": "info",
+      "entity": "donation",
+      "description": "Donor chose to give anonymously (D_USER = 0)",
+      "action": "loaded, flagged",
+      "record_count": 11114,
+      "amount_eur": 631036.0,
+      "samples": [
+        "portodas",
+        "top-manta-bcn",
+        "1-d-octubre-litigis-per-vulneracions-de-drets-huma",
+        "maldita",
+        "soterramiento-ya"
+      ]
+    },
+    {
+      "rule_code": "CAMPAIGN_WITHOUT_DONATIONS",
+      "severity": "warning",
+      "entity": "campaign",
+      "description": "Campaign has no donation rows in the source",
+      "action": "loaded",
+      "record_count": 4,
+      "amount_eur": 5.0,
+      "samples": [
+        "referendum-app&web",
+        "asociacion-terapia-ecuestre-pegaso",
+        "1ee0a4132e1e16a7fb7b4069024f9483",
+        "ciencia-de-alta-tension"
+      ]
+    }
+  ],
+  "reconciliation": [
+    {
+      "check_name": "Donation rows: source = loaded + quarantined",
+      "expected": 75840.0,
+      "actual": 75840.0,
+      "note": "No row is lost or created",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Donation amount: source = loaded + quarantined",
+      "expected": 4095937.0,
+      "actual": 4095937.0,
+      "note": "EUR",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Campaigns: published = loaded",
+      "expected": 487.0,
+      "actual": 487.0,
+      "note": "Paper states 487",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Published total: paper = campaign table",
+      "expected": 3497502.0,
+      "actual": 3497502.0,
+      "note": "Paper states EUR 3,497,502",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Backers: paper's 55,419 'donations' = SUM(BACKERS)",
+      "expected": 55419.0,
+      "actual": 55419.0,
+      "note": "The paper's donation count is the sum of campaign backers",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Pledged: campaign table = donation rows + silent campaigns",
+      "expected": 3497502.0,
+      "actual": 3497502.0,
+      "note": "EUR 5 belongs to a campaign without donation rows",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Campaigns whose donations differ from the published amount",
+      "expected": 0.0,
+      "actual": 0.0,
+      "note": "Checked one by one for 483 campaigns",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Institutional match: campaign table = donation rows",
+      "expected": 277149.0,
+      "actual": 277149.0,
+      "note": "EUR, all statuses",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Returned to bank: campaign table = donation rows",
+      "expected": 91285.0,
+      "actual": 91285.0,
+      "note": "EUR",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "check_name": "Returned to wallet: campaign table = donation rows",
+      "expected": 10584.0,
+      "actual": 10584.0,
+      "note": "EUR",
+      "difference": 0.0,
+      "passed": true
+    }
+  ],
+  "columns": [
+    {
+      "source_table": "donations",
+      "column_name": "PROJECT ID",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 539
+    },
+    {
+      "source_table": "donations",
+      "column_name": "D_STATUS",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "source_table": "donations",
+      "column_name": "D_AMOUNT",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 341
+    },
+    {
+      "source_table": "donations",
+      "column_name": "D_USER",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 60755
+    },
+    {
+      "source_table": "donations",
+      "column_name": "D_DATETIME",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 75698
+    },
+    {
+      "source_table": "donations",
+      "column_name": "REWARD RESIGN",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "donations",
+      "column_name": "D_CALL",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 7
+    },
+    {
+      "source_table": "donations",
+      "column_name": "D_MATCHER",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "donations",
+      "column_name": "D_MATCHES",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "donations",
+      "column_name": "D_MATCHED",
+      "row_count": 75840,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "donations",
+      "column_name": "SUPPORT MSG",
+      "row_count": 75840,
+      "missing_count": 66977,
+      "distinct_count": 8617
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "PROJECT ID",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 487
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "NAME",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 487
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "SUBTITLE",
+      "row_count": 487,
+      "missing_count": 1,
+      "distinct_count": 485
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "URL",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 487
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "FUNDING TYPE",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 3
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "MATCHFUNDING CALL",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 7
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "MATCHER",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "MATCHFUNDING_D",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "MATCHER_D",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "PUBLISHED",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 287
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "FINISHED",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 300
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "LANG",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 7
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "DESCRIPTION",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 487
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "GOAL",
+      "row_count": 487,
+      "missing_count": 320,
+      "distinct_count": 167
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "MOTIVATION",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 485
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "ABOUT",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 485
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "LEGAL TYPE",
+      "row_count": 487,
+      "missing_count": 3,
+      "distinct_count": 7
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "LOCATION",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 321
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "SOCIAL COMMITMENT",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 484
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "SC ID",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 12
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_1",
+      "row_count": 487,
+      "missing_count": 1,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_2",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_3",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_4",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_5",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_6",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_7",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_8",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_9",
+      "row_count": 487,
+      "missing_count": 1,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_10",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_11",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_12",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_13",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_14",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_15",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_16",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "sdg_17",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "FP ID 1",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "FP ID 2",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "FP ID 3",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "STATUS",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 2
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "AMOUNT",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 474
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "BACKERS",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 208
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "NEW BACKERS",
+      "row_count": 487,
+      "missing_count": 76,
+      "distinct_count": 172
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "MULTIBACKERS",
+      "row_count": 487,
+      "missing_count": 24,
+      "distinct_count": 105
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "MINCOST",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 306
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "MAXCOST",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 360
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "% REACHED",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 482
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "REACH DATE",
+      "row_count": 487,
+      "missing_count": 76,
+      "distinct_count": 287
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "DAYS TO REACH",
+      "row_count": 487,
+      "missing_count": 76,
+      "distinct_count": 45
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "NUM REWARDS OFFERED",
+      "row_count": 487,
+      "missing_count": 0,
+      "distinct_count": 33
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "TOTAL REWARDS CHOSEN",
+      "row_count": 487,
+      "missing_count": 8,
+      "distinct_count": 201
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "TOTAL REWARDS RESIGN",
+      "row_count": 487,
+      "missing_count": 7,
+      "distinct_count": 92
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "AMOUNT RETURNED",
+      "row_count": 487,
+      "missing_count": 4,
+      "distinct_count": 70
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "AMOUNT REINVESTED",
+      "row_count": 487,
+      "missing_count": 4,
+      "distinct_count": 48
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "AMOUNT BACKED",
+      "row_count": 487,
+      "missing_count": 4,
+      "distinct_count": 471
+    },
+    {
+      "source_table": "campaigns",
+      "column_name": "AMOUNT MATCHED",
+      "row_count": 487,
+      "missing_count": 4,
+      "distinct_count": 68
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "dataset_title": "Goteo.org crowdfunding and match-funding campaigns in connection to Sustainable Development Goals",
+  "dataset_doi": "https://doi.org/10.7910/DVN/KTIX3D",
+  "repository": "Harvard Dataverse",
+  "version": "3.0",
+  "license": "CC0 1.0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0",
+  "authors": [
+    "Senabre Hidalgo, Enric",
+    "Rodríguez, Enrique"
+  ],
+  "publication": {
+    "title": "Goteo.org civic crowdfunding and match-funding data connecting Sustainable Development Goals",
+    "doi": "https://doi.org/10.1038/s41597-020-0472-0",
+    "journal": "Scientific Data (Nature Research), 2020",
+    "license": "CC-BY-4.0"
+  },
+  "metadata_record": {
+    "doi": "https://doi.org/10.6084/m9.figshare.12053847.v1",
+    "note": "Metadata only. It names the Dataverse DOI as the data repository.",
+    "total_size_bytes": 2511
+  },
+  "files": [
+    {
+      "file_name": "Goteo_campaigns_results-1.ods",
+      "dataverse_file_id": 3549294,
+      "download_url": "https://dataverse.harvard.edu/api/access/datafile/3549294",
+      "size_bytes": 49152,
+      "sha256": "8bb9be0b8ae83937e22315f6a85b95f2e4866940fe7628ae528a916c98fdb6f4",
+      "publisher_md5": "37f26213a2d0df7a5acb77334efe32b6",
+      "description": "This dataset covers a series of preliminary results derived from combining some of the Goteo data, in order to observe relevant variables and relationships between modalities of crowdfunding, social commitments and SDGs, among others.",
+      "acquired_at": "2026-12-13T10:29:50+00:00"
+    },
+    {
+      "file_name": "Goteo_categories_descriptive.ods",
+      "dataverse_file_id": 3549292,
+      "download_url": "https://dataverse.harvard.edu/api/access/datafile/3549292",
+      "size_bytes": 11158,
+      "sha256": "df5bba6a1f3f2cb933d1a7bc90fcd048da34511f0f71061737e35a2cfe9480ba",
+      "publisher_md5": "a43fb0b9c60b6277541be53bf0b1ae7d",
+      "description": "This set of tables covers the different categories and criteria for relating campaign social commitments (defined by Goteo users), SDGs numeration (double coded, automatic by Goteo staff and manually afterwards by researchers) and the three footprints (defined by Goteo staff).",
+      "acquired_at": "2026-12-13T10:29:53+00:00"
+    },
+    {
+      "file_name": "Goteo_dataset_coded_v2.csv",
+      "dataverse_file_id": 3677118,
+      "download_url": "https://dataverse.harvard.edu/api/access/datafile/3677118?format=original",
+      "size_bytes": 2547015,
+      "sha256": "18e246dc2c24c70807828110ca6eea3915fa081cf4e2184275b66f3a0315fd0a",
+      "publisher_md5": null,
+      "description": "Table covering the descriptors of 487 Goteo.org campaigns. The values related to campaign descriptors have been originally user-generated, by campaign organisers and project leaders providing content via the Goteo registration form. It also includes data on \"match-funding\" campaign results, as well as variables coded regarding connection of campaigns to the 17 UN´s Sustainable Development Goals.",
+      "acquired_at": "2026-12-13T10:30:16+00:00"
+    },
+    {
+      "file_name": "Goteo_donations_detail_v3.csv",
+      "dataverse_file_id": 3767078,
+      "download_url": "https://dataverse.harvard.edu/api/access/datafile/3767078?format=original",
+      "size_bytes": 7106673,
+      "sha256": "371d950ceabe895437340690c66d35b6e54b066c691699f613f84927acdaf7cb",
+      "publisher_md5": null,
+      "description": "This table reflects the details of donations to each campaign: time, amount donated, user (anonymized), relation to match-funding mechanisms and date of the transaction, as well as if receiving a reward for the donation was declined by the user (a specific feature of Goteo). Also the messages of support received when donating, if any.",
+      "acquired_at": "2026-12-13T10:30:20+00:00"
+    },
+    {
+      "file_name": "Goteo_var_stats.csv",
+      "dataverse_file_id": 3677122,
+      "download_url": "https://dataverse.harvard.edu/api/access/datafile/3677122?format=original",
+      "size_bytes": 264400,
+      "sha256": "269ca9739f9092d450e2e2f76e108b1ac2490021b14d8dff1b5a73d56bfbfda5",
+      "publisher_md5": null,
+      "description": "This additional data set reflects the different variables of the main data set regarding Goteo crowdfunding and SDGs, for example with overall sums or skewness and kurtosis statistical analyses to characterise its variability.",
+      "acquired_at": "2026-12-13T10:30:23+00:00"
+    }
+  ]
+}

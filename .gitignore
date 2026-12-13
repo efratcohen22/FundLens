@@ -1,0 +1,34 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.coverage
+# node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+# data: raw files are re-downloadable (scripts/download_data.py); row-level outputs stay local
+data/raw/*
+data/processed/*
+data/quarantine/*
+!data/**/.gitkeep
+case-studies/uja/raw/*.pdf
+case-studies/uja/raw/*.xml
+# power bi local caches
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+# logs / temp
+logs/
+*.log
+*.tmp
