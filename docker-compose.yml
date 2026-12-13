@@ -1,0 +1,82 @@
+# docker compose up --build        site on http://localhost:8080
+# Passwords come from .env (copy .env.example and change them). Nothing has a default.
+name: fundlens
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fundlens}
+      POSTGRES_USER: ${POSTGRES_USER:-fundlens_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+      TZ: UTC
+    ports: ["127.0.0.1:5544:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      # Over TCP: during first start the image runs a socket-only server that is not ready for clients.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Downloads the public dataset, then migrates, loads and reconciles. Runs once and exits.
+  load:
+    build: &app
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: fundlens-api
+    command: sh -c "python scripts/download_data.py && python -m etl.pipeline"
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-fundlens}
+      POSTGRES_USER: ${POSTGRES_USER:-fundlens_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      ANALYTICS_DB_USER: ${ANALYTICS_DB_USER:-fundlens_reader}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD:?set it in .env}
+      BI_DB_USER: ${BI_DB_USER:-fundlens_bi}
+      BI_DB_PASSWORD: ${BI_DB_PASSWORD:?set it in .env}
+    volumes: ["data:/app/data"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # The API never receives the owner password, only the read-only role.
+  api:
+    build: *app
+    image: fundlens-api
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-fundlens}
+      ANALYTICS_DB_USER: ${ANALYTICS_DB_USER:-fundlens_reader}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD:?set it in .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      API_AUTH_TOKEN: ${API_AUTH_TOKEN:-}
+      CORS_ORIGINS: http://localhost:8080
+    volumes: ["logs:/app/logs", "data:/app/data:ro"]
+    depends_on:
+      load: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request as u; assert json.load(u.urlopen('http://127.0.0.1:8000/api/health'))['database']"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  db:
+  data:
+  logs:
