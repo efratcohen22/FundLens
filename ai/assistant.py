@@ -262,6 +262,11 @@ def _check_values(db: Connection, plan: Plan, filters: Filters, main: Metric, re
     _collect_facts(plan, main, result, total)
 
 
+def _ranked(rows: list[dict[str, Any]], main: Metric) -> list[dict[str, Any]]:
+    """Highest first. A group without a value (no denominator) cannot be ranked."""
+    return sorted((r for r in rows if r[main.id] is not None), key=lambda r: r[main.id], reverse=True)
+
+
 def _collect_facts(plan: Plan, main: Metric, result: Result, total: float | None) -> None:
     """Pre-calculated figures, so neither a template nor the model has to do arithmetic."""
     rows, facts = result.rows, result.facts
@@ -276,7 +281,7 @@ def _collect_facts(plan: Plan, main: Metric, result: Result, total: float | None
         for metric in result.metrics:
             add(metric.name, rows[0][metric.id], metric.unit)
         return
-    ranked = sorted(rows, key=lambda r: r[main.id], reverse=True)
+    ranked = _ranked(rows, main)
     high, low = ranked[0], ranked[-1]
     add(f"highest: {_label(high[plan.dimension], plan.dimension)}", high[main.id], main.unit)
     add(f"lowest: {_label(low[plan.dimension], plan.dimension)}", low[main.id], main.unit)
@@ -286,7 +291,7 @@ def _collect_facts(plan: Plan, main: Metric, result: Result, total: float | None
         if plan.intent == "ranking" and len(rows) > 1:
             add(
                 f"share of the {len(rows)} rows shown in the total",
-                sum(r[main.id] for r in rows) / total,
+                sum(r[main.id] for r in ranked) / total,
                 "percent",
             )
     if main.unit == "percent" and len(rows) > 1:
@@ -348,11 +353,15 @@ def _explain(plan: Plan, result: Result) -> Explanation:
         return Explanation(direct_answer=f"{name}{where} was {value}.", evidence=evidence, recommendations=[])
 
     dim = plan.dimension
-    ranked = sorted(rows, key=lambda r: r[main.id], reverse=True)
+    ranked = _ranked(rows, main)
     high, low = ranked[0], ranked[-1]
     top = rows[0] if plan.intent == "ranking" else high
     word = "lowest" if plan.intent == "ranking" and not plan.descending else "highest"
     answer = f"{_label(top[dim], dim)} had the {word} {name.lower()}{where}: {format_value(top[main.id], main.unit)}."
+    if plan.intent == "breakdown" and 2 <= len(ranked) <= 4:
+        # With a handful of groups the comparison itself is the answer.
+        parts = [f"{format_value(r[main.id], main.unit)} for {_label(r[dim], dim)}" for r in ranked]
+        answer = f"{name}{where} was {', '.join(parts[:-1])} and {parts[-1]}."
     evidence = []
     if plan.intent == "ranking":
         following = [f"{_label(r[dim], dim)} ({format_value(r[main.id], main.unit)})" for r in rows[1:4]]

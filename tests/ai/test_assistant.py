@@ -61,6 +61,26 @@ def test_small_groups_are_pointed_out(db):
     assert any("Fewer than 30 campaigns" in text for text in answer.limitations)
 
 
+def test_few_groups_are_compared_in_one_sentence(db):
+    answer = ask(db, "Do match-funded campaigns succeed more often than standard ones?")
+    assert "91.9% for Live match-funding" in answer.direct_answer
+    assert "82.6% for Standard crowdfunding" in answer.direct_answer
+
+
+def test_groups_without_a_value_do_not_break_the_ranking(db):
+    plan = Plan(
+        intent="breakdown",
+        metrics=["returning_backer_share"],
+        dimension="campaign",
+        limit=100,
+        descending=False,
+    )
+    assert (
+        ask(db, "returning share by campaign", model=StubModel(plan, wording("See the table."))).status
+        == "answered"
+    )
+
+
 def test_unsupported_metric_offers_real_alternatives(db):
     answer = ask(db, "What is our donor retention rate?")
     assert answer.status == "not_supported"

@@ -37,6 +37,7 @@ plugins = ["pydantic.mypy"]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
 markers = [
+    "expect_status(code): browser test that causes this HTTP status on purpose",
     "db: needs the loaded PostgreSQL warehouse",
     "live: calls the paid Claude API; runs only with FUNDLENS_LIVE_AI=1",
 ]
