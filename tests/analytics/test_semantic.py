@@ -21,7 +21,12 @@ PAIRS = {
     "campaigns_launched": "campaign_count", "campaign_success_rate": "success_rate",
     "campaign_goal_achievement": "goal_achievement", "average_days_to_goal": "days_to_goal",
     "campaign_backers": "backers", "new_backers": "new_backers", "returning_backer_share": "returning_share",
+    "returning_backers": "returning_backers", "gifts_per_backer": "gifts_per_backer",
 }  # fmt: skip
+
+
+def test_every_available_metric_has_an_independent_answer():
+    assert {m.id for m in AVAILABLE} == set(PAIRS)
 
 
 @pytest.mark.db

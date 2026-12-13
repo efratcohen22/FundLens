@@ -98,6 +98,8 @@ def key() -> dict[str, float | str | tuple[str, float]]:
         "days_to_goal": float(c[c["won"]]["days"].mean()),
         "backers": float(c["backers"].sum()),
         "new_backers": float(split["new"].sum()),
+        "returning_backers": float((split["backers"] - split["new"]).sum()),
+        "gifts_per_backer": float((~g["match"]).sum() / c["backers"].sum()),
         "returning_share": float((split["backers"] - split["new"]).sum() / split["backers"].sum()),
         "best_month": top(month),
         "worst_month_2018": low(month[[m for m in month.index if m.endswith("2018")]]),

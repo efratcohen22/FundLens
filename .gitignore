@@ -35,3 +35,8 @@ logs/
 
 # Third-party PDFs are downloaded by case-studies/uja/extract.py, not redistributed
 case-studies/uja/sources/
+
+# personal study notes, local only
+docs/INTERVIEW_PREPARATION.md
+docs/LEARNING_GUIDE_HE.md
+docs/RESUME_BULLETS.md
