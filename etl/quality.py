@@ -106,8 +106,7 @@ def build_report(raw: RawData, clean: CleanData, profile: pd.DataFrame, checks: 
         "campaign_backers": int(clean.campaigns["backers"].sum()),
         "anonymous_gifts": int(individual["is_anonymous"].sum()),
         "status_distribution": {
-            str(k): {"rows": int(v["size"]), "amount_eur": float(v["sum"])}
-            for k, v in by_status.iterrows()
+            str(k): {"rows": int(v["size"]), "amount_eur": float(v["sum"])} for k, v in by_status.iterrows()
         },
         "individual_gift_amount": {
             "mean": round(float(amounts.mean()), 2),

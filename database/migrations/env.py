@@ -7,9 +7,9 @@ from database.models import Base
 from etl.config import settings
 
 SCHEMAS = ("warehouse", "ops")
-target = context.config.attributes.get("database") or context.get_x_argument(
-    as_dictionary=True
-).get("database")
+target = context.config.attributes.get("database") or context.get_x_argument(as_dictionary=True).get(
+    "database"
+)
 
 
 def include_name(name, type_, parent_names):

@@ -124,9 +124,7 @@ class DimCampaign(Base):
     funding_type_key: Mapped[int] = mapped_column(
         ForeignKey("warehouse.dim_funding_type.funding_type_key"), index=True
     )
-    category_key: Mapped[int] = mapped_column(
-        ForeignKey("warehouse.dim_category.category_key"), index=True
-    )
+    category_key: Mapped[int] = mapped_column(ForeignKey("warehouse.dim_category.category_key"), index=True)
     matchfunding_call: Mapped[str | None] = mapped_column(String(60))
     language: Mapped[str] = mapped_column(String(20))
     legal_type: Mapped[str] = mapped_column(String(30))
@@ -146,9 +144,7 @@ class FactDonation(Base):
     __tablename__ = "fact_donations"
     __table_args__ = (
         CheckConstraint("amount_eur > 0", name="amount_positive"),
-        CheckConstraint(
-            "donation_type IN ('individual', 'institutional_match')", name="donation_type"
-        ),
+        CheckConstraint("donation_type IN ('individual', 'institutional_match')", name="donation_type"),
         Index("ix_fact_donations_campaign_date", "campaign_key", "date_key"),
         {"schema": "warehouse"},
     )
@@ -157,9 +153,7 @@ class FactDonation(Base):
     )
     campaign_key: Mapped[int] = mapped_column(ForeignKey("warehouse.dim_campaign.campaign_key"))
     date_key: Mapped[int] = mapped_column(ForeignKey("warehouse.dim_date.date_key"), index=True)
-    status_key: Mapped[int] = mapped_column(
-        ForeignKey("warehouse.dim_donation_status.status_key")
-    )
+    status_key: Mapped[int] = mapped_column(ForeignKey("warehouse.dim_donation_status.status_key"))
     gift_band_key: Mapped[int] = mapped_column(ForeignKey("warehouse.dim_gift_band.gift_band_key"))
     donated_at: Mapped[datetime] = mapped_column(DateTime)
     amount_eur: Mapped[Decimal] = mapped_column(Money)
@@ -187,9 +181,7 @@ class FactCampaignPerformance(Base):
     campaign_key: Mapped[int] = mapped_column(
         ForeignKey("warehouse.dim_campaign.campaign_key"), primary_key=True, autoincrement=False
     )
-    published_date_key: Mapped[int] = mapped_column(
-        ForeignKey("warehouse.dim_date.date_key"), index=True
-    )
+    published_date_key: Mapped[int] = mapped_column(ForeignKey("warehouse.dim_date.date_key"), index=True)
     published_amount: Mapped[Decimal] = mapped_column(Money)
     published_matched: Mapped[Decimal | None] = mapped_column(Money)
     published_returned: Mapped[Decimal | None] = mapped_column(Money)

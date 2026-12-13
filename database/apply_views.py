@@ -22,9 +22,9 @@ def ensure_role(cursor: Cursor, name: str, password: str, schema: str) -> None:
     cursor.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (name,))
     verb = sql.SQL("ALTER" if cursor.fetchone() else "CREATE")
     statements = [
-        sql.SQL(
-            "{} ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD {}"
-        ).format(verb, role, sql.Literal(password)),
+        sql.SQL("{} ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD {}").format(
+            verb, role, sql.Literal(password)
+        ),
         sql.SQL("ALTER ROLE {} SET default_transaction_read_only = on").format(role),
         sql.SQL("ALTER ROLE {} SET search_path = {}").format(role, target),
         sql.SQL("GRANT USAGE ON SCHEMA {} TO {}").format(target, role),
@@ -38,7 +38,7 @@ def apply_views(engine: Engine) -> None:
     """One transaction: readers see either the old views or the new ones."""
     connection = engine.raw_connection()
     try:
-        with connection.cursor() as cursor:
+        with connection.cursor() as cursor:  # type: ignore[attr-defined]
             cursor.execute("REVOKE ALL ON SCHEMA public FROM PUBLIC")
             for schema in ("bi", "analytics"):
                 cursor.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
@@ -46,9 +46,7 @@ def apply_views(engine: Engine) -> None:
                 cursor.execute(f"CREATE SCHEMA {schema}")
             for path in sorted(VIEW_DIR.glob("*.sql")):
                 cursor.execute(path.read_text("utf-8"))
-            ensure_role(
-                cursor, settings.analytics_db_user, settings.analytics_db_password, "analytics"
-            )
+            ensure_role(cursor, settings.analytics_db_user, settings.analytics_db_password, "analytics")
             ensure_role(cursor, settings.bi_db_user, settings.bi_db_password, "bi")
             cursor.execute(
                 sql.SQL("ALTER ROLE {} SET statement_timeout = '8s'").format(

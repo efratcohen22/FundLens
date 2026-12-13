@@ -1,0 +1,42 @@
+[project]
+name = "fundlens"
+version = "1.0.0"
+description = "Fundraising intelligence platform on the public Goteo crowdfunding dataset"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".claude", "notebooks", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+    "RUF012", # SQLAlchemy __table_args__ are class-level by design
+    "SIM117", # nested with blocks read better around COPY
+    "S608",   # SQL text is assembled from constants only; values are always bound (tests/security proves it)
+    "E501",   # the formatter wraps code; what is left is SQL, DAX and prose that reads better unbroken
+    "S101",   # assert narrows types; tests use it
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+"scripts/*" = ["S603", "S607", "E402"]
+"powerbi/*" = ["S603", "S607"]
+"database/queries/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["etl", "semantic", "backend", "ai"]
+ignore_missing_imports = true
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "db: needs the loaded PostgreSQL warehouse",
+    "live: calls the paid Claude API; runs only with FUNDLENS_LIVE_AI=1",
+]

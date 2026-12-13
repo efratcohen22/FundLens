@@ -64,9 +64,9 @@ def check_schemas() -> dict[str, Any]:
 
 def check_offline_model(mcp: PowerBIMcp) -> dict[str, Any]:
     folder = str((HERE / "FundLens.SemanticModel" / "definition").resolve())
-    loaded = mcp.call(
-        "connection_operations", request={"operation": "ConnectFolder", "folderPath": folder}
-    )["data"]
+    loaded = mcp.call("connection_operations", request={"operation": "ConnectFolder", "folderPath": folder})[
+        "data"
+    ]
     relations = mcp.call("relationship_operations", request={"operation": "List"})["data"]
     return {
         "status": "passed",
@@ -142,7 +142,7 @@ def check_live_model(mcp: PowerBIMcp) -> dict[str, Any]:
         months = dax_rows(
             mcp,
             "EVALUATE SUMMARIZECOLUMNS ( 'Date'[Year Month], "
-            '"v", [Total Collected Funding] ) ORDER BY \'Date\'[Year Month]',
+            "\"v\", [Total Collected Funding] ) ORDER BY 'Date'[Year Month]",
         )
         dax_months = {r["Year Month"]: r["v"] for r in months if r.get("v")}
         sql_months = {

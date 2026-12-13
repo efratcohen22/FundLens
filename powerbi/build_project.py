@@ -24,17 +24,13 @@ SAMPLE = Path(__file__).parent / "sample-data"
 def export_sample_data() -> int:
     """Export the bi views with the least-privileged BI role."""
     SAMPLE.mkdir(exist_ok=True)
-    engine = create_engine(
-        settings.url().set(username=settings.bi_db_user, password=settings.bi_db_password)
-    )
+    engine = create_engine(settings.url().set(username=settings.bi_db_user, password=settings.bi_db_password))
     rows = 0
     with engine.connect() as connection:
         for table in TABLES:
             columns = ", ".join(c.source for c in table.columns)
             order = table.columns[0].source
-            frame = pd.read_sql(
-                text(f"SELECT {columns} FROM bi.{table.view} ORDER BY {order}"), connection
-            )
+            frame = pd.read_sql(text(f"SELECT {columns} FROM bi.{table.view} ORDER BY {order}"), connection)
             for column in table.columns:
                 if column.type == "int":
                     frame[column.source] = frame[column.source].astype("Int64")

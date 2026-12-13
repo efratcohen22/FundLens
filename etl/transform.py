@@ -185,14 +185,10 @@ def transform_donations(
         {
             "donation_key": raw["source_row"],
             "project_id": raw["PROJECT ID"].str.strip(),
-            "donated_at": pd.to_datetime(
-                raw["D_DATETIME"], format="%Y-%m-%d %H:%M:%S", errors="coerce"
-            ),
+            "donated_at": pd.to_datetime(raw["D_DATETIME"], format="%Y-%m-%d %H:%M:%S", errors="coerce"),
             "amount_eur": pd.to_numeric(raw["D_AMOUNT"], errors="coerce"),
             "status_code": raw["D_STATUS"].str.strip().map(cfg["donation_status"]),
-            "donation_type": np.where(
-                yes_no(raw["D_MATCHES"]), "institutional_match", "individual"
-            ),
+            "donation_type": np.where(yes_no(raw["D_MATCHES"]), "institutional_match", "individual"),
             "is_anonymous": users.eq(cfg["donor_identity"]["anonymous_code"]),
             "received_match": yes_no(raw["D_MATCHED"]),
             "reward_declined": yes_no(raw["REWARD RESIGN"]),

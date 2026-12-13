@@ -15,7 +15,7 @@ from sqlalchemy import create_engine, text
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from etl.config import settings  # noqa: E402
+from etl.config import settings
 
 QUERY_DIR = ROOT / "database" / "queries"
 

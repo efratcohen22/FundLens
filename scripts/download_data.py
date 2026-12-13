@@ -13,7 +13,7 @@ import argparse
 import hashlib
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
@@ -110,7 +110,7 @@ def main() -> int:
                 "publisher_md5": None if is_tabular else data_file["md5"],
                 "description": entry.get("description", "").strip(),
                 "acquired_at": previous.get(target.name, {}).get("acquired_at")
-                or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                or datetime.now(UTC).isoformat(timespec="seconds"),
             }
         )
         print(f"ok  {target.name:40s} {size:>10,} bytes  sha256={sha256[:16]}...")

@@ -215,7 +215,9 @@ def build_model(sample_folder: str) -> list[Measure]:
     names = [t.name for t in TABLES] + [MEASURES]
     order = json.dumps([*PARAMETERS, "LoadTable", *names])
     refs = "\n".join(f"ref table {q(n)}" for n in names)
-    write(definition / "model.tmdl", f"""\
+    write(
+        definition / "model.tmdl",
+        f"""\
 model Model
 \tculture: en-US
 \tdefaultPowerBIDataSourceVersion: powerBI_V3
@@ -227,7 +229,8 @@ model Model
 \tannotation __PBI_TimeIntelligenceEnabled = 0
 
 {refs}
-""")
+""",
+    )
     write(definition / "expressions.tmdl", expressions_tmdl(sample_folder))
     write(definition / "relationships.tmdl", "\n\n".join(
         f"relationship {guid(f'{a}.{b}->{c}')}\n\tfromColumn: {q(a)}.{q(b)}\n\ttoColumn: {q(c)}.{q(d)}"

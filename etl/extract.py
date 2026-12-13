@@ -55,13 +55,9 @@ def read_text_csv(path: Path) -> pd.DataFrame:
 
 def extract(raw_dir: Path = RAW_DIR) -> RawData:
     source = rules()["source"]
-    donations = check_schema(
-        read_text_csv(raw_dir / source["donations"]), DONATION_COLUMNS, "donations"
-    )
+    donations = check_schema(read_text_csv(raw_dir / source["donations"]), DONATION_COLUMNS, "donations")
     donations.insert(0, "source_row", range(2, len(donations) + 2))  # line number in the CSV
-    campaigns = check_schema(
-        read_text_csv(raw_dir / source["campaigns"]), CAMPAIGN_COLUMNS, "campaigns"
-    )
+    campaigns = check_schema(read_text_csv(raw_dir / source["campaigns"]), CAMPAIGN_COLUMNS, "campaigns")
     book = raw_dir / source["categories"]
     return RawData(
         donations=donations,

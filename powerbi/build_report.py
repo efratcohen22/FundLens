@@ -146,8 +146,16 @@ class Page:
     def header(self, subtitle: str) -> None:
         self.text(M - 6, 2, 600, 46, f"FundLens  {self.title}", 16)
         self.text(M - 6, 36, 800, 34, subtitle, 9, bold=False, tint=SLATE)
-        self.add("pageNavigator", 640, 12, W - M - 640, 34, container=PLAIN, alt="Page navigation",
-                 objects={"pages": props(showHiddenPages=lit(False), showTooltipPages=lit(False))})
+        self.add(
+            "pageNavigator",
+            640,
+            12,
+            W - M - 640,
+            34,
+            container=PLAIN,
+            alt="Page navigation",
+            objects={"pages": props(showHiddenPages=lit(False), showTooltipPages=lit(False))},
+        )
 
     def slicers(self) -> None:
         y, h = 70, 58

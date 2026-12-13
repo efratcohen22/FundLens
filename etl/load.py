@@ -29,7 +29,7 @@ WAREHOUSE_TABLES = [
 def copy_rows(connection: Connection, table: str, columns: list[str], rows: Iterable[tuple]) -> int:
     """COPY is one round trip, which makes 65k rows load in about a second."""
     count = 0
-    with connection.connection.cursor() as cursor:
+    with connection.connection.cursor() as cursor:  # type: ignore[attr-defined]
         with cursor.copy(f"COPY {table} ({', '.join(columns)}) FROM STDIN") as copy:
             for row in rows:
                 copy.write_row(row)
@@ -58,7 +58,7 @@ def build_dates() -> pd.DataFrame:
             "month_name": days.dt.month_name(),
             "month_start": days.dt.to_period("M").dt.start_time.dt.date,
             "year_month": days.dt.strftime("%Y-%m"),
-            "iso_weekday": days.dt.dayofweek + 1,
+            "iso_weekday": days.dt.day_of_week + 1,
             "weekday_name": days.dt.day_name(),
             "is_stable_window": days.between(start, end),
         }

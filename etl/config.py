@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     bi_db_user: str = "fundlens_bi"
     bi_db_password: str = ""
     anthropic_api_key: str = ""
-    anthropic_model: str = "claude-sonnet-5-5"
+    anthropic_model: str = "claude-opus-5-5"
     api_auth_token: str = ""
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 

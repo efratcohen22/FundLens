@@ -69,7 +69,8 @@ class Query:
 
 def where_clause(view: str, filters: Filters, *, use_dates: bool = True) -> tuple[str, dict]:
     """User values only ever travel as bound parameters."""
-    conditions, params = [], {}
+    conditions: list[str] = []
+    params: dict[str, Any] = {}
     if use_dates and filters.date_from:
         conditions.append(f"{DATE_COLUMN[view]} >= :date_from")
         params["date_from"] = filters.date_from
@@ -119,8 +120,7 @@ def compile_query(
         column = DIMENSIONS[view].get(dimension)
         if not column:
             raise SemanticError(
-                f"{metrics[0].name} cannot be split by {dimension}. "
-                f"Available: {', '.join(DIMENSIONS[view])}"
+                f"{metrics[0].name} cannot be split by {dimension}. Available: {', '.join(DIMENSIONS[view])}"
             )
     if ignores_dates and dimension in TIME_DIMENSIONS:
         raise SemanticError(f"{metrics[0].name} compares two fixed periods, so it has no trend")
@@ -173,9 +173,7 @@ def metric_values(
     groups: dict[tuple, list[str]] = {}
     for metric in resolve(metric_ids):
         if metric.status != "unsupported":
-            groups.setdefault((metric.view, metric.base, metric.ignores_date_filter), []).append(
-                metric.id
-            )
+            groups.setdefault((metric.view, metric.base, metric.ignores_date_filter), []).append(metric.id)
     for ids in groups.values():
         values.update(run_query(connection, compile_query(ids, filters=filters))[0])
     return values
