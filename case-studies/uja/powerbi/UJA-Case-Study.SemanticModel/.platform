@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "UJA-Case-Study"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6ab0f0d8-abb3-5c6e-a02c-1cbca2e6f985"
+  }
+}

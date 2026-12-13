@@ -24,6 +24,7 @@ ignore = [
 "tests/*" = ["S105", "S106"]
 "scripts/*" = ["S603", "S607", "E402"]
 "powerbi/*" = ["S603", "S607"]
+"case-studies/*" = ["E402"]
 "database/queries/*" = ["E501"]
 
 [tool.mypy]

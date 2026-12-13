@@ -1,0 +1,199 @@
+// Form 990 contributions and grants received, including transfers from related organizations.
+Contributions =
+SUM ( 'Form 990'[Contributions Amount] )
+
+// Form 990 total revenue.
+Total Revenue =
+SUM ( 'Form 990'[Total Revenue Amount] )
+
+// Form 990 total functional expenses.
+Total Expenses =
+SUM ( 'Form 990'[Total Expenses Amount] )
+
+// Revenue minus expenses.
+Surplus =
+[Total Revenue] - [Total Expenses]
+
+// Net assets at June 30 of the latest selected year. Balances are never summed over years.
+Net Assets =
+CALCULATE (
+    SUM ( 'Form 990'[Net Assets Amount] ),
+    'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] )
+)
+
+// Change from the previous fiscal year.
+Contributions Growth =
+VAR CurrentYear = MAX ( 'Fiscal Year'[Year Number] )
+VAR CurrentValue = [Contributions]
+VAR PriorValue = CALCULATE ( [Contributions], REMOVEFILTERS ( 'Fiscal Year' ), 'Fiscal Year'[Year Number] = CurrentYear - 1 )
+RETURN IF ( HASONEVALUE ( 'Fiscal Year'[Year Number] ) && NOT ISBLANK ( CurrentValue ), DIVIDE ( CurrentValue - PriorValue, PriorValue ) )
+
+// All contributions in the audited statements, with and without donor restrictions.
+Reported Contributions =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "contributions_unrestricted", "contributions_restricted" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+)
+
+// Transfers from entities under common control, such as the Jewish Communal Fund.
+From Related Organizations =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "related_unrestricted", "related_restricted" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+)
+
+// Contributions from donors outside the group.
+Outside Contributions =
+[Reported Contributions] - [From Related Organizations]
+
+// Israel Emergency campaign, before the provision for uncollectible pledges.
+Israel Emergency =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "israel_emergency" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+)
+
+// Outside contributions without the emergency campaign. Slightly understated, see Israel Emergency.
+Underlying Giving =
+[Outside Contributions] - [Israel Emergency]
+
+// Change from the previous fiscal year.
+Underlying Growth =
+VAR CurrentYear = MAX ( 'Fiscal Year'[Year Number] )
+VAR CurrentValue = [Underlying Giving]
+VAR PriorValue = CALCULATE ( [Underlying Giving], REMOVEFILTERS ( 'Fiscal Year' ), 'Fiscal Year'[Year Number] = CurrentYear - 1 )
+RETURN IF ( HASONEVALUE ( 'Fiscal Year'[Year Number] ) && NOT ISBLANK ( CurrentValue ), DIVIDE ( CurrentValue - PriorValue, PriorValue ) )
+
+// Annual campaign, before event costs and uncollectible pledges.
+Annual Giving =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "annual_giving_unrestricted", "annual_giving_restricted" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+)
+
+// Legacies and bequests.
+Bequests =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "legacies_unrestricted", "legacies_restricted" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+)
+
+// Grants awarded by UJA-Federation itself.
+Grants =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "grants" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+)
+
+// Total expenses before transfers to related entities.
+Audited Expenses =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "total_expenses" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+)
+
+// Grants and other program services divided by total expenses.
+Program Share =
+DIVIDE (
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "program_total" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+),
+[Audited Expenses]
+)
+
+// Fundraising expense per dollar of outside contributions. Event costs are not included.
+Cents to Raise a Dollar =
+100 * DIVIDE (
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "fundraising" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+),
+[Outside Contributions]
+)
+
+// The same cost per dollar of underlying giving.
+Cents Without Emergency =
+100 * DIVIDE (
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] IN { "fundraising" },
+    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+),
+[Underlying Giving]
+)
+
+// Grants of the Jewish Communal Fund, a donor-advised fund sponsor inside the consolidated group.
+Communal Fund Grants =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] = "grants",
+    'Audited Lines'[Reporting Entity] = "Jewish Communal Fund"
+)
+
+// Grants of the whole consolidated group.
+Consolidated Grants =
+CALCULATE (
+    SUM ( 'Audited Lines'[Amount] ),
+    'Statement Line'[Line Key] = "grants",
+    'Audited Lines'[Reporting Entity] = "Consolidated total"
+)
+
+// Any statement line, USD thousands. UJA-Federation unless one entity is selected.
+Line Amount =
+VAR Entity = SELECTEDVALUE ( 'Audited Lines'[Reporting Entity], "UJA-Federation" )
+RETURN
+    CALCULATE ( SUM ( 'Audited Lines'[Amount] ), 'Audited Lines'[Reporting Entity] = Entity )
+
+// Contributions in the latest selected fiscal year.
+Latest Contributions =
+CALCULATE ( [Contributions], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Total Revenue in the latest selected fiscal year.
+Latest Total Revenue =
+CALCULATE ( [Total Revenue], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Total Expenses in the latest selected fiscal year.
+Latest Total Expenses =
+CALCULATE ( [Total Expenses], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Surplus in the latest selected fiscal year.
+Latest Surplus =
+CALCULATE ( [Surplus], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Net Assets in the latest selected fiscal year.
+Latest Net Assets =
+CALCULATE ( [Net Assets], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Outside Contributions in the latest selected fiscal year.
+Latest Outside Contributions =
+CALCULATE ( [Outside Contributions], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Underlying Giving in the latest selected fiscal year.
+Latest Underlying Giving =
+CALCULATE ( [Underlying Giving], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Grants in the latest selected fiscal year.
+Latest Grants =
+CALCULATE ( [Grants], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Program Share in the latest selected fiscal year.
+Latest Program Share =
+CALCULATE ( [Program Share], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// Cents to Raise a Dollar in the latest selected fiscal year.
+Latest Cents to Raise a Dollar =
+CALCULATE ( [Cents to Raise a Dollar], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+
+// The fiscal year shown on the cards.
+Latest Year =
+"Figures for FY" & MAX ( 'Fiscal Year'[Year Number] )

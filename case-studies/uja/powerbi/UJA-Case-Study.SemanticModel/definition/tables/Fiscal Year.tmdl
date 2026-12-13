@@ -1,0 +1,42 @@
+/// One row per fiscal year, July 1 to June 30.
+table 'Fiscal Year'
+	lineageTag: 32e47de1-0c0d-54d1-82b2-a1ae1d961ff2
+
+	column 'Year Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 06b2c714-4194-5645-8a1c-3324d0a87fd7
+		summarizeBy: none
+		sourceColumn: Year Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Year'
+		dataType: string
+		lineageTag: c07f3ab9-d4f1-5f41-a01a-308a30588cd6
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+		sortByColumn: 'Year Number'
+
+		annotation SummarizationSetBy = User
+
+	/// True for FY2022 to FY2025
+	column 'Has Audited Detail'
+		dataType: boolean
+		lineageTag: 3b69a473-c62a-5549-97db-9ff9d15c5bab
+		summarizeBy: none
+		sourceColumn: Has Audited Detail
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fiscal Year' = m
+		mode: import
+		source =
+				let
+				    // From case-studies/uja/data. Rebuild with build_powerbi.py.
+				    RawRows = Json.Document("[[2011, ""FY2011"", false], [2012, ""FY2012"", false], [2013, ""FY2013"", false], [2014, ""FY2014"", false], [2015, ""FY2015"", false], [2016, ""FY2016"", false], [2017, ""FY2017"", false], [2018, ""FY2018"", false], [2019, ""FY2019"", false], [2020, ""FY2020"", false], [2021, ""FY2021"", false], [2022, ""FY2022"", true], [2023, ""FY2023"", true], [2024, ""FY2024"", true], [2025, ""FY2025"", true]]"),
+				    Loaded = Table.FromRows(RawRows, {"Year Number", "Fiscal Year", "Has Audited Detail"}),
+				    Typed = Table.TransformColumnTypes(Loaded, {{"Year Number", Int64.Type}, {"Fiscal Year", type text}, {"Has Audited Detail", type logical}}, "en-US")
+				in
+				    Typed

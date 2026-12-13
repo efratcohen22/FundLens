@@ -1,0 +1,16 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+	annotation PBI_QueryOrder = ["Fiscal Year", "Form 990", "Statement Line", "Audited Lines", "Filing", "Key Measures"]
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'Fiscal Year'
+ref table 'Form 990'
+ref table 'Statement Line'
+ref table 'Audited Lines'
+ref table Filing
+ref table 'Key Measures'

@@ -1,0 +1,50 @@
+/// Lines read from the audited statements of activities.
+table 'Statement Line'
+	lineageTag: 7bf66f8a-85bb-5e5a-a6b2-a253a938c60c
+
+	column 'Line Key'
+		dataType: string
+		isHidden
+		lineageTag: 171b53ec-0a3d-5aab-ae67-44a3478c9dcf
+		summarizeBy: none
+		sourceColumn: Line Key
+
+		annotation SummarizationSetBy = User
+
+	column Line
+		dataType: string
+		lineageTag: 270be50b-f8ad-5547-9729-d4b9e31bed80
+		summarizeBy: none
+		sourceColumn: Line
+		sortByColumn: 'Line Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Line Group'
+		dataType: string
+		lineageTag: 8b7a397f-95b4-5cba-a545-647b2ba589fa
+		summarizeBy: none
+		sourceColumn: Line Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Line Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f7c1e897-ff65-5cb3-b93b-6f2b71a59931
+		summarizeBy: none
+		sourceColumn: Line Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Statement Line' = m
+		mode: import
+		source =
+				let
+				    // From case-studies/uja/data. Rebuild with build_powerbi.py.
+				    RawRows = Json.Document("[[""annual_giving_unrestricted"", ""Annual giving, unrestricted"", ""Giving"", 1], [""annual_giving_restricted"", ""Annual giving, restricted"", ""Giving"", 2], [""special_giving_restricted"", ""Special giving, restricted (includes Israel Emergency)"", ""Giving"", 3], [""israel_emergency"", ""Of which Israel Emergency campaign"", ""Giving"", 4], [""endowment_contributions"", ""Endowment contributions"", ""Giving"", 5], [""legacies_unrestricted"", ""Legacies and bequests, unrestricted"", ""Giving"", 6], [""legacies_restricted"", ""Legacies and bequests, restricted"", ""Giving"", 7], [""split_interest_unrestricted"", ""Split-interest agreements, unrestricted"", ""Giving"", 8], [""split_interest_restricted"", ""Split-interest agreements, restricted"", ""Giving"", 9], [""split_interest_change_unrestricted"", ""Change in split-interest value, unrestricted"", ""Giving"", 10], [""split_interest_change_restricted"", ""Change in split-interest value, restricted"", ""Giving"", 11], [""donated_goods"", ""Donated goods and services"", ""Giving"", 12], [""uncollectible_unrestricted"", ""Provision for uncollectible pledges, unrestricted"", ""Giving"", 13], [""uncollectible_restricted"", ""Provision for uncollectible pledges, restricted"", ""Giving"", 14], [""event_revenue"", ""Of which event and mission revenue"", ""Giving"", 15], [""event_costs"", ""Event and mission costs"", ""Giving"", 16], [""related_unrestricted"", ""From related organizations, unrestricted"", ""Related organizations"", 17], [""related_restricted"", ""From related organizations, restricted"", ""Related organizations"", 18], [""contributions_unrestricted"", ""Total contributions, unrestricted"", ""Totals"", 19], [""contributions_restricted"", ""Total contributions, restricted"", ""Totals"", 20], [""grants"", ""Grants"", ""Spending"", 21], [""other_program"", ""Other program services"", ""Spending"", 22], [""program_total"", ""Total program services"", ""Spending"", 23], [""fundraising"", ""Fundraising"", ""Spending"", 24], [""management_general"", ""Management and general"", ""Spending"", 25], [""total_expenses"", ""Total expenses"", ""Spending"", 26], [""donor_designation"", ""Changes of donor's designation"", ""Other changes"", 27], [""dissolution_distribution"", ""Received from dissolved Gruss Funds"", ""Other changes"", 28], [""net_assets_begin"", ""Net assets, beginning of year"", ""Net assets"", 29], [""net_assets_end"", ""Net assets, end of year"", ""Net assets"", 30]]"),
+				    Loaded = Table.FromRows(RawRows, {"Line Key", "Line", "Line Group", "Line Order"}),
+				    Typed = Table.TransformColumnTypes(Loaded, {{"Line Key", type text}, {"Line", type text}, {"Line Group", type text}, {"Line Order", Int64.Type}}, "en-US")
+				in
+				    Typed

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import uuid
+from collections.abc import Callable
 from pathlib import Path
 
 from powerbi.model_spec import (
@@ -113,7 +114,7 @@ in
     Renamed"""
 
 
-def table_tmdl(table: Table) -> str:
+def table_tmdl(table: Table, query: str) -> str:
     out = [f"/// {table.description}", f"table {q(table.name)}",
            f"\tlineageTag: {guid(table.name)}"]  # fmt: skip
     if table.hidden:
@@ -147,7 +148,7 @@ def table_tmdl(table: Table) -> str:
                     f"\t\t\tlineageTag: {guid(table.name + '/h/' + name + level)}",
                     f"\t\t\tcolumn: {q(level)}"]  # fmt: skip
     out += ["", f"\tpartition {q(table.name)} = m", "\t\tmode: import", "\t\tsource =",
-            indent(table_query(table), 4)]  # fmt: skip
+            indent(query, 4)]  # fmt: skip
     return "\n".join(out)
 
 
@@ -182,38 +183,43 @@ def measures_tmdl(measures: list[Measure]) -> str:
     return "\n".join(out)
 
 
-def expressions_tmdl(sample_folder: str) -> str:
-    out = []
+def shared_expressions(sample_folder: str) -> dict[str, str]:
+    out = {}
     for name, (default, allowed, description) in PARAMETERS.items():
         value = sample_folder if name == "SampleFolder" else default
         options = f", List={{{', '.join(json.dumps(a) for a in allowed)}}}" if allowed else ""
-        out += [f"/// {description}",
+        out[name] = "\n".join([f"/// {description}",
                 f'expression {name} = "{value}" meta [IsParameterQuery=true{options}, '
                 f'Type="Text", IsParameterQueryRequired=true]',
                 f"\tlineageTag: {guid('p/' + name)}", "",
-                "\tannotation PBI_ResultType = Text", ""]  # fmt: skip
-    out += ["/// Reads one bi view from PostgreSQL, or its CSV export.", "expression LoadTable =",
+                "\tannotation PBI_ResultType = Text", ""])  # fmt: skip
+    out["LoadTable"] = "\n".join(["/// Reads one bi view from PostgreSQL, or its CSV export.", "expression LoadTable =",
             indent(LOAD_TABLE, 2), f"\tlineageTag: {guid('LoadTable')}", "",
-            "\tannotation PBI_ResultType = Function"]  # fmt: skip
-    return "\n".join(out)
+            "\tannotation PBI_ResultType = Function"])  # fmt: skip
+    return out
 
 
-def build_model(sample_folder: str) -> list[Measure]:
-    definition = MODEL / "definition"
+def write_model(
+    model: Path, name: str, tables: list[Table], relationships: list[tuple[str, str, str, str]],
+    measures: list[Measure], expressions: dict[str, str], query: Callable[[Table], str] = table_query,
+    logical_id: str = "SemanticModel",
+) -> None:  # fmt: skip
+    """Write one semantic model folder. `expressions` maps a shared query name to its TMDL."""
+    definition = model / "definition"
     for old in definition.rglob("*.tmdl"):
         old.unlink()
-    write_json(MODEL / "definition.pbism", {
+    write_json(model / "definition.pbism", {
         "$schema": f"{SCHEMAS}/item/semanticModel/definitionProperties/1.0.0/schema.json",
         "version": "4.2", "settings": {},
     })  # fmt: skip
-    write_json(MODEL / ".platform", {
+    write_json(model / ".platform", {
         "$schema": f"{SCHEMAS}/gitIntegration/platformProperties/2.0.0/schema.json",
-        "metadata": {"type": "SemanticModel", "displayName": "FundLens"},
-        "config": {"version": "2.0", "logicalId": guid("SemanticModel")},
+        "metadata": {"type": "SemanticModel", "displayName": name},
+        "config": {"version": "2.0", "logicalId": guid(logical_id)},
     })  # fmt: skip
     write(definition / "database.tmdl", "database\n\tcompatibilityLevel: 1600")
-    names = [t.name for t in TABLES] + [MEASURES]
-    order = json.dumps([*PARAMETERS, "LoadTable", *names])
+    names = [t.name for t in tables] + [MEASURES]
+    order = json.dumps([*expressions, *names])
     refs = "\n".join(f"ref table {q(n)}" for n in names)
     write(
         definition / "model.tmdl",
@@ -231,16 +237,20 @@ model Model
 {refs}
 """,
     )
-    write(definition / "expressions.tmdl", expressions_tmdl(sample_folder))
+    if expressions:
+        write(definition / "expressions.tmdl", "\n".join(expressions.values()))
     write(definition / "relationships.tmdl", "\n\n".join(
         f"relationship {guid(f'{a}.{b}->{c}')}\n\tfromColumn: {q(a)}.{q(b)}\n\ttoColumn: {q(c)}.{q(d)}"
-        for a, b, c, d in RELATIONSHIPS
+        for a, b, c, d in relationships
     ))  # fmt: skip
-    for table in TABLES:
-        write(definition / "tables" / f"{table.name}.tmdl", table_tmdl(table))
-    measures = all_measures()
+    for table in tables:
+        write(definition / "tables" / f"{table.name}.tmdl", table_tmdl(table, query(table)))
     write(definition / "tables" / f"{MEASURES}.tmdl", measures_tmdl(measures))
 
+
+def build_model(sample_folder: str) -> list[Measure]:
+    measures = all_measures()
+    write_model(MODEL, "FundLens", TABLES, RELATIONSHIPS, measures, shared_expressions(sample_folder))
     # Readable copies for reviewers who do not open Power BI.
     write(HERE / "dax" / "measures.dax", "\n\n".join(
         f"// {m.folder}: {m.description}\n{m.name} =\n{m.dax}" for m in measures
@@ -251,4 +261,4 @@ model Model
     return measures
 
 
-__all__ = ["EUR", "INT", "MEASURES", "SCHEMAS", "build_model", "guid", "write", "write_json"]
+__all__ = ["EUR", "INT", "MEASURES", "SCHEMAS", "build_model", "guid", "write", "write_json", "write_model"]

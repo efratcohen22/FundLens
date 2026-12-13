@@ -1,0 +1,72 @@
+/// Form 990 totals. One row per fiscal year.
+table 'Form 990'
+	lineageTag: df193b1b-b7be-5d11-a591-e1aec50d66ba
+
+	column 'Year Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5e7c27ae-de4e-5a97-88cb-036af88a8eed
+		summarizeBy: none
+		sourceColumn: Year Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Total Revenue Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0
+		lineageTag: 3db79dd3-cc4b-5654-9cc5-e4137e7a4c8c
+		summarizeBy: none
+		sourceColumn: Total Revenue Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Contributions Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0
+		lineageTag: 6ce19bf3-1355-5696-adda-19ba5aadea1f
+		summarizeBy: none
+		sourceColumn: Contributions Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Total Expenses Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0
+		lineageTag: 8f9f4923-4a63-5ee1-9358-e548d7353e18
+		summarizeBy: none
+		sourceColumn: Total Expenses Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Net Assets Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0
+		lineageTag: 0f85a3f0-b90b-5a23-8f7e-1d2493d6f62d
+		summarizeBy: none
+		sourceColumn: Net Assets Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Retrieved From'
+		dataType: string
+		lineageTag: 1c5e9416-e5fd-56ec-a3e8-c8b6c525dfc9
+		summarizeBy: none
+		sourceColumn: Retrieved From
+
+		annotation SummarizationSetBy = User
+
+	partition 'Form 990' = m
+		mode: import
+		source =
+				let
+				    // From case-studies/uja/data. Rebuild with build_powerbi.py.
+				    RawRows = Json.Document("[[2011, 234446000, 152562000, 216229000, 1019192000, ""API""], [2012, 212948000, 189539000, 212758000, 1001134000, ""API""], [2013, 208894000, 168819000, 224965000, 1072119000, ""API""], [2014, 241318000, 167268000, 219205000, 1186310000, ""API""], [2015, 215288000, 179938000, 242583000, 1160587000, ""API""], [2016, 223386000, 175930000, 235547000, 1079376000, ""API""], [2017, 251418000, 209725000, 236483000, 1180117000, ""API""], [2018, 286344000, 217753000, 241337000, 1244739000, ""API""], [2019, 276193000, 184455000, 252005000, 1233528000, ""API""], [2020, 239679000, 192741000, 250410000, 1208953000, ""API""], [2021, 333983000, 224911000, 258982000, 1506417000, ""API""], [2022, 293986000, 234500000, 258768000, 1392790000, ""API""], [2023, 262184000, 209215000, 272160000, 1446740000, ""API""], [2024, 484266000, 424217000, 358630000, 1644830000, ""API""], [2025, 350493949, 280005322, 373956755, 1703893542, ""Profile page""]]"),
+				    Loaded = Table.FromRows(RawRows, {"Year Number", "Total Revenue Amount", "Contributions Amount", "Total Expenses Amount", "Net Assets Amount", "Retrieved From"}),
+				    Typed = Table.TransformColumnTypes(Loaded, {{"Year Number", Int64.Type}, {"Total Revenue Amount", Currency.Type}, {"Contributions Amount", Currency.Type}, {"Total Expenses Amount", Currency.Type}, {"Net Assets Amount", Currency.Type}, {"Retrieved From", type text}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,23 @@
+{
+  "report_schemas": {
+    "status": "passed",
+    "files": 45,
+    "errors": []
+  },
+  "offline_model": {
+    "status": "passed",
+    "tables": 6,
+    "measures": 33,
+    "relationships": [
+      "Form 990[Year Number] many-to-one Fiscal Year[Year Number], OneDirection",
+      "Audited Lines[Year Number] many-to-one Fiscal Year[Year Number], OneDirection",
+      "Audited Lines[Line Key] many-to-one Statement Line[Line Key], OneDirection",
+      "Audited Lines[Document] many-to-one Filing[Document], OneDirection"
+    ]
+  },
+  "live_dax_vs_sql": {
+    "status": "passed",
+    "comparisons": 96,
+    "mismatches": []
+  }
+}

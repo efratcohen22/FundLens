@@ -22,6 +22,7 @@ nbformat
 nbclient
 ipykernel
 pdfplumber
+pypdfium2
 # quality
 pytest
 pytest-cov

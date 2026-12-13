@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "c168e9cb241f503ba61d",
+  "displayName": "Giving and Spending",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -10,7 +10,6 @@ from typing import Any
 from powerbi.build_model import MEASURES, SCHEMAS, guid, write, write_json
 
 HERE = Path(__file__).parent
-REPORT = HERE / "FundLens.Report"
 THEME_NAME = "FundLensTheme"
 NAVY, SLATE, LINE, PAPER, GROUND = "#14233B", "#5B6B82", "#DDE3EA", "#FFFFFF", "#F6F8F8"
 TEAL, BLUE, OCHRE, TEAL_LIGHT = "#008E7F", "#3F63B5", "#C77F12", "#E3F2F0"
@@ -143,8 +142,8 @@ class Page:
                  objects={"general": [{"properties": {"paragraphs": [{"textRuns": [run]}]}}]},
                  container=PLAIN, alt=value)  # fmt: skip
 
-    def header(self, subtitle: str) -> None:
-        self.text(M - 6, 2, 600, 46, f"FundLens  {self.title}", 16)
+    def header(self, subtitle: str, brand: str = "FundLens") -> None:
+        self.text(M - 6, 2, 600, 46, f"{brand}  {self.title}", 16)
         self.text(M - 6, 36, 800, 34, subtitle, 9, bold=False, tint=SLATE)
         self.add(
             "pageNavigator",
@@ -197,7 +196,7 @@ class Page:
               category: str, values: list[tuple[str, str]], *, series: str | None = None,
               labels: bool = False, sort: tuple[str, str] | None = None, legend: bool | None = None,
               filters: list[dict] | None = None, tooltip: str | None = None,
-              thousands: bool = False, alt: str | None = None) -> None:  # fmt: skip
+              thousands: bool = False, raw_units: bool = False, alt: str | None = None) -> None:  # fmt: skip
         roles = {"Category": [projection(category, active=True)],
                  "Y": [projection(r, n) for r, n in values]}  # fmt: skip
         if series:
@@ -209,13 +208,16 @@ class Page:
             units = {"labelDisplayUnits": lit(1000), "labelPrecision": integer(0)}
             objects["labels"] = props(show=lit(labels), **units)
             objects["valueAxis"] = props(**units)
+        if raw_units:  # the format string already scales, so switch automatic units off
+            objects["labels"] = props(show=lit(labels), labelDisplayUnits=lit(1))
+            objects["valueAxis"] = props(labelDisplayUnits=lit(1))
         if kind in ("clusteredBarChart", "clusteredColumnChart"):
             objects["categoryAxis"] = props(maxMarginFactor=integer(50))
         if kind == "lineChart":
             objects["lineStyles"] = props(strokeWidth=lit(2))
         container = {}
         if tooltip:
-            container["visualTooltip"] = props(type=lit("ReportPage"), section=lit(tooltip))
+            container["visualTooltip"] = props(type=lit("Canvas"), section=lit(tooltip))
         self.add(kind, x, y, w, h, roles=roles, title=title, objects=objects, sort=sort,
                  filters=filters, container=container, alt=alt)  # fmt: skip
 
@@ -489,20 +491,21 @@ def build_pages() -> list[Page]:
     return [p1, p2, p3, p4, p5, tip]
 
 
-def build_report() -> None:
-    definition = REPORT / "definition"
+def write_report(root: Path, name: str, pages: list[Page], logical_id: str = "Report") -> None:
+    """Write one report folder and the .pbip file that opens it."""
+    report = root / f"{name}.Report"
+    definition = report / "definition"
     shutil.rmtree(definition / "pages", ignore_errors=True)
-    resources = REPORT / "StaticResources" / "RegisteredResources"
-    write_json(HERE / "themes" / "FundLensTheme.json", THEME)
+    resources = report / "StaticResources" / "RegisteredResources"
     write_json(resources / f"{THEME_NAME}.json", THEME)
-    write_json(REPORT / "definition.pbir", {
+    write_json(report / "definition.pbir", {
         "$schema": f"{SCHEMAS}/item/report/definitionProperties/2.0.0/schema.json", "version": "4.0",
-        "datasetReference": {"byPath": {"path": "../FundLens.SemanticModel"}},
+        "datasetReference": {"byPath": {"path": f"../{name}.SemanticModel"}},
     })  # fmt: skip
-    write_json(REPORT / ".platform", {
+    write_json(report / ".platform", {
         "$schema": f"{SCHEMAS}/gitIntegration/platformProperties/2.0.0/schema.json",
-        "metadata": {"type": "Report", "displayName": "FundLens"},
-        "config": {"version": "2.0", "logicalId": guid("Report")},
+        "metadata": {"type": "Report", "displayName": name},
+        "config": {"version": "2.0", "logicalId": guid(logical_id)},
     })  # fmt: skip
     write_json(definition / "version.json", {
         "$schema": f"{SCHEMAS}/item/report/definition/versionMetadata/1.0.0/schema.json", "version": "2.0.0",
@@ -516,7 +519,6 @@ def build_report() -> None:
         "settings": {"useStylableVisualContainerHeader": True, "useEnhancedTooltips": True,
                      "allowChangeFilterTypes": True},
     })  # fmt: skip
-    pages = build_pages()
     write_json(definition / "pages" / "pages.json", {
         "$schema": f"{SCHEMAS}/item/report/definition/pagesMetadata/1.0.0/schema.json",
         "pageOrder": [p.id for p in pages], "activePageName": pages[0].id,
@@ -530,10 +532,15 @@ def build_report() -> None:
         })  # fmt: skip
         for visual in page.visuals:
             write_json(folder / "visuals" / visual["name"] / "visual.json", visual)
-    write_json(HERE / "FundLens.pbip", {
+    write_json(root / f"{name}.pbip", {
         "$schema": f"{SCHEMAS}/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0",
-        "artifacts": [{"report": {"path": "FundLens.Report"}}], "settings": {"enableAutoRecovery": True},
+        "artifacts": [{"report": {"path": f"{name}.Report"}}], "settings": {"enableAutoRecovery": True},
     })  # fmt: skip
+
+
+def build_report() -> None:
+    write_json(HERE / "themes" / "FundLensTheme.json", THEME)
+    write_report(HERE, "FundLens", build_pages())
 
 
 def layout_summary() -> str:

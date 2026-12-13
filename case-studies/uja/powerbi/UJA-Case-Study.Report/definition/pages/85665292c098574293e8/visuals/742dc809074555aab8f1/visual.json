@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "742dc809074555aab8f1",
+  "position": {
+    "x": 775.1999999999999,
+    "y": 382,
+    "z": 8000,
+    "width": 480.8,
+    "height": 320,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Form 990 figures come from the ProPublica Nonprofit Explorer for EIN 51-0172429. Audited figures are read from PDF pages 5 and 6 of each statement. The consolidated group includes the Jewish Communal Fund, whose donor-advised grants are several times larger than UJA's own, so every measure here uses the UJA-Federation column unless its name says otherwise. Contributions in both sources agree within $1 thousand after five known differences, listed in ANALYSIS.md.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#14233B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Form 990 figures come from the ProPublica Nonprofit Explorer for EIN 51-0172429. Audited figures are read from PDF pages 5 and 6 of each statement. The consolidated group includes the Jewish Communal Fund, whose donor-advised grants are several times larger than UJA''s own, so every measure here uses the UJA-Federation column unless its name says otherwise. Contributions in both sources agree within $1 thousand after five known differences, listed in ANALYSIS.md.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

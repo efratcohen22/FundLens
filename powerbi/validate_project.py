@@ -33,7 +33,7 @@ REPORT_FILE = HERE / "validation_report.json"
 TOLERANCE = 1e-6
 
 
-def check_schemas() -> dict[str, Any]:
+def check_schemas(root: Path = HERE) -> dict[str, Any]:
     """Validate every report file against Microsoft's published JSON schemas."""
     cache: dict[str, Any] = {}
 
@@ -50,7 +50,7 @@ def check_schemas() -> dict[str, Any]:
 
     registry: Registry = Registry(retrieve=fetch)
     files, errors = 0, []
-    for path in sorted([*HERE.rglob("*.json"), *HERE.rglob("*.pbir"), *HERE.rglob("*.pbip")]):
+    for path in sorted([*root.rglob("*.json"), *root.rglob("*.pbir"), *root.rglob("*.pbip")]):
         data = json.loads(path.read_text("utf-8"))
         url = data.get("$schema") if isinstance(data, dict) else None
         if not url:
@@ -58,12 +58,12 @@ def check_schemas() -> dict[str, Any]:
         files += 1
         validator = Draft7Validator({"$ref": url}, registry=registry)
         for error in validator.iter_errors(data):
-            errors.append(f"{path.relative_to(HERE)} {list(error.path)}: {error.message[:200]}")
+            errors.append(f"{path.relative_to(root)} {list(error.path)}: {error.message[:200]}")
     return {"status": "failed" if errors else "passed", "files": files, "errors": errors}
 
 
-def check_offline_model(mcp: PowerBIMcp) -> dict[str, Any]:
-    folder = str((HERE / "FundLens.SemanticModel" / "definition").resolve())
+def check_offline_model(mcp: PowerBIMcp, model: Path = HERE / "FundLens.SemanticModel") -> dict[str, Any]:
+    folder = str((model / "definition").resolve())
     loaded = mcp.call("connection_operations", request={"operation": "ConnectFolder", "folderPath": folder})[
         "data"
     ]

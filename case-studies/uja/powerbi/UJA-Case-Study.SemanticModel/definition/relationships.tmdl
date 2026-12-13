@@ -1,0 +1,15 @@
+relationship 90466700-ab12-5be7-9993-7d51d7d255ae
+	fromColumn: 'Form 990'.'Year Number'
+	toColumn: 'Fiscal Year'.'Year Number'
+
+relationship e7babd8d-d7ec-5d88-a5fd-5b85e936bd36
+	fromColumn: 'Audited Lines'.'Year Number'
+	toColumn: 'Fiscal Year'.'Year Number'
+
+relationship 5792cefd-0a0a-5efb-9fbc-bc8e0cfe9547
+	fromColumn: 'Audited Lines'.'Line Key'
+	toColumn: 'Statement Line'.'Line Key'
+
+relationship e18da1c6-19b3-5186-aed6-57c575bb9690
+	fromColumn: 'Audited Lines'.Document
+	toColumn: Filing.Document

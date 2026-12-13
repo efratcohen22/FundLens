@@ -1,0 +1,299 @@
+/// All measures. The table itself holds no data.
+table 'Key Measures'
+	lineageTag: ab2f1189-f0c1-5930-8e2c-fcab87e794c6
+
+	/// Form 990 contributions and grants received, including transfers from related organizations.
+	measure Contributions = SUM ( 'Form 990'[Contributions Amount] )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Form 990
+		lineageTag: dfc0a473-2e15-5449-87d4-1584a9813ead
+
+	/// Form 990 total revenue.
+	measure 'Total Revenue' = SUM ( 'Form 990'[Total Revenue Amount] )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Form 990
+		lineageTag: 29862158-f1fb-5573-a7f7-340a236cdc28
+
+	/// Form 990 total functional expenses.
+	measure 'Total Expenses' = SUM ( 'Form 990'[Total Expenses Amount] )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Form 990
+		lineageTag: 78d2972d-2e19-52c0-a4e3-ac69ccead9e0
+
+	/// Revenue minus expenses.
+	measure Surplus = [Total Revenue] - [Total Expenses]
+		formatString: \$#,0,,.0"M"
+		displayFolder: Form 990
+		lineageTag: e304b2b1-89ae-5189-b713-3c3a84d0c3e5
+
+	/// Net assets at June 30 of the latest selected year. Balances are never summed over years.
+	measure 'Net Assets' =
+				CALCULATE (
+				    SUM ( 'Form 990'[Net Assets Amount] ),
+				    'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] )
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Form 990
+		lineageTag: 044d4f4c-0140-53a3-9561-0d73428fbadf
+
+	/// Change from the previous fiscal year.
+	measure 'Contributions Growth' =
+				VAR CurrentYear = MAX ( 'Fiscal Year'[Year Number] )
+				VAR CurrentValue = [Contributions]
+				VAR PriorValue = CALCULATE ( [Contributions], REMOVEFILTERS ( 'Fiscal Year' ), 'Fiscal Year'[Year Number] = CurrentYear - 1 )
+				RETURN IF ( HASONEVALUE ( 'Fiscal Year'[Year Number] ) && NOT ISBLANK ( CurrentValue ), DIVIDE ( CurrentValue - PriorValue, PriorValue ) )
+		formatString: 0.0%
+		displayFolder: Form 990
+		lineageTag: d253f33c-ef99-5b01-886e-6f78f02276de
+
+	/// All contributions in the audited statements, with and without donor restrictions.
+	measure 'Reported Contributions' =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "contributions_unrestricted", "contributions_restricted" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: f5d32fb3-22c4-5b8c-bba3-5333f7e03e1c
+
+	/// Transfers from entities under common control, such as the Jewish Communal Fund.
+	measure 'From Related Organizations' =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "related_unrestricted", "related_restricted" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: e554a47d-3e21-5154-9aae-a33a13c098c7
+
+	/// Contributions from donors outside the group.
+	measure 'Outside Contributions' = [Reported Contributions] - [From Related Organizations]
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: 1b7aae29-33cc-5cdf-990b-9c9586928d07
+
+	/// Israel Emergency campaign, before the provision for uncollectible pledges.
+	measure 'Israel Emergency' =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "israel_emergency" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: 1543fd4b-dd33-5036-a846-6e362b6694f9
+
+	/// Outside contributions without the emergency campaign. Slightly understated, see Israel Emergency.
+	measure 'Underlying Giving' = [Outside Contributions] - [Israel Emergency]
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: 87e5ad43-1000-5934-9804-61010f989d37
+
+	/// Change from the previous fiscal year.
+	measure 'Underlying Growth' =
+				VAR CurrentYear = MAX ( 'Fiscal Year'[Year Number] )
+				VAR CurrentValue = [Underlying Giving]
+				VAR PriorValue = CALCULATE ( [Underlying Giving], REMOVEFILTERS ( 'Fiscal Year' ), 'Fiscal Year'[Year Number] = CurrentYear - 1 )
+				RETURN IF ( HASONEVALUE ( 'Fiscal Year'[Year Number] ) && NOT ISBLANK ( CurrentValue ), DIVIDE ( CurrentValue - PriorValue, PriorValue ) )
+		formatString: 0.0%
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: a3c892c6-36ee-56a9-8901-fdd28c9a0c5d
+
+	/// Annual campaign, before event costs and uncollectible pledges.
+	measure 'Annual Giving' =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "annual_giving_unrestricted", "annual_giving_restricted" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: 446b0451-f20f-5021-b052-a4a53617f51b
+
+	/// Legacies and bequests.
+	measure Bequests =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "legacies_unrestricted", "legacies_restricted" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: d720dcec-8008-5209-9919-56de09f52301
+
+	/// Grants awarded by UJA-Federation itself.
+	measure Grants =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "grants" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: 881dff88-4010-54d3-b74f-06284e88e2a4
+
+	/// Total expenses before transfers to related entities.
+	measure 'Audited Expenses' =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "total_expenses" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: 0062292b-ae12-55c1-9968-c046dc0c91bf
+
+	/// Grants and other program services divided by total expenses.
+	measure 'Program Share' =
+				DIVIDE (
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "program_total" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				),
+				[Audited Expenses]
+				)
+		formatString: 0.0%
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: 5ebd5758-8dca-59bb-9854-69d1e3bd84a5
+
+	/// Fundraising expense per dollar of outside contributions. Event costs are not included.
+	measure 'Cents to Raise a Dollar' =
+				100 * DIVIDE (
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "fundraising" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				),
+				[Outside Contributions]
+				)
+		formatString: 0.0"¢"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: 0b31254a-97c9-582b-a651-4236438a9190
+
+	/// The same cost per dollar of underlying giving.
+	measure 'Cents Without Emergency' =
+				100 * DIVIDE (
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] IN { "fundraising" },
+				    'Audited Lines'[Reporting Entity] = "UJA-Federation"
+				),
+				[Underlying Giving]
+				)
+		formatString: 0.0"¢"
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: b4dd2bc5-aa35-5278-b324-ef15fbae53b9
+
+	/// Grants of the Jewish Communal Fund, a donor-advised fund sponsor inside the consolidated group.
+	measure 'Communal Fund Grants' =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] = "grants",
+				    'Audited Lines'[Reporting Entity] = "Jewish Communal Fund"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Consolidation
+		lineageTag: ddd57afc-f264-54ef-8738-e309091a6df3
+
+	/// Grants of the whole consolidated group.
+	measure 'Consolidated Grants' =
+				CALCULATE (
+				    SUM ( 'Audited Lines'[Amount] ),
+				    'Statement Line'[Line Key] = "grants",
+				    'Audited Lines'[Reporting Entity] = "Consolidated total"
+				)
+		formatString: \$#,0,,.0"M"
+		displayFolder: Consolidation
+		lineageTag: 6157ac51-af66-5abf-8021-8ef91b27eba4
+
+	/// Any statement line, USD thousands. UJA-Federation unless one entity is selected.
+	measure 'Line Amount' =
+				VAR Entity = SELECTEDVALUE ( 'Audited Lines'[Reporting Entity], "UJA-Federation" )
+				RETURN
+				    CALCULATE ( SUM ( 'Audited Lines'[Amount] ), 'Audited Lines'[Reporting Entity] = Entity )
+		formatString: \$#,0,
+		displayFolder: Audited, UJA-Federation only
+		lineageTag: fb1b9e89-fbfa-5eeb-b91c-37fbd2749cfe
+
+	/// Contributions in the latest selected fiscal year.
+	measure 'Latest Contributions' = CALCULATE ( [Contributions], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Cards
+		lineageTag: bff32b71-361d-52cc-a81d-358392dee104
+
+	/// Total Revenue in the latest selected fiscal year.
+	measure 'Latest Total Revenue' = CALCULATE ( [Total Revenue], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Cards
+		lineageTag: 3b840cf5-0408-5b62-907d-3c1e5eb31130
+
+	/// Total Expenses in the latest selected fiscal year.
+	measure 'Latest Total Expenses' = CALCULATE ( [Total Expenses], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Cards
+		lineageTag: 0e0a275d-7904-5ff5-93d7-e2144c21c31d
+
+	/// Surplus in the latest selected fiscal year.
+	measure 'Latest Surplus' = CALCULATE ( [Surplus], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Cards
+		lineageTag: d6e0d4bc-9973-5b4d-a4b7-47a06ac02396
+
+	/// Net Assets in the latest selected fiscal year.
+	measure 'Latest Net Assets' = CALCULATE ( [Net Assets], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Cards
+		lineageTag: 5635925e-2c6d-5e2f-b781-567ae01fd095
+
+	/// Outside Contributions in the latest selected fiscal year.
+	measure 'Latest Outside Contributions' = CALCULATE ( [Outside Contributions], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Cards
+		lineageTag: c66b3515-642b-5ace-bc2c-000c14b516ba
+
+	/// Underlying Giving in the latest selected fiscal year.
+	measure 'Latest Underlying Giving' = CALCULATE ( [Underlying Giving], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Cards
+		lineageTag: fceee0c0-5d12-5d9b-9510-43b77c0ef567
+
+	/// Grants in the latest selected fiscal year.
+	measure 'Latest Grants' = CALCULATE ( [Grants], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: \$#,0,,.0"M"
+		displayFolder: Cards
+		lineageTag: cf89d9af-6e56-56e2-a147-a09169c5a819
+
+	/// Program Share in the latest selected fiscal year.
+	measure 'Latest Program Share' = CALCULATE ( [Program Share], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: 0.0%
+		displayFolder: Cards
+		lineageTag: 8244c83e-7f33-551c-8b9d-baadfc6c3059
+
+	/// Cents to Raise a Dollar in the latest selected fiscal year.
+	measure 'Latest Cents to Raise a Dollar' = CALCULATE ( [Cents to Raise a Dollar], 'Fiscal Year'[Year Number] = MAX ( 'Fiscal Year'[Year Number] ) )
+		formatString: 0.0"¢"
+		displayFolder: Cards
+		lineageTag: 046eae76-0604-5b46-bffc-fa3b1c5409ab
+
+	/// The fiscal year shown on the cards.
+	measure 'Latest Year' = "Figures for FY" & MAX ( 'Fiscal Year'[Year Number] )
+		displayFolder: Cards
+		lineageTag: 56730744-b784-5d65-b6ae-ba9b2b688a03
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 873d29be-0c11-5078-84ad-20296379099a
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source

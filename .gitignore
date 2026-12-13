@@ -32,3 +32,6 @@ case-studies/uja/raw/*.xml
 logs/
 *.log
 *.tmp
+
+# Third-party PDFs are downloaded by case-studies/uja/extract.py, not redistributed
+case-studies/uja/sources/

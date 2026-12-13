@@ -1,0 +1,39 @@
+/// Public documents used.
+table Filing
+	lineageTag: b030bfc2-48f5-5739-8699-0f3b75bf7786
+
+	column Document
+		dataType: string
+		lineageTag: 939e44aa-998c-532b-b971-b71177e358fe
+		summarizeBy: none
+		sourceColumn: Document
+
+		annotation SummarizationSetBy = User
+
+	column URL
+		dataType: string
+		lineageTag: 79563707-f063-55f1-a602-a29fccbd3cab
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = User
+
+	column 'SHA-256'
+		dataType: string
+		lineageTag: 76c3ad2a-4974-5efa-9987-367a2ead01f3
+		summarizeBy: none
+		sourceColumn: SHA-256
+
+		annotation SummarizationSetBy = User
+
+	partition Filing = m
+		mode: import
+		source =
+				let
+				    // From case-studies/uja/data. Rebuild with build_powerbi.py.
+				    RawRows = Json.Document("[[""2025-Audited-Financial-Statements.pdf"", ""https://www.ujafedny.org/api/v2/assets/2025-Audited-Financial-Statements.pdf"", ""79db12d2e62e5c49564e4cb10652d07191ffa59662195f592208b8c07fced573""], [""Audited-Financial-Statements-FY2022.pdf"", ""https://www.ujafedny.org/api/v2/assets/Audited-Financial-Statements-FY2022.pdf"", ""60095255c26be927248fe6ef42253b07ac6a5760f00e72fe92792b7caac5a093""], [""Audited-Financial-Statements-FY23-v2-min.pdf"", ""https://www.ujafedny.org/api/v2/assets/Audited-Financial-Statements-FY23-v2-min.pdf"", ""baa06ce45bbf9ea27046d028ea3498210d2c780edea6e1b7dc2d54291dfcbf81""], [""Audited-Financial-Statements-FYE-6-30.pdf"", ""https://www.ujafedny.org/api/v2/assets/Audited-Financial-Statements-FYE-6-30.pdf"", ""e22be582ac8bc5b59ca957b82084700fc5f857893fdf2f53b17d620142b7edd2""], [""propublica_510172429.json"", ""https://projects.propublica.org/nonprofits/api/v2/organizations/510172429.json"", ""0607e8a0bccfc4461f6532b2e6714924f46b8876d173a71d7d788bf8cae6772a""]]"),
+				    Loaded = Table.FromRows(RawRows, {"Document", "URL", "SHA-256"}),
+				    Typed = Table.TransformColumnTypes(Loaded, {{"Document", type text}, {"URL", type text}, {"SHA-256", type text}}, "en-US")
+				in
+				    Typed
