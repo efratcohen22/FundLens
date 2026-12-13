@@ -58,7 +58,8 @@ def visit(page: Page, path: str) -> None:
 @pytest.mark.parametrize("path", PATHS)
 def test_pages_have_no_accessibility_violations(page, path):
     visit(page, path)
-    page.add_script_tag(path=AXE)
+    # Evaluated, not added as a tag: the site's security policy rightly blocks inline scripts.
+    page.evaluate(Path(AXE).read_text("utf-8"))
     found = page.evaluate(
         "axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa']}).then(r => r.violations.map("
         "v => v.id + ': ' + v.nodes.slice(0, 3).map(n => n.target + ' ' + (n.any[0]?.message ?? '')).join(' | ')))"
