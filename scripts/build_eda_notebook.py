@@ -45,8 +45,8 @@ No. Some donations belong to projects that are missing from the campaign table. 
 print(f"Orphan rows: {orphan.sum():,} in {gifts.loc[orphan, 'PROJECT ID'].nunique()} projects, EUR {gifts.loc[orphan, 'amount'].sum():,.0f}")
 monthly = gifts.assign(month=gifts["at"].dt.to_period("M").dt.to_timestamp(), orphan=np.where(orphan, "missing campaign", "in scope"))
 table = monthly.pivot_table(index="month", columns="orphan", values="amount", aggfunc="sum").fillna(0)
-ax = table[["in scope", "missing campaign"]].div(1000).plot.bar(stacked=True, color=[TEAL, OCHRE], width=.85)
-ax.set_xticks(range(len(table)), [d.strftime("%b %y") for d in table.index], rotation=60)
+table.index = table.index.strftime("%b %y")
+ax = table[["in scope", "missing campaign"]].div(1000).plot.bar(stacked=True, color=[TEAL, OCHRE], width=.85, rot=60)
 ax.set(title="Pledged money by month, EUR thousand", xlabel=""); ax.legend(frameon=False); plt.show()"""),
     ("md", """**Decision.** Orphans are quarantined and reported, never silently dropped. Missing projects cluster at the end of the period, so months after February 2019 are not comparable. The first campaign was published on 8 February 2017, so the first months under-count too. Comparisons use May 2017 to February 2019 only."""),
     ("md", """## 2. Is `D_USER` a donor?
