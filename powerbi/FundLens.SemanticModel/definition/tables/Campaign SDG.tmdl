@@ -1,0 +1,56 @@
+/// Bridge between campaigns and SDGs. Weights add up to 1 per campaign.
+table 'Campaign SDG'
+	lineageTag: 993ac90f-c390-5126-b801-c8b68984d899
+	isHidden
+
+	column 'Campaign Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 60363937-0010-52b5-90aa-bf45dd2e7e29
+		summarizeBy: none
+		sourceColumn: Campaign Key
+
+		annotation SummarizationSetBy = User
+
+	column 'SDG Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a7e16c4-0922-5aa5-80ed-930f485e0bea
+		summarizeBy: none
+		sourceColumn: SDG Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Allocation Weight'
+		dataType: double
+		lineageTag: 004c7ff1-7185-50b0-ac7b-70a385aed25e
+		summarizeBy: none
+		sourceColumn: Allocation Weight
+
+		annotation SummarizationSetBy = User
+
+	partition 'Campaign SDG' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("bridge_campaign_sdg"),
+				    Selected = Table.SelectColumns(Source, {"campaign_key", "sdg_key", "allocation_weight"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"campaign_key", Int64.Type},
+				            {"sdg_key", Int64.Type},
+				            {"allocation_weight", type number}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"campaign_key", "Campaign Key"},
+				            {"sdg_key", "SDG Number"},
+				            {"allocation_weight", "Allocation Weight"}
+				        }
+				    )
+				in
+				    Renamed

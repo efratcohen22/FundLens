@@ -1,0 +1,95 @@
+/// Findings of the latest ETL load, one row per rule.
+table 'Quality Issues'
+	lineageTag: aa202442-ef92-5211-a581-58900488ed6a
+
+	column Rule
+		dataType: string
+		lineageTag: 58b71fda-4a92-564d-a8ec-3488987fcc72
+		summarizeBy: none
+		sourceColumn: Rule
+
+		annotation SummarizationSetBy = User
+
+	column Severity
+		dataType: string
+		lineageTag: 3d8716af-b94e-54b5-85af-dfffff5a334f
+		summarizeBy: none
+		sourceColumn: Severity
+
+		annotation SummarizationSetBy = User
+
+	column Entity
+		dataType: string
+		lineageTag: 4f3fd6ca-817a-5c40-a821-dcca130619c0
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = User
+
+	column Finding
+		dataType: string
+		lineageTag: 6e90a04e-bb07-5ece-9f6f-48de7e720a64
+		summarizeBy: none
+		sourceColumn: Finding
+
+		annotation SummarizationSetBy = User
+
+	column Action
+		dataType: string
+		lineageTag: ecf20958-4a22-5685-bd1f-fcfdcb7dc080
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = User
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: 10dd029e-2330-5067-8cc7-8e7d304d6a3a
+		summarizeBy: none
+		sourceColumn: Records
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount Affected'
+		dataType: decimal
+		formatString: \€#,0
+		lineageTag: 407025b4-7871-528a-a1df-bf7faa1eab12
+		summarizeBy: none
+		sourceColumn: Amount Affected
+
+		annotation SummarizationSetBy = User
+
+	partition 'Quality Issues' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("data_quality_issues"),
+				    Selected = Table.SelectColumns(Source, {"rule_code", "severity", "entity", "description", "action", "record_count", "amount_eur"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"rule_code", type text},
+				            {"severity", type text},
+				            {"entity", type text},
+				            {"description", type text},
+				            {"action", type text},
+				            {"record_count", Int64.Type},
+				            {"amount_eur", Currency.Type}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"rule_code", "Rule"},
+				            {"severity", "Severity"},
+				            {"entity", "Entity"},
+				            {"description", "Finding"},
+				            {"action", "Action"},
+				            {"record_count", "Records"},
+				            {"amount_eur", "Amount Affected"}
+				        }
+				    )
+				in
+				    Renamed

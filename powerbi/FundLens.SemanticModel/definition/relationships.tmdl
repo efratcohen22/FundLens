@@ -1,0 +1,31 @@
+relationship 50373dcb-abde-503e-98e0-0f064ee08eb0
+	fromColumn: Donations.'Date Key'
+	toColumn: Date.'Date Key'
+
+relationship f7d4977a-639d-5325-8a53-1eb622f2f12f
+	fromColumn: Donations.'Campaign Key'
+	toColumn: Campaign.'Campaign Key'
+
+relationship 283febc8-545f-5f52-bf73-6987b4553539
+	fromColumn: Donations.'Status Key'
+	toColumn: 'Donation Status'.'Status Key'
+
+relationship e33a1b96-2193-5192-8aa8-a27d8ec25e8d
+	fromColumn: Donations.'Gift Band Key'
+	toColumn: 'Gift Band'.'Gift Band Key'
+
+relationship 004e8bd7-fa1b-5a5e-b17f-db88f37bc41f
+	fromColumn: 'Campaign Results'.'Campaign Key'
+	toColumn: Campaign.'Campaign Key'
+
+relationship 1cf28fbc-8560-518e-877b-c5898e8433f3
+	fromColumn: 'Campaign Results'.'Launch Date Key'
+	toColumn: Date.'Date Key'
+
+relationship 15ddd7b9-afa3-5f17-8332-8901e7d3abf8
+	fromColumn: 'Campaign SDG'.'Campaign Key'
+	toColumn: Campaign.'Campaign Key'
+
+relationship cf211181-da5d-50a1-abad-e0af63355021
+	fromColumn: 'Campaign SDG'.'SDG Number'
+	toColumn: SDG.'SDG Number'

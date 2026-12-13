@@ -1,0 +1,87 @@
+/// Completeness of every source column.
+table 'Column Profile'
+	lineageTag: a007381d-bd36-54a8-9a6c-10a0cd9108b3
+
+	column 'Source Table'
+		dataType: string
+		lineageTag: 783a0806-331f-5e87-b999-13aed334383a
+		summarizeBy: none
+		sourceColumn: Source Table
+
+		annotation SummarizationSetBy = User
+
+	column Column
+		dataType: string
+		lineageTag: d7988b87-5e02-593e-85bb-7d5ae2fc8479
+		summarizeBy: none
+		sourceColumn: Column
+
+		annotation SummarizationSetBy = User
+
+	column Rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7a38a262-30d3-5db6-9b59-49f39b1ff465
+		summarizeBy: none
+		sourceColumn: Rows
+
+		annotation SummarizationSetBy = User
+
+	column Missing
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5d1ad7ca-22ec-58ad-9e8c-a2b552a49f29
+		summarizeBy: none
+		sourceColumn: Missing
+
+		annotation SummarizationSetBy = User
+
+	column Distinct
+		dataType: int64
+		formatString: #,0
+		lineageTag: b6aa6904-aef4-5de2-9ac3-4471e1e419d4
+		summarizeBy: none
+		sourceColumn: Distinct
+
+		annotation SummarizationSetBy = User
+
+	column Completeness
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 868a7946-a90a-5a5a-91f0-c9008ae63c90
+		summarizeBy: none
+		sourceColumn: Completeness
+
+		annotation SummarizationSetBy = User
+
+	partition 'Column Profile' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("column_profile"),
+				    Selected = Table.SelectColumns(Source, {"source_table", "column_name", "row_count", "missing_count", "distinct_count", "completeness"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"source_table", type text},
+				            {"column_name", type text},
+				            {"row_count", Int64.Type},
+				            {"missing_count", Int64.Type},
+				            {"distinct_count", Int64.Type},
+				            {"completeness", type number}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"source_table", "Source Table"},
+				            {"column_name", "Column"},
+				            {"row_count", "Rows"},
+				            {"missing_count", "Missing"},
+				            {"distinct_count", "Distinct"},
+				            {"completeness", "Completeness"}
+				        }
+				    )
+				in
+				    Renamed

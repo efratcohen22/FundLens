@@ -31,12 +31,14 @@ SELECT campaign_key, date_key, status_key, gift_band_key, amount_eur, donation_t
 FROM warehouse.fact_donations;
 
 CREATE VIEW bi.fact_campaign_performance AS
-SELECT p.campaign_key, p.published_date_key, c.min_goal, p.published_amount, p.backers,
-       p.new_backers, p.returning_backers, p.days_to_goal
-FROM warehouse.fact_campaign_performance p
-JOIN warehouse.dim_campaign c USING (campaign_key);
+SELECT campaign_key, TO_CHAR(published_date, 'YYYYMMDD')::int AS published_date_key, min_goal,
+       pledged_amount, individual_gifts, backers, new_backers, returning_backers, days_to_goal
+FROM analytics.v_campaigns;
 
-CREATE VIEW bi.launch_cohort_funding AS SELECT * FROM analytics.v_launch_cohort_funding;
+CREATE VIEW bi.launch_cohort_funding AS
+SELECT TO_CHAR(launch_quarter, 'YYYY "Q"Q') AS launch_quarter, campaigns, week_since_launch,
+       cumulative_pledged, cumulative_share
+FROM analytics.v_launch_cohort_funding;
 CREATE VIEW bi.data_quality_issues   AS SELECT * FROM analytics.v_data_quality_issues;
 CREATE VIEW bi.reconciliation        AS SELECT * FROM analytics.v_reconciliation;
 CREATE VIEW bi.column_profile        AS SELECT * FROM analytics.v_column_profile;

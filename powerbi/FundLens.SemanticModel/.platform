@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FundLens"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9e879044-5b02-5ca2-b152-e95ef006df6a"
+  }
+}

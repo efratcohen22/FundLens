@@ -1,0 +1,81 @@
+/// Share of final pledges raised by week since launch, per launch quarter.
+table 'Launch Cohort'
+	lineageTag: 58236176-d5c7-5de1-b0ac-0be700c4e11c
+
+	/// For example 2018 Q1
+	column 'Launch Quarter'
+		dataType: string
+		lineageTag: 34190d22-2c91-52e8-99ef-90785ce66218
+		summarizeBy: none
+		sourceColumn: Launch Quarter
+
+		annotation SummarizationSetBy = User
+
+	column 'Cohort Campaigns'
+		dataType: int64
+		formatString: #,0
+		lineageTag: dea82cdf-1712-584d-a86f-0e6fc96dcf1d
+		summarizeBy: none
+		sourceColumn: Cohort Campaigns
+
+		annotation SummarizationSetBy = User
+
+	/// 0 is the first seven days
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d48e7f1-59b9-5dac-8b40-e3b436e6b394
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = User
+
+	column 'Cumulative Pledged'
+		dataType: decimal
+		isHidden
+		formatString: \€#,0
+		lineageTag: 8270e30b-b784-542e-ba8c-c99678b06747
+		summarizeBy: none
+		sourceColumn: Cumulative Pledged
+
+		annotation SummarizationSetBy = User
+
+	column 'Cumulative Share'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 7d5a2926-ec40-56a9-8152-1ca68dea4413
+		summarizeBy: none
+		sourceColumn: Cumulative Share
+
+		annotation SummarizationSetBy = User
+
+	partition 'Launch Cohort' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("launch_cohort_funding"),
+				    Selected = Table.SelectColumns(Source, {"launch_quarter", "campaigns", "week_since_launch", "cumulative_pledged", "cumulative_share"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"launch_quarter", type text},
+				            {"campaigns", Int64.Type},
+				            {"week_since_launch", Int64.Type},
+				            {"cumulative_pledged", Currency.Type},
+				            {"cumulative_share", type number}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"launch_quarter", "Launch Quarter"},
+				            {"campaigns", "Cohort Campaigns"},
+				            {"week_since_launch", "Week"},
+				            {"cumulative_pledged", "Cumulative Pledged"},
+				            {"cumulative_share", "Cumulative Share"}
+				        }
+				    )
+				in
+				    Renamed

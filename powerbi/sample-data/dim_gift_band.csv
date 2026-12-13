@@ -1,0 +1,6 @@
+gift_band_key,gift_band,min_amount
+1,Micro (under €20),0.0
+2,Core (€20–49),20.0
+3,Mid (€50–99),50.0
+4,Major (€100–499),100.0
+5,Leadership (€500+),500.0

@@ -1,0 +1,32 @@
+metric_id,name,status,definition,limitations
+active_donors,Active Donors,unsupported,Distinct people who gave during the period.,
+anonymous_donation_share,Anonymous Donation Share,supported,Share of individual gifts where the donor chose to be anonymous.,"Counts gifts, not people. Anonymous gifts stay in every funding total."
+average_days_to_goal,Average Days to Goal,supported,Mean number of days from launch until the minimum goal was reached.,"Covers successful campaigns only, so it understates how hard funding is."
+average_donation,Average Donation Amount,supported,Mean collected individual gift.,A few very large gifts pull the mean up. Read it together with the median.
+campaign_backers,Campaign Backers,proxy,"Backers per campaign, added up over campaigns. Goteo counts each person once per campaign.",Someone who backs three campaigns counts three times. This is not a number of unique donors.
+campaign_goal_achievement,Campaign Goal Achievement,supported,Pledged money as a share of the minimum goals.,"A ratio of sums, so large campaigns weigh more. It can exceed 100%."
+campaign_roi,Campaign ROI,unsupported,Return on campaign spending.,
+campaign_success_rate,Campaign Success Rate,supported,Share of campaigns that Goteo marked as funded.,"Goteo screens projects before launch, so the rate does not carry over to other platforms. Two campaigns are marked funded below their goal."
+campaigns_launched,Campaigns Launched,supported,Campaigns published in the period.,The date filter uses the campaign's launch date.
+conversion_rate,Marketing Conversion Rate,unsupported,Share of visitors who donated.,
+donor_acquisition_cost,Donor Acquisition Cost,unsupported,Spending needed to win one new donor.,
+donor_reactivation_rate,Donor Reactivation Rate,unsupported,Share of lapsed donors who started giving again.,
+donor_retention_rate,Donor Retention Rate,unsupported,Share of last period's donors who gave again in this period.,
+donor_revenue_concentration,Donor Revenue Concentration,unsupported,Share of funding that comes from the top donors.,
+funding_growth_rate,Funding Growth Rate,supported,"Change in collected funding between two comparable ten-month periods, May 2018-Feb 2019 against May 2017-Feb 2018.",Reflects which campaigns ran in each window. It is not a like-for-like campaign comparison.
+gifts_per_backer,Gifts per Backer,proxy,Average number of individual gifts a backer makes to the same campaign.,Frequency inside one campaign only. Giving across campaigns cannot be observed.
+gross_pledged_funding,Gross Pledged Funding,supported,"Everything promised to campaigns, including money later returned because a campaign missed its goal.","Not revenue. Goteo is all-or-nothing, so pledges to failed campaigns are refunded."
+historical_donor_value,Historical Donor Value,unsupported,Total observed giving per donor.,
+identifiable_donors,Identifiable Donors,unsupported,Number of distinct people who gave.,
+individual_contributions,Individual Contributions,supported,"Collected money given by people, without institutional matches.","Includes top-ups by the institution ahoracomparte, which the source does not flag as matches."
+institutional_matching,Institutional Matching Contributions,supported,Collected money added by institutions to match individual gifts during match-funding calls.,Lower bound. End-of-campaign top-ups by ahoracomparte are not flagged in the source.
+matching_share,Matching Contribution Share,supported,Share of collected funding that came from institutional matches.,"Lower bound, for the same reason as institutional matching."
+median_donation,Median Donation Amount,supported,"The middle collected individual gift. Half are smaller, half are larger.","Gifts cluster at round amounts, so the median moves in steps."
+new_backers,New Backers,proxy,"Backers who opened their Goteo account during the campaign they supported, as reported by Goteo.","New to the Goteo platform, not necessarily first-time charitable donors."
+refund_rate,Refund Rate,supported,"Share of pledged money that went back to donors, to their bank or their Goteo wallet.","Driven by campaigns missing their goal, not by donor dissatisfaction."
+repeat_donation_rate,Repeat Donation Rate,unsupported,Share of donors with two or more gifts.,
+returning_backer_share,Returning Backer Share,proxy,Share of a campaign's backers who already belonged to the Goteo community.,"The closest available signal of loyalty. It is not a retention rate, because it does not follow the same people over time."
+returning_backers,Returning Backers,proxy,"Backers who already had a Goteo account before the campaign, as reported by Goteo.",Counted per campaign. The dates of earlier gifts are unknown.
+top_gift_concentration,Top 10% Gift Concentration,proxy,Share of individual contributions that comes from the largest 10% of gifts.,"Measures concentration across gifts, not donors, because donors cannot be linked."
+total_collected_funding,Total Collected Funding,supported,"Money that Goteo actually transferred to campaigns, from individuals and matching institutions.","Covers the 487 campaigns in the published dataset, not all Goteo activity."
+total_donations,Total Donations,supported,Number of individual gifts whose money was collected.,"The source paper quotes 55,419 donations; that number is the sum of campaign backers."

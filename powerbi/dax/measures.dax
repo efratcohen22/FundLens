@@ -1,0 +1,203 @@
+// Metrics\Funding: Money that Goteo actually transferred to campaigns, from individuals and matching institutions. Limits: Covers the 487 campaigns in the published dataset, not all Goteo activity.
+Total Collected Funding =
+CALCULATE ( SUM ( 'Donations'[Amount] ), 'Donation Status'[Is Collected] = TRUE () )
+
+// Metrics\Funding: Everything promised to campaigns, including money later returned because a campaign missed its goal. Limits: Not revenue. Goteo is all-or-nothing, so pledges to failed campaigns are refunded.
+Gross Pledged Funding =
+SUM ( 'Donations'[Amount] )
+
+// Metrics\Funding: Collected money given by people, without institutional matches. Limits: Includes top-ups by the institution ahoracomparte, which the source does not flag as matches.
+Individual Contributions =
+CALCULATE ( [Total Collected Funding], 'Donations'[Donation Type] = "individual" )
+
+// Metrics\Funding: Collected money added by institutions to match individual gifts during match-funding calls. Limits: Lower bound. End-of-campaign top-ups by ahoracomparte are not flagged in the source.
+Institutional Matching Contributions =
+CALCULATE ( [Total Collected Funding], 'Donations'[Donation Type] = "institutional_match" )
+
+// Metrics\Funding: Share of collected funding that came from institutional matches. Limits: Lower bound, for the same reason as institutional matching.
+Matching Contribution Share =
+DIVIDE ( [Institutional Matching Contributions], [Total Collected Funding] )
+
+// Metrics\Funding: Share of pledged money that went back to donors, to their bank or their Goteo wallet. Limits: Driven by campaigns missing their goal, not by donor dissatisfaction.
+Refund Rate =
+DIVIDE ( [Gross Pledged Funding] - [Total Collected Funding], [Gross Pledged Funding] )
+
+// Metrics\Funding: Change in collected funding between two comparable ten-month periods, May 2018-Feb 2019 against May 2017-Feb 2018. Limits: Reflects which campaigns ran in each window. It is not a like-for-like campaign comparison.
+Funding Growth Rate =
+DIVIDE ( [Collected Current Window], [Collected Prior Window] ) - 1
+
+// Metrics\Gifts: Number of individual gifts whose money was collected. Limits: The source paper quotes 55,419 donations; that number is the sum of campaign backers.
+Total Donations =
+CALCULATE ( COUNTROWS ( 'Donations' ), 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = "individual" ) + 0
+
+// Metrics\Gifts: Mean collected individual gift. Limits: A few very large gifts pull the mean up. Read it together with the median.
+Average Donation Amount =
+DIVIDE ( [Individual Contributions], [Total Donations] )
+
+// Metrics\Gifts: The middle collected individual gift. Half are smaller, half are larger. Limits: Gifts cluster at round amounts, so the median moves in steps.
+Median Donation Amount =
+CALCULATE ( MEDIAN ( 'Donations'[Amount] ), 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = "individual" )
+
+// Metrics\Gifts: Share of individual gifts where the donor chose to be anonymous. Limits: Counts gifts, not people. Anonymous gifts stay in every funding total.
+Anonymous Donation Share =
+DIVIDE ( CALCULATE ( COUNTROWS ( 'Donations' ), 'Donations'[Is Anonymous] = TRUE (), 'Donations'[Donation Type] = "individual" ), CALCULATE ( COUNTROWS ( 'Donations' ), 'Donations'[Donation Type] = "individual" ) )
+
+// Metrics\Gifts: Share of individual contributions that comes from the largest 10% of gifts. Limits: Measures concentration across gifts, not donors, because donors cannot be linked.
+Top 10% Gift Concentration =
+VAR Gifts = CALCULATETABLE ( 'Donations', 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = "individual" ) VAR N = ROUNDUP ( 0.1 * COUNTROWS ( Gifts ), 0 ) VAR Cutoff = MINX ( TOPN ( N, Gifts, 'Donations'[Amount], DESC ), 'Donations'[Amount] ) VAR Above = FILTER ( Gifts, 'Donations'[Amount] > Cutoff ) RETURN DIVIDE ( SUMX ( Above, 'Donations'[Amount] ) + ( N - COUNTROWS ( Above ) ) * Cutoff, SUMX ( Gifts, 'Donations'[Amount] ) )
+
+// Metrics\Campaigns: Campaigns published in the period. Limits: The date filter uses the campaign's launch date.
+Campaigns Launched =
+COUNTROWS ( 'Campaign Results' ) + 0
+
+// Metrics\Campaigns: Share of campaigns that Goteo marked as funded. Limits: Goteo screens projects before launch, so the rate does not carry over to other platforms. Two campaigns are marked funded below their goal.
+Campaign Success Rate =
+DIVIDE ( CALCULATE ( COUNTROWS ( 'Campaign Results' ), 'Campaign'[Is Successful] = TRUE () ) + 0, COUNTROWS ( 'Campaign Results' ) )
+
+// Metrics\Campaigns: Pledged money as a share of the minimum goals. Limits: A ratio of sums, so large campaigns weigh more. It can exceed 100%.
+Campaign Goal Achievement =
+DIVIDE ( [Gross Pledged by Launch], SUM ( 'Campaign Results'[Minimum Goal] ) )
+
+// Metrics\Campaigns: Mean number of days from launch until the minimum goal was reached. Limits: Covers successful campaigns only, so it understates how hard funding is.
+Average Days to Goal =
+AVERAGE ( 'Campaign Results'[Days to Goal] )
+
+// Metrics\Backers: Backers per campaign, added up over campaigns. Goteo counts each person once per campaign. Limits: Someone who backs three campaigns counts three times. This is not a number of unique donors.
+Campaign Backers =
+SUM ( 'Campaign Results'[Backers] ) + 0
+
+// Metrics\Backers: Backers who opened their Goteo account during the campaign they supported, as reported by Goteo. Limits: New to the Goteo platform, not necessarily first-time charitable donors.
+New Backers =
+SUM ( 'Campaign Results'[New Backers] ) + 0
+
+// Metrics\Backers: Backers who already had a Goteo account before the campaign, as reported by Goteo. Limits: Counted per campaign. The dates of earlier gifts are unknown.
+Returning Backers =
+SUM ( 'Campaign Results'[Returning Backers] ) + 0
+
+// Metrics\Backers: Share of a campaign's backers who already belonged to the Goteo community. Limits: The closest available signal of loyalty. It is not a retention rate, because it does not follow the same people over time.
+Returning Backer Share =
+DIVIDE ( [Returning Backers], [New Backers] + [Returning Backers] )
+
+// Metrics\Backers: Average number of individual gifts a backer makes to the same campaign. Limits: Frequency inside one campaign only. Giving across campaigns cannot be observed.
+Gifts per Backer =
+DIVIDE ( SUM ( 'Campaign Results'[Individual Gifts] ), [Campaign Backers] )
+
+// Time comparison: Collected funding, May 2018 to February 2019
+Collected Current Window =
+CALCULATE (
+    [Total Collected Funding],
+    REMOVEFILTERS ( 'Date' ),
+    'Date'[Date] >= DATE ( 2018, 5, 1 ),
+    'Date'[Date] <= DATE ( 2019, 2, 28 )
+)
+
+// Time comparison: Collected funding, May 2017 to February 2018
+Collected Prior Window =
+CALCULATE (
+    [Total Collected Funding],
+    REMOVEFILTERS ( 'Date' ),
+    'Date'[Date] >= DATE ( 2017, 5, 1 ),
+    'Date'[Date] <= DATE ( 2018, 2, 28 )
+)
+
+// Time comparison: Same months one year earlier
+Collected Same Period Last Year =
+CALCULATE ( [Total Collected Funding], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+// Time comparison: Blank unless both months have complete campaign coverage
+Monthly Growth vs Last Year =
+VAR Stable = CALCULATE ( COUNTROWS ( 'Date' ), 'Date'[Is Stable Window] = TRUE () )
+VAR StableBefore = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Is Stable Window] = TRUE () )
+RETURN IF ( Stable > 0 && StableBefore > 0, DIVIDE ( [Total Collected Funding], [Collected Same Period Last Year] ) - 1 )
+
+// Campaigns: Everything pledged to campaigns launched in the period
+Gross Pledged by Launch =
+SUM ( 'Campaign Results'[Pledged Amount] ) + 0
+
+// Campaigns: Sum of minimum goals of campaigns launched in the period
+Minimum Goals =
+SUM ( 'Campaign Results'[Minimum Goal] ) + 0
+
+// Campaigns: Average collected funding per campaign with donations
+Collected per Campaign =
+DIVIDE ( [Total Collected Funding], CALCULATE ( DISTINCTCOUNT ( 'Donations'[Campaign Key] ) ) )
+
+// Campaigns: Position by collected funding within the current filters
+Campaign Funding Rank =
+IF ( HASONEVALUE ( 'Campaign'[Campaign Key] ), RANKX ( ALLSELECTED ( 'Campaign' ), [Total Collected Funding],, DESC, SKIP ) )
+
+// Campaigns: Share of collected funding raised by the ten largest campaigns
+Top 10 Campaign Share =
+DIVIDE ( SUMX ( TOPN ( 10, ALLSELECTED ( 'Campaign'[Campaign Key] ), [Total Collected Funding], DESC ), [Total Collected Funding] ), CALCULATE ( [Total Collected Funding], ALLSELECTED ( 'Campaign' ) ) )
+
+// SDG: Campaigns linked to the goal. One campaign can count under several goals.
+SDG Campaigns =
+CALCULATE ( [Campaigns Launched], CROSSFILTER ( 'Campaign SDG'[Campaign Key], 'Campaign'[Campaign Key], BOTH ) )
+
+// SDG: Success rate of campaigns linked to the goal
+SDG Success Rate =
+CALCULATE ( [Campaign Success Rate], CROSSFILTER ( 'Campaign SDG'[Campaign Key], 'Campaign'[Campaign Key], BOTH ) )
+
+// SDG: Collected funding split evenly over a campaign's goals, so goals add up
+SDG Allocated Funding =
+SUMX (
+    SUMMARIZE ( 'Campaign SDG', 'Campaign'[Campaign Key], 'Campaign SDG'[SDG Number], 'Campaign SDG'[Allocation Weight] ),
+    'Campaign SDG'[Allocation Weight] * [Total Collected Funding]
+)
+
+// Cohorts: Share of the cohort's final pledges raised by the end of the week
+Cohort Cumulative Share =
+AVERAGE ( 'Launch Cohort'[Cumulative Share] )
+
+// Gifts: Share of collected individual gifts within the current filters
+Share of Gifts =
+DIVIDE ( [Total Donations], CALCULATE ( [Total Donations], ALLSELECTED ( 'Gift Band' ) ) )
+
+// Gifts: Share of individual contributions within the current filters
+Share of Money =
+DIVIDE ( [Individual Contributions], CALCULATE ( [Individual Contributions], ALLSELECTED ( 'Gift Band' ) ) )
+
+// Not available: The published donor code does not identify people. See Returning Backer Share.
+Donor Retention =
+"N/A"
+
+// Data quality: Donation rows read
+Source Rows =
+CALCULATE ( MAX ( 'ETL Runs'[Rows Extracted] ), 'ETL Runs'[Run Status] = "success" )
+
+// Data quality: Donation rows loaded
+Loaded Rows =
+CALCULATE ( MAX ( 'ETL Runs'[Rows Loaded] ), 'ETL Runs'[Run Status] = "success" )
+
+// Data quality: Donation rows held back
+Quarantined Rows =
+CALCULATE ( MAX ( 'ETL Runs'[Rows Quarantined] ), 'ETL Runs'[Run Status] = "success" )
+
+// Data quality: Reconciliation checks that passed
+Checks Passed =
+VAR Passed = CALCULATE ( COUNTROWS ( 'Reconciliation' ), 'Reconciliation'[Passed] = TRUE () ) + 0
+RETURN Passed & " of " & COUNTROWS ( 'Reconciliation' )
+
+// Data quality: Mean completeness over source columns
+Average Completeness =
+AVERAGE ( 'Column Profile'[Completeness] )
+
+// Data quality: Date of the latest successful load
+Last Load =
+FORMAT ( CALCULATE ( MAX ( 'ETL Runs'[Finished] ), 'ETL Runs'[Run Status] = "success" ), "d mmm yyyy", "en-US" )
+
+// Titles: Dynamic chart title
+Title Funding Trend =
+"Collected funding by month" & IF ( ISFILTERED ( 'Campaign'[Category] ), ": " & CONCATENATEX ( VALUES ( 'Campaign'[Category] ), 'Campaign'[Category], ", " ) )
+
+// Titles: Dynamic page title
+Title Campaign =
+SELECTEDVALUE ( 'Campaign'[Campaign Name], "All campaigns" )
+
+// Titles: Summary sentence that follows the filters
+Executive Summary =
+"Donors and institutions funded campaigns with " & FORMAT ( [Total Collected Funding], "€#,0" )
+    & " from " & FORMAT ( [Total Donations], "#,0" ) & " gifts. "
+    & FORMAT ( [Campaign Success Rate], "0.0%" ) & " of campaigns were funded. The largest 10% of gifts brought "
+    & FORMAT ( [Top 10% Gift Concentration], "0.0%" ) & " of individual money, and "
+    & FORMAT ( [Returning Backer Share], "0.0%" ) & " of backers had been on Goteo before."

@@ -1,0 +1,58 @@
+/// Gift-size segments set in config/business_rules.yaml.
+table 'Gift Band'
+	lineageTag: 8c8b2adb-b27e-5ec0-ab22-9c3d04ddb4ca
+
+	column 'Gift Band Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f4e48b8b-889e-5e0d-9d9c-9fa512205254
+		summarizeBy: none
+		sourceColumn: Gift Band Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Gift Band'
+		dataType: string
+		lineageTag: a5edeb22-12ab-54d4-a2ab-095779b4f4e2
+		summarizeBy: none
+		sourceColumn: Gift Band
+		sortByColumn: 'Gift Band Key'
+
+		annotation SummarizationSetBy = User
+
+	column 'Minimum Amount'
+		dataType: decimal
+		isHidden
+		formatString: \€#,0
+		lineageTag: eed68675-82a3-5c66-836e-691dca763619
+		summarizeBy: none
+		sourceColumn: Minimum Amount
+
+		annotation SummarizationSetBy = User
+
+	partition 'Gift Band' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("dim_gift_band"),
+				    Selected = Table.SelectColumns(Source, {"gift_band_key", "gift_band", "min_amount"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"gift_band_key", Int64.Type},
+				            {"gift_band", type text},
+				            {"min_amount", Currency.Type}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"gift_band_key", "Gift Band Key"},
+				            {"gift_band", "Gift Band"},
+				            {"min_amount", "Minimum Amount"}
+				        }
+				    )
+				in
+				    Renamed

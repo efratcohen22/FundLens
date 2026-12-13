@@ -1,0 +1,4 @@
+run_id,started_at,finished_at,status,rows_extracted,rows_loaded,rows_quarantined,duration_seconds
+1,2026-12-13T10:46:40,2026-12-13T10:46:44,success,75840,65551,10289,4.07
+2,2026-12-13T10:46:46,2026-12-13T10:46:46,skipped,,,,0.12
+3,2026-12-13T10:52:11,2026-12-13T10:52:11,skipped,,,,0.47

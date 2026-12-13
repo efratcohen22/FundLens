@@ -1,0 +1,474 @@
+{
+  "checked_at": "2026-12-13T11:31:01+00:00",
+  "report_schemas": {
+    "status": "passed",
+    "files": 96,
+    "errors": []
+  },
+  "mcp_server": "1.0.1",
+  "offline_model": {
+    "status": "passed",
+    "tables": 15,
+    "measures": 46,
+    "relationships": [
+      "Donations[Date Key] many-to-one Date[Date Key], OneDirection",
+      "Donations[Campaign Key] many-to-one Campaign[Campaign Key], OneDirection",
+      "Donations[Status Key] many-to-one Donation Status[Status Key], OneDirection",
+      "Donations[Gift Band Key] many-to-one Gift Band[Gift Band Key], OneDirection",
+      "Campaign Results[Campaign Key] many-to-one Campaign[Campaign Key], OneDirection",
+      "Campaign Results[Launch Date Key] many-to-one Date[Date Key], OneDirection",
+      "Campaign SDG[Campaign Key] many-to-one Campaign[Campaign Key], OneDirection",
+      "Campaign SDG[SDG Number] many-to-one SDG[SDG Number], OneDirection"
+    ]
+  },
+  "live_dax_vs_sql": {
+    "status": "passed",
+    "comparisons": 63,
+    "mismatches": [],
+    "months_compared": 29,
+    "month_mismatches": [],
+    "values": [
+      {
+        "scenario": "no filter",
+        "metric": "Total Collected Funding",
+        "dax": 3395628.0,
+        "sql": 3395628.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Gross Pledged Funding",
+        "dax": 3497497.0,
+        "sql": 3497497.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Individual Contributions",
+        "dax": 3123925.0,
+        "sql": 3123925.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Institutional Matching Contributions",
+        "dax": 271703.0,
+        "sql": 271703.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Matching Contribution Share",
+        "dax": 0.0800155376266187,
+        "sql": 0.0800155376266187,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Refund Rate",
+        "dax": 0.029126258006797433,
+        "sql": 0.029126258006797433,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Funding Growth Rate",
+        "dax": 0.22568518868214538,
+        "sql": 0.2256851886821454,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Total Donations",
+        "dax": 57640.0,
+        "sql": 57640.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Average Donation Amount",
+        "dax": 54.1972,
+        "sql": 54.19717210270645,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Median Donation Amount",
+        "dax": 25.0,
+        "sql": 25.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Anonymous Donation Share",
+        "dax": 0.18571619544148119,
+        "sql": 0.18571619544148119,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Top 10% Gift Concentration",
+        "dax": 0.48906967996990963,
+        "sql": 0.48906967996990963,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Campaigns Launched",
+        "dax": 487.0,
+        "sql": 487.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Campaign Success Rate",
+        "dax": 0.8480492813141683,
+        "sql": 0.8480492813141683,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Campaign Goal Achievement",
+        "dax": 1.1890303147745855,
+        "sql": 1.1890303147745855,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Average Days to Goal",
+        "dax": 29.51094890510949,
+        "sql": 29.51094890510949,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Campaign Backers",
+        "dax": 55419.0,
+        "sql": 55419.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "New Backers",
+        "dax": 36951.0,
+        "sql": 36951.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Returning Backers",
+        "dax": 16458.0,
+        "sql": 16458.0,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Returning Backer Share",
+        "dax": 0.30815031174521146,
+        "sql": 0.30815031174521146,
+        "match": true
+      },
+      {
+        "scenario": "no filter",
+        "metric": "Gifts per Backer",
+        "dax": 1.079846262112272,
+        "sql": 1.079846262112272,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Total Collected Funding",
+        "dax": 633517.0,
+        "sql": 633517.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Gross Pledged Funding",
+        "dax": 653082.0,
+        "sql": 653082.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Individual Contributions",
+        "dax": 584751.0,
+        "sql": 584751.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Institutional Matching Contributions",
+        "dax": 48766.0,
+        "sql": 48766.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Matching Contribution Share",
+        "dax": 0.07697662414741831,
+        "sql": 0.07697662414741831,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Refund Rate",
+        "dax": 0.029957953212613422,
+        "sql": 0.029957953212613422,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Funding Growth Rate",
+        "dax": 0.6225279533776285,
+        "sql": 0.6225279533776285,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Total Donations",
+        "dax": 7891.0,
+        "sql": 7891.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Average Donation Amount",
+        "dax": 74.1035,
+        "sql": 74.10353567355214,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Median Donation Amount",
+        "dax": 30.0,
+        "sql": 30.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Anonymous Donation Share",
+        "dax": 0.15708257986739,
+        "sql": 0.15708257986739,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Top 10% Gift Concentration",
+        "dax": 0.5693329297427452,
+        "sql": 0.5693329297427452,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Campaigns Launched",
+        "dax": 93.0,
+        "sql": 93.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Campaign Success Rate",
+        "dax": 0.8494623655913979,
+        "sql": 0.8494623655913979,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Campaign Goal Achievement",
+        "dax": 1.2878202878202878,
+        "sql": 1.2878202878202878,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Average Days to Goal",
+        "dax": 29.641025641025642,
+        "sql": 29.641025641025642,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Campaign Backers",
+        "dax": 7276.0,
+        "sql": 7276.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "New Backers",
+        "dax": 5350.0,
+        "sql": 5350.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Returning Backers",
+        "dax": 1560.0,
+        "sql": 1560.0,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Returning Backer Share",
+        "dax": 0.22575976845151954,
+        "sql": 0.22575976845151954,
+        "match": true
+      },
+      {
+        "scenario": "Education only",
+        "metric": "Gifts per Backer",
+        "dax": 1.1400494777350192,
+        "sql": 1.1400494777350192,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Total Collected Funding",
+        "dax": 413921.0,
+        "sql": 413921.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Gross Pledged Funding",
+        "dax": 416973.0,
+        "sql": 416973.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Individual Contributions",
+        "dax": 233921.0,
+        "sql": 233921.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Institutional Matching Contributions",
+        "dax": 180000.0,
+        "sql": 180000.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Matching Contribution Share",
+        "dax": 0.4348655902938,
+        "sql": 0.4348655902938,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Refund Rate",
+        "dax": 0.007319418763325204,
+        "sql": 0.007319418763325204,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Funding Growth Rate",
+        "dax": -0.25610889483144095,
+        "sql": -0.25610889483144095,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Total Donations",
+        "dax": 4637.0,
+        "sql": 4637.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Average Donation Amount",
+        "dax": 50.4466,
+        "sql": 50.446624973042915,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Median Donation Amount",
+        "dax": 30.0,
+        "sql": 30.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Anonymous Donation Share",
+        "dax": 0.15805211448099102,
+        "sql": 0.15805211448099102,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Top 10% Gift Concentration",
+        "dax": 0.3509603669614956,
+        "sql": 0.3509603669614956,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Campaigns Launched",
+        "dax": 42.0,
+        "sql": 42.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Campaign Success Rate",
+        "dax": 0.9523809523809523,
+        "sql": 0.9523809523809523,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Campaign Goal Achievement",
+        "dax": 1.2813025268184457,
+        "sql": 1.2813025268184457,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Average Days to Goal",
+        "dax": 32.325,
+        "sql": 32.325,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Campaign Backers",
+        "dax": 4477.0,
+        "sql": 4477.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "New Backers",
+        "dax": 2965.0,
+        "sql": 2965.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Returning Backers",
+        "dax": 1468.0,
+        "sql": 1468.0,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Returning Backer Share",
+        "dax": 0.33115271824949244,
+        "sql": 0.33115271824949244,
+        "match": true
+      },
+      {
+        "scenario": "Live match-funding, 2018",
+        "metric": "Gifts per Backer",
+        "dax": 1.0457895912441366,
+        "sql": 1.0457895912441366,
+        "match": true
+      }
+    ]
+  }
+}

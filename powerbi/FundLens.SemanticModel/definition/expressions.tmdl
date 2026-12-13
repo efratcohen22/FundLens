@@ -1,0 +1,50 @@
+/// PostgreSQL reads the live warehouse. CSV reads powerbi/sample-data, no database needed.
+expression DataMode = "CSV" meta [IsParameterQuery=true, List={"PostgreSQL", "CSV"}, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f9a45f0d-c21d-5883-a6f7-e2d8a12df93f
+
+	annotation PBI_ResultType = Text
+
+/// PostgreSQL host and port
+expression ServerName = "127.0.0.1:5544" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: eb38e9c4-5614-5cf4-a224-b3f323cd6907
+
+	annotation PBI_ResultType = Text
+
+/// PostgreSQL database
+expression DatabaseName = "fundlens" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4a38d5dd-8a59-5cd5-95a3-1ae6b5338a36
+
+	annotation PBI_ResultType = Text
+
+/// Folder with the CSV export, ending in a backslash. Used only in CSV mode.
+expression SampleFolder = "C:\לימודים בר אילן\Gather\FundLens\powerbi\sample-data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 139fb2ae-225c-5fcd-9cdf-ccc6a27ed6bd
+
+	annotation PBI_ResultType = Text
+
+/// Reads one bi view from PostgreSQL, or its CSV export.
+expression LoadTable =
+		(viewName as text) as table =>
+		let
+		    // Both modes expose the same columns, so every table query below is identical.
+		    FromWarehouse = () =>
+		        PostgreSQL.Database(ServerName, DatabaseName, [CommandTimeout = #duration(0, 0, 2, 0)])
+		            {[Schema = "bi", Item = viewName]}[Data],
+		    FromCsv = () =>
+		        let
+		            Source = Csv.Document(
+		                File.Contents(SampleFolder & viewName & ".csv"),
+		                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+		            ),
+		            Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		            BlankToNull = Table.ReplaceValue(
+		                Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)
+		            )
+		        in
+		            BlankToNull,
+		    Result = if DataMode = "PostgreSQL" then FromWarehouse() else FromCsv()
+		in
+		    Result
+	lineageTag: a437e996-bd02-585f-bea5-763ab6f9209e
+
+	annotation PBI_ResultType = Function

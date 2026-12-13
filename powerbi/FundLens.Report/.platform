@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FundLens"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d0a7a7e8-bc5e-5bd3-9d2f-89edb399e63c"
+  }
+}

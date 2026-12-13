@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+	annotation PBI_QueryOrder = ["DataMode", "ServerName", "DatabaseName", "SampleFolder", "LoadTable", "Date", "Campaign", "Donation Status", "Gift Band", "SDG", "Campaign SDG", "Donations", "Campaign Results", "Launch Cohort", "Quality Issues", "Reconciliation", "Column Profile", "ETL Runs", "Metric Catalog", "Key Measures"]
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Date
+ref table Campaign
+ref table 'Donation Status'
+ref table 'Gift Band'
+ref table SDG
+ref table 'Campaign SDG'
+ref table Donations
+ref table 'Campaign Results'
+ref table 'Launch Cohort'
+ref table 'Quality Issues'
+ref table Reconciliation
+ref table 'Column Profile'
+ref table 'ETL Runs'
+ref table 'Metric Catalog'
+ref table 'Key Measures'

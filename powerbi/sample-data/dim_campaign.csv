@@ -1,0 +1,488 @@
+campaign_key,campaign_name,url,funding_type,category_name,legal_type,language,published_date,finished_date,duration_days,is_successful
+1,Boodaville Fundraising 2017,https://goteo.org/project/boodaville-february-fundraising,Standard crowdfunding,Ecology,Association,English,2017-02-08,2017-03-21,41,True
+2,Referendum APP&WEB,https://goteo.org/project/referendum-app&web,Standard crowdfunding,Democratic values,Association,Spanish,2017-02-09,2017-03-21,40,False
+3,Ruta Burgalesa del Franquismo,https://goteo.org/project/ruta-burgalesa-del-franquismo,Standard crowdfunding,Democratic values,Individual,Spanish,2017-02-10,2017-03-22,40,False
+4,Padres y Madres Conscientes,https://goteo.org/project/padres-y-madres-conscientes,Standard crowdfunding,Education,Freelance,Spanish,2017-02-14,2017-05-05,80,True
+5,Mundo Obrero Radio: una radio para la mayoría social,https://goteo.org/project/mundo-obrero-radio,Standard crowdfunding,Independent journalism,Association,Spanish,2017-02-15,2017-05-06,80,True
+6,Refugeless - Sin Refugio,https://goteo.org/project/refugeless-sin-refugio,Standard crowdfunding,Solidarity,Individual,Spanish,2017-02-16,2017-05-07,80,True
+7,13a Passejada amb Barret - Paseo con Sombrero,https://goteo.org/project/13-passejada-amb-barret,Standard crowdfunding,Citizen participation,Other,Catalan,2017-02-20,2017-04-01,40,True
+8,Descolonitzar la ment,https://goteo.org/project/descolonitzar-la-ment,Standard crowdfunding,Culture,Private company,Catalan,2017-02-22,2017-04-03,40,True
+9,Nueva plataforma web de la economía solidaria,https://goteo.org/project/nuevo-portal-web-de-la-economia-solidaria,Standard crowdfunding,Citizen participation,Association,Spanish,2017-02-27,2017-04-08,40,True
+10,Construyamos Zirika! Herri gunea,https://goteo.org/project/construyamos-zirika-herri-gunea,Standard crowdfunding,Solidarity,Association,Spanish,2017-03-01,2017-05-20,80,True
+11,"""Tendriamos que haber empezado de otra manera""",https://goteo.org/project/tendriamos-que-haber-empezado-de-otra-manera,Standard crowdfunding,Open data,Association,Spanish,2017-03-15,2017-06-03,80,True
+12,Festival de la Jara,https://goteo.org/project/festival-de-la-jara,Standard crowdfunding,Ecology,NGO,Spanish,2017-03-16,2017-04-25,40,True
+13,Superherois,https://goteo.org/project/superherois,Standard crowdfunding,Solidarity,Individual,Catalan,2017-03-21,2017-06-09,80,True
+14,Innovi. Robot educativo de código abierto.,https://goteo.org/project/innovi-robot-educativo-de-codigo-abierto,Standard crowdfunding,Open data,Freelance,Spanish,2017-03-23,2017-05-02,40,False
+15,Unas gotas para el Roure/ Unes gotes per El Roure/ Some drops for El Roure,https://goteo.org/project/el-roure,Standard crowdfunding,Education,Cooperative,Spanish,2017-03-26,2017-06-14,80,True
+16,Escuela infantil en el campo de refugiados sirios de Zaatari (Jordania),https://goteo.org/project/escuela-infantil-en-el-campo-de-refugiados-sirios,Standard crowdfunding,Solidarity,NGO,Spanish,2017-03-28,2017-05-07,40,False
+17,"SabaCirc, Festival de Circ Social de Sabadell",https://goteo.org/project/sabacirc-festival-de-circ-social-de-sabadell,Standard crowdfunding,Culture,Association,Catalan,2017-03-29,2017-05-08,40,False
+18,Salvemos a la Diosa Maat,https://goteo.org/project/salvemos-a-la-diosa-maat,Standard crowdfunding,Ecology,NGO,Spanish,2017-03-30,2017-05-09,40,True
+19,Arrelant el territori,https://goteo.org/project/arrelant-el-territori,Standard crowdfunding,Ecology,Association,Spanish,2017-03-31,2017-06-19,80,True
+20,Música en Segura 2017,https://goteo.org/project/musica-en-segura-2017,Standard crowdfunding,Culture,Association,Spanish,2017-04-04,2017-05-14,40,True
+21,Blue Sky School - Tanzania - Ventanas y armarios,https://goteo.org/project/blue-sky-school-tanzania,Standard crowdfunding,Solidarity,Freelance,Spanish,2017-04-05,2017-06-24,80,True
+22,Salvem el Sant Pau,https://goteo.org/project/salvem-el-sant-pau,Standard crowdfunding,Solidarity,Individual,Catalan,2017-04-11,2017-05-17,36,True
+23,OLA URBANA,https://goteo.org/project/ola-urbana,Standard crowdfunding,Culture,Other,Spanish,2017-04-13,2017-05-23,40,False
+24,A Casa da Xente,https://goteo.org/project/a-casa-da-xente,Standard crowdfunding,Culture,Association,Galician,2017-04-17,2017-07-06,80,True
+25,Necessitem un pati nou,https://goteo.org/project/necessitem-un-pati-nou,Standard crowdfunding,Education,Association,Catalan,2017-04-18,2017-05-28,40,False
+26,ORIKITXA,https://goteo.org/project/orikitxa,Standard crowdfunding,Ecology,Cooperative,Spanish,2017-04-25,2017-07-15,81,True
+27,1821 Greek Revolution History Platform,https://goteo.org/project/1821-greek-revolution-history-platform,Live match-funding,Education,Cooperative,English,2017-04-26,2017-06-05,40,False
+28,Capturing Fashion in the 20th Century with Frieda Dauphin-Verhees'  Study Collection,https://goteo.org/project/capturing-fashion-in-the-20th-century-with-frieda,Live match-funding,Education,Freelance,English,2017-04-26,2017-06-26,61,True
+29,Gli animali nella Grande Guerra/Animals in the Great War,https://goteo.org/project/gli-animali-nella-grande-guerra-animals-in-the-gre,Live match-funding,Education,Association,English,2017-04-26,2017-06-26,61,True
+30,Conservación del Aguilucho cenizo en la Janda,https://goteo.org/project/conservacion-del-aguilucho-cenizo-en-la-janda,Standard crowdfunding,Ecology,Association,Spanish,2017-04-27,2017-07-16,80,True
+31,No Callarem. Concert per la Llibertat d'Expressió: Llibertat Valtonyc,https://goteo.org/project/no-callarem-llibertat-valtonyc,Standard crowdfunding,Solidarity,Other,Catalan,2017-04-28,2017-06-27,60,True
+32,Cartografía Trashumante,https://goteo.org/project/cartografia-trashumante,Standard crowdfunding,Culture,Individual,Spanish,2017-05-01,2017-06-10,40,False
+33,Docentes con Competencias Emocionales,https://goteo.org/project/docentes-con-competencias-emocionales,Standard crowdfunding,Education,Freelance,Spanish,2017-05-02,2017-06-11,40,False
+34,LA HUERTA DE LA ESQUINA,https://goteo.org/project/la-huerta-de-la-esquina,Standard crowdfunding,Ecology,Individual,Spanish,2017-05-02,2017-07-21,80,True
+35,Al Mukhayam: Caminando hacia la autogestión,https://goteo.org/project/al-mukhayam-caminando-hacia-la-autogestion,Standard crowdfunding,Solidarity,Association,Spanish,2017-05-03,2017-07-22,80,True
+36,LOMBRICES AL RESCATE,https://goteo.org/project/lombrices-al-rescate,Standard crowdfunding,Ecology,Individual,Spanish,2017-05-03,2017-06-12,40,False
+37,Ecopitas producción ecológica,https://goteo.org/project/ecopitas-produccion-ecologica,Standard crowdfunding,Employment,Private company,Spanish,2017-05-05,2017-06-14,40,False
+38,Athens UniverSSE 2017 Congress : no one left behind!,https://goteo.org/project/universse2017congress,Standard crowdfunding,Solidarity,Other,English,2017-05-08,2017-06-17,40,True
+39,Pon en marcha EVA,https://goteo.org/project/pon-en-marcha-eva,Standard crowdfunding,Citizen participation,Association,Spanish,2017-05-10,2017-07-29,80,True
+40,One school for One year,https://goteo.org/project/una-escuela-por-un-ano,Standard crowdfunding,Education,Other,Spanish,2017-05-11,2017-07-30,80,True
+41,Sindicat de Llogaters i Llogateres,https://goteo.org/project/sindicat-de-llogaters-i-llogateres,Standard crowdfunding,Citizen participation,Association,Catalan,2017-05-12,2017-07-31,80,True
+42,Lo posible y lo necesario.,https://goteo.org/project/lo-posible-y-lo-necesario,Standard crowdfunding,Education,Cooperative,Spanish,2017-05-15,2017-08-03,80,True
+43,Espacio Dando la Nota,https://goteo.org/project/espacio-dando-la-nota,Standard crowdfunding,Culture,Cooperative,Spanish,2017-05-16,2017-08-04,80,True
+44,criaturas.org,https://goteo.org/project/criaturas-org,Standard crowdfunding,Health & care,Individual,Spanish,2017-05-17,2017-08-05,80,True
+45,Jubilemos a la energía nuclear,https://goteo.org/project/jubilar-a-la-energia-nuclear,Standard crowdfunding,Ecology,Other,Spanish,2017-05-17,2017-06-11,25,True
+46,VIVE AHORA,https://goteo.org/project/vive-ahora,Standard crowdfunding,Health & care,Private company,Spanish,2017-05-17,2017-08-05,80,True
+47,Athens Report | A Collective Archive of Life and Protest in Athens,https://goteo.org/project/a-collective-archive-of-life-and-protest-in-athens,Standard crowdfunding,Citizen participation,Other,English,2017-05-19,2017-06-28,40,False
+48,Examen de transparencia de los partidos políticos y sus fundaciones,https://goteo.org/project/por-la-transparencia-de-los-partidos-politicos-y-s,Standard crowdfunding,Open data,NGO,Spanish,2017-05-19,2017-06-28,40,True
+49,Centro de recuperación canina,https://goteo.org/project/centro-de-recuperacion-canina,Standard crowdfunding,Solidarity,Association,Spanish,2017-05-22,2017-07-01,40,False
+50,#LaParadeta de la Joventut,https://goteo.org/project/laparadeta-de-la-joventut,Standard crowdfunding,Democratic values,Association,Catalan,2017-05-22,2017-07-01,40,True
+51,UMBRACLE DE CANYA AL PARC INFANTIL DE CAN BATLLÓ,https://goteo.org/project/ombracle-de-canya-al-parc-infantil-de-can-batllo,Standard crowdfunding,Citizen participation,Association,Catalan,2017-05-23,2017-08-11,80,True
+52,TEAdir d'Estiu,https://goteo.org/project/teadir-d-estiu,Standard crowdfunding,Education,Association,Catalan,2017-05-23,2017-08-11,80,True
+53,L'Alternativa,https://goteo.org/project/l-alternativa,Standard crowdfunding,Culture,Individual,Catalan,2017-05-24,2017-08-12,80,True
+54,De cómo el catolicismo me jodió la vida,https://goteo.org/project/de-como-el-catolicismo-me-jodio-la-vida,Standard crowdfunding,Gender equality,Other,Spanish,2017-05-26,2017-08-14,80,True
+55,DIBUJANDO UN FUTURO,https://goteo.org/project/dibujando-un-futuro,Standard crowdfunding,Solidarity,NGO,Spanish,2017-05-27,2017-08-15,80,True
+56,112 en folga,https://goteo.org/project/112-en-folga,Standard crowdfunding,Solidarity,Association,Galician,2017-05-30,2017-07-09,40,True
+57,III Festival Reina Loba,https://goteo.org/project/festival-reina-loba-tres,Standard crowdfunding,Culture,Cooperative,Spanish,2017-05-30,2017-07-29,60,True
+58,"Un parc, un pati, un espai per florir",https://goteo.org/project/un-parc-un-pati-un-espai-per-florir,Standard crowdfunding,Education,Cooperative,Catalan,2017-05-30,2017-08-18,80,True
+59,Ruta Inti 2017,https://goteo.org/project/ruta-inti-2017,Standard crowdfunding,Education,Association,Spanish,2017-05-31,2017-07-10,40,False
+60,Demokratisera framgång med ett co-working space i Alby!,https://goteo.org/project/demokratisera-framgang-med-ett-co-working-space-i,Standard crowdfunding,Citizen participation,NGO,Swedish,2017-06-01,2017-08-20,80,True
+61,RättBuss vill fortsätta rulla!,https://goteo.org/project/rattbuss-vill-fortsatta-rulla,Standard crowdfunding,Culture,Individual,Swedish,2017-06-01,2017-08-20,80,True
+62,Road to Tokyo,https://goteo.org/project/road-to-tokyo,Standard crowdfunding,Solidarity,Association,English,2017-06-01,2017-07-11,40,False
+63,¿Infoxicado? Conoce al profesional de la información,https://goteo.org/project/infoxicado-conoce-al-profesional-de-la-informacion,Standard crowdfunding,Open data,Individual,Spanish,2017-06-05,2017-07-15,40,False
+64,La poesía es mi manta,https://goteo.org/project/la-poesia-es-mi-manta,Standard crowdfunding,Culture,Association,Spanish,2017-06-06,2017-07-16,40,True
+65,SUMJUSTY.ORG,https://goteo.org/project/sumjusty-org,Standard crowdfunding,Citizen participation,Association,Spanish,2017-06-06,2017-07-16,40,False
+66,Defensem els drets laborals dels interins,https://goteo.org/project/defensem-els-drets-laborals-dels-interins,Standard crowdfunding,Democratic values,Other,Catalan,2017-06-07,2017-08-26,80,True
+67,"L'AGLÀ, un projecte d'educació viva a la Garrotxa",https://goteo.org/project/l-agla-projecte-d-educacio-viva-a-la-garrotxa,Standard crowdfunding,Education,Association,Catalan,2017-06-07,2017-08-26,80,True
+68,Los18.org - Travesía Solidaria Global - 500 años 1ª Vuelta al Mundo,https://goteo.org/project/los18---travestia-de-solidaridad-global,Standard crowdfunding,Solidarity,Association,Spanish,2017-06-07,2017-08-26,80,True
+69,Meridiano 75,https://goteo.org/project/meridiano-75,Standard crowdfunding,Solidarity,Association,Spanish,2017-06-07,2017-08-26,80,True
+70,Campamento de la Juventud,https://goteo.org/project/campamento-de-la-juventud,Standard crowdfunding,Solidarity,Association,Spanish,2017-06-08,2017-08-27,80,True
+71,"DURANDART, CAPRICE",https://goteo.org/project/durandart-caprice,Standard crowdfunding,Culture,Individual,Spanish,2017-06-08,2017-08-27,80,True
+72,Bidean jarraituz (Siguiendo en el camino),https://goteo.org/project/bidean-jarraituz-siguiendo-en-el-camino,Standard crowdfunding,Culture,Freelance,Spanish,2017-06-12,2017-08-31,80,True
+73,APRENDER CIENCIAS JUGANDO,https://goteo.org/project/aprender-ciencias-jugando,Standard crowdfunding,Education,Private company,Spanish,2017-06-14,2017-07-24,40,False
+74,España: error de sistema,https://goteo.org/project/espana-error-de-sistema,Standard crowdfunding,Independent journalism,Freelance,Spanish,2017-06-15,2017-09-03,80,True
+75,Iniciativa Legislativa Popular para una Ley Urgente del Derecho a la Vivienda en la Comunidad de Madrid,https://goteo.org/project/iniciativa-legislativa-popular-derecho-vivienda,Standard crowdfunding,Citizen participation,Association,Spanish,2017-06-15,2017-09-03,80,True
+76,#SaqueoDelAgua El libro sobre la trama de corrupción del Canal de Isabel II,https://goteo.org/project/saqueodelagua-el-libro-sobre-la-trama-de-corrupcio,Standard crowdfunding,Citizen participation,Other,Spanish,2017-06-21,2017-09-09,80,True
+77,Asociación Terapia Ecuestre Pegaso,https://goteo.org/project/asociacion-terapia-ecuestre-pegaso,Standard crowdfunding,Solidarity,Association,Spanish,2017-06-26,2017-09-14,80,True
+78,"Pistis Children's Home, orfanato-escuela de Nakuru (Kenia)",https://goteo.org/project/pistis-children-s-home-orfanato-escuela-de-nakuru,Standard crowdfunding,Solidarity,NGO,Spanish,2017-06-26,2017-09-14,80,True
+79,Verema Solidària 2017,https://goteo.org/project/verema-solidaria-2017,Standard crowdfunding,Solidarity,Association,Catalan,2017-06-26,2017-09-14,80,True
+80,Campaña financiación - LPS International Summer Fest,https://goteo.org/project/campana-financiacion---lps-international-summer-fe,Standard crowdfunding,Citizen participation,Individual,Spanish,2017-07-03,2017-07-18,15,True
+81,"""Entra"". Una vivienda ayuda, un hogar recupera.",https://goteo.org/project/entra---una-vivienda-ayuda-un-hogar-recupera,Standard crowdfunding,Solidarity,Association,Spanish,2017-07-03,2017-09-22,81,True
+82,Festa nou treball 2017: Volem anar més lluny encara!,https://goteo.org/project/festa-nou-treball-2017-volem-anar-mes-lluny-encara,Standard crowdfunding,Democratic values,Association,Spanish,2017-07-03,2017-09-22,81,True
+83,RUMBO A MOZAMBIQUE,https://goteo.org/project/rumbo-a-mozambique,Standard crowdfunding,Solidarity,NGO,Spanish,2017-07-05,2017-09-23,80,True
+84,Festival Ao Compaz de Saumede 2017,https://goteo.org/project/festival-ao-compaz-de-saumede-2017,Standard crowdfunding,Culture,Association,Spanish,2017-07-07,2017-08-16,40,True
+85,"DAVID: ""El cáncer me salvó la vida""",https://goteo.org/project/david-el-cancer-me-salvo-la-vida,Standard crowdfunding,Solidarity,Individual,Spanish,2017-07-10,2017-09-28,80,True
+86,Nuevo local para La Nevera Vegana,https://goteo.org/project/local-para-la-nevera-vegana,Standard crowdfunding,Ecology,Cooperative,Spanish,2017-07-11,2017-08-20,40,False
+87,VII Conferencia Internacional de La Vía Campesina,https://goteo.org/project/vii-conferencia-internacional-de-la-via-campesina,Standard crowdfunding,Solidarity,Individual,Spanish,2017-07-11,2017-08-20,40,False
+88,Nuestro socio eres TÚ,https://goteo.org/project/nuestro-socio-eres-tu,Standard crowdfunding,Solidarity,Cooperative,Spanish,2017-07-14,2017-10-02,80,True
+89,Football tournament: 25 Days to make them happy!,https://goteo.org/project/25-days-to-make-them-happy,Standard crowdfunding,Citizen participation,Individual,English,2017-07-18,2017-08-18,31,False
+90,"El Calabacino, defendiendo una forma de vida",https://goteo.org/project/el-calabacino-defendiendo-una-forma-de-vida,Standard crowdfunding,Solidarity,Association,Spanish,2017-07-20,2017-10-08,80,True
+91,Sala Ciclica BCN,https://goteo.org/project/sala-ciclica-bcn,Standard crowdfunding,Employment,Cooperative,Catalan,2017-07-24,2017-10-12,80,True
+92,Bulder QNK más que un rocodromo,https://goteo.org/project/bulder-qnk-mas-que-un-rocodromo,Standard crowdfunding,Education,Private company,Spanish,2017-07-27,2017-10-15,80,True
+93,"Un Baluarte Slow Food Chile: ""Chaura de Villarrica""",https://goteo.org/project/1ee0a4132e1e16a7fb7b4069024f9483,Standard crowdfunding,Ecology,Association,Spanish,2017-08-01,2017-09-11,41,False
+94,"Un Baluarte Slow Food Chile: ""Reforestación para producción de Miel de Mardón en Coronel de Maule""",https://goteo.org/project/236a57a1c94f25c40908198a66146575,Standard crowdfunding,Ecology,Association,Spanish,2017-08-01,2017-09-11,41,False
+95,"Un Baluarte Slow Food Chile: ""Camote del Valle de Huasco""",https://goteo.org/project/82736c4d258544ec6d58c8175550112e,Standard crowdfunding,Ecology,Association,Spanish,2017-08-01,2017-09-11,41,False
+96,New Waves Cinema School,https://goteo.org/project/new-waves-cinema-school,Standard crowdfunding,Solidarity,Association,Spanish,2017-08-01,2017-09-10,40,False
+97,Ruta de la Nalca: Turismo Culinario Comunitario Mapuche en Nahuelbuta,https://goteo.org/project/ruta-de-la-nalca-turismo-culinario-comunitario-map,Standard crowdfunding,Culture,Association,Spanish,2017-08-01,2017-09-11,41,False
+98,"Un Baluarte Slow Food Chile: ""Ruta del Queso de Leche de Cabra Compuesto de Combarbalá""",https://goteo.org/project/un-baluarte-slow-food-chile-ruta-del-queso-de-lech,Standard crowdfunding,Culture,Association,Spanish,2017-08-01,2017-09-11,41,False
+99,Salvar el Barranco de La Mina. Aguas libres por su cauce,https://goteo.org/project/salvar-el-barranco-de-la-mina--aguas-libres-por-su,Standard crowdfunding,Ecology,Association,Spanish,2017-08-04,2017-10-23,80,True
+100,"SUMARIO 3/94, la novela",https://goteo.org/project/sumario-3-94-la-novela,Standard crowdfunding,Culture,Freelance,Spanish,2017-08-08,2017-10-07,60,True
+101,Las aguas tranquilas de Tara,https://goteo.org/project/las-aguas-tranquilas-de-tara,Standard crowdfunding,Solidarity,Other,Spanish,2017-08-28,2017-10-07,40,False
+102,POZO PARA BLUE SKY,https://goteo.org/project/pozo-para-bluesky,Standard crowdfunding,Education,NGO,Spanish,2017-08-28,2017-10-07,40,True
+103,ReplanteART,https://goteo.org/project/replanteart,Standard crowdfunding,Solidarity,Individual,Spanish,2017-09-01,2017-11-20,80,True
+104,Tejiendo Montañas,https://goteo.org/project/tejiendo-montanas,Standard crowdfunding,Solidarity,NGO,Spanish,2017-09-01,2017-11-20,80,True
+105,"Ayuda a protectora de animales ""Cantoalavida""",https://goteo.org/project/ayuda-a-protectora-de-animales-canto-a-la-vida,Standard crowdfunding,Solidarity,Association,Spanish,2017-09-04,2017-11-23,80,True
+106,MORE A MORA _ ESPACIO DE CREACIÓN,https://goteo.org/project/more-a-mora,Standard crowdfunding,Culture,Association,Spanish,2017-09-05,2017-11-24,80,True
+107,CEL. Catàleg d'Experiències Lúdiques,https://goteo.org/project/cel-cataleg-d-experiencies-ludiques,Live match-funding,Education,Association,Catalan,2017-09-07,2017-11-26,80,True
+108,CONNECTEM! Famílies a l'escola,https://goteo.org/project/connectem,Live match-funding,Education,NGO,Catalan,2017-09-07,2017-10-17,40,False
+109,Creativitat artística en família. BiniArt,https://goteo.org/project/creativitat-artistica-en-familia-biniart,Live match-funding,Education,Individual,Catalan,2017-09-07,2017-11-26,80,True
+110,Juguem a (des)vestir aliments?,https://goteo.org/project/des-vestint-aliments,Live match-funding,Education,Association,Catalan,2017-09-07,2017-11-26,80,True
+111,PROJECTE HANDWORK: Un model cooperatiu per Aules Obertes,https://goteo.org/project/handwork-model-cooperatiu-aules-obertes,Live match-funding,Education,Individual,Catalan,2017-09-07,2017-11-26,80,True
+112,HORTALITZA'T NORFEU!: MÉS QUE UN HORT AL PATI DE L'INSTITUT.,https://goteo.org/project/hortalitzat-norfeu,Live match-funding,Education,Other,Catalan,2017-09-07,2017-11-26,80,True
+113,Museu Digital d'Il·lustració Contemporània,https://goteo.org/project/ilustrarium,Live match-funding,Education,Freelance,Catalan,2017-09-07,2017-10-17,40,False
+114,Instròniks: makers a l'aula,https://goteo.org/project/instroniks-makers-a-l-aula,Live match-funding,Education,Private company,Catalan,2017-09-07,2017-11-26,80,True
+115,Jornades Banc del Temps Escolar - BTEscolar,https://goteo.org/project/jornades-banc-del-temps-escolar-btescolar,Live match-funding,Education,Other,Catalan,2017-09-07,2017-11-26,80,True
+116,"""Let's debate!"" L'art del debat en anglès per a estudiants de secundària",https://goteo.org/project/let-s-debate,Live match-funding,Education,Association,Catalan,2017-09-07,2017-11-26,80,True
+117,Moneda Social a l'institut,https://goteo.org/project/moneda-social-ins-manresa-sis,Live match-funding,Education,Other,Catalan,2017-09-07,2017-11-26,80,True
+118,Roca & Agua,https://goteo.org/project/roca-&-agua,Live match-funding,Education,Individual,Spanish,2017-09-07,2017-11-26,80,True
+119,SIRKELS:  aprenentatge horitzontal entre docents,https://goteo.org/project/sirkels-aprenentatge-horitzontal-entre-docents,Live match-funding,Education,Individual,Catalan,2017-09-07,2017-11-26,80,True
+120,Tot inclòs. Danys i conseqüències del turisme a casa nostra. EL DOCUMENTAL,https://goteo.org/project/tot-inclos,Standard crowdfunding,Independent journalism,Other,Catalan,2017-09-09,2017-11-28,80,True
+121,La ReciCreativa,https://goteo.org/project/la-recicreativa,Standard crowdfunding,Ecology,Association,Spanish,2017-09-12,2017-12-01,80,True
+122,#LosCuidados,https://goteo.org/project/loscuidados,End-of-campaign matcher,Citizen participation,Association,Spanish,2017-09-12,2017-12-01,80,True
+123,En Positivo,https://goteo.org/project/en-positivo,Standard crowdfunding,Employment,Freelance,Spanish,2017-09-13,2017-12-02,80,True
+124,Aita Manuelen ipuinak,https://goteo.org/project/aita-manuelen-ipuinak,Live match-funding,Education,Association,Basque,2017-09-14,2017-12-04,81,True
+125,Gure Hizkuntza Gure Indarra | Nuestra Lengua Nuestra Esencia,https://goteo.org/project/amari-chib-si-amari-zor,Live match-funding,Education,Association,Spanish,2017-09-14,2017-12-04,81,True
+126,Annapurna II 1986,https://goteo.org/project/annapurna-ii-86,Live match-funding,Culture,Association,Basque,2017-09-14,2017-12-04,81,True
+127,Book Box - Librería urbana para la ciudadanía,https://goteo.org/project/book-box-libreria-urbana-para-la-ciudadania,Live match-funding,Citizen participation,Individual,Spanish,2017-09-14,2017-12-04,81,True
+128,Chis y Garabís / Txis eta Garabis,https://goteo.org/project/chis-y-garabis,Live match-funding,Culture,Individual,Spanish,2017-09-14,2017-10-24,40,False
+129,Película DE AGUA Y ARENA,https://goteo.org/project/de-agua-y-arena,Live match-funding,Culture,Individual,Spanish,2017-09-14,2017-12-04,81,True
+130,Food Computer a la guipuzcoana,https://goteo.org/project/food-computer-a-la-guipuzcoana,Live match-funding,Open data,Freelance,Spanish,2017-09-14,2017-12-04,81,True
+131,Guipúzcoa en tus ojos,https://goteo.org/project/guipuzcoa-en-tus-ojos,Live match-funding,Solidarity,Association,Spanish,2017-09-14,2017-12-04,81,True
+132,Hondar 2050,https://goteo.org/project/hondar-2050,Live match-funding,Ecology,Individual,Spanish,2017-09-14,2017-12-04,81,True
+133,La marcha de (San) Sebastian,https://goteo.org/project/la-marcha-de-san-sebastian,Live match-funding,Culture,Private company,Spanish,2017-09-14,2017-12-04,81,True
+134,"L.S.B, Ana - ¡El LESBICÓMIC!",https://goteo.org/project/lsbana-comic,Live match-funding,Gender equality,Individual,Spanish,2017-09-14,2017-12-04,81,True
+135,My Way Out (Ni Naiz Naizena),https://goteo.org/project/my-way-out-ni-naiz-naizena,Live match-funding,Culture,Individual,Spanish,2017-09-14,2017-12-04,81,True
+136,"SOIL: viajar sencillo, mundutik ibiltzeko modu arin eta askeagoa",https://goteo.org/project/soil-koncept-todo-lo-que-necesitas-nada-de-lo-que,Live match-funding,Culture,Individual,Basque,2017-09-14,2017-12-04,81,True
+137,#TubaJaialdia2017,https://goteo.org/project/tuba-jaialdia-2017,Live match-funding,Culture,Association,Spanish,2017-09-14,2017-12-04,81,True
+138,Las aventuras de Txano y Óscar - Colección de libros infantiles,https://goteo.org/project/txano-y-oscar-coleccion-de-libros-infantiles,Live match-funding,Culture,Individual,Spanish,2017-09-14,2017-12-04,81,True
+139,ZEdaleando,https://goteo.org/project/zedaleando,Live match-funding,Ecology,Individual,Spanish,2017-09-14,2017-12-04,81,True
+140,"Traducción de textos de Voltairine de Cleyre, Séverine y Eugène Ténot",https://goteo.org/project/esclavitud-sexual-traduccion-de-sex-slavery-de-vo,Standard crowdfunding,Culture,Freelance,Spanish,2017-09-15,2017-10-25,40,False
+141,"Kimua | Denon artean, dena.",https://goteo.org/project/kimua,Standard crowdfunding,Ecology,Individual,Spanish,2017-09-15,2017-10-25,40,False
+142,Cursos 2017/2018 Nociones Comunes Zaragoza,https://goteo.org/project/cursos-2017-2018-nociones-comunes-zaragoza,Standard crowdfunding,Education,Association,Spanish,2017-09-18,2017-12-07,80,True
+143,#economíasREAiS,https://goteo.org/project/economias-reais,Standard crowdfunding,Open data,Association,Galician,2017-09-18,2017-10-28,40,False
+144,Grinder El Musical vuelve a Madrid,https://goteo.org/project/grinder-el-musical-vuelve-a-madrid,Standard crowdfunding,Culture,Association,Spanish,2017-09-19,2017-12-08,80,True
+145,Verema Solidària 2017 - Octubre,https://goteo.org/project/verema-solidaria-a-espolla-2017,Standard crowdfunding,Solidarity,Association,Catalan,2017-09-20,2017-10-30,40,True
+146,El Gato Manteca,https://goteo.org/project/el-gato-manteca,Standard crowdfunding,Solidarity,Association,Spanish,2017-09-29,2017-10-07,8,True
+147,La Guerra. Espacios-tiempos del Conflicto,https://goteo.org/project/la-guerra--espacios-tiempos-del-conflicto,Standard crowdfunding,Culture,Individual,Spanish,2017-10-02,2017-11-11,40,True
+148,Historia ilustrada de Murcia,https://goteo.org/project/historia-ilustrada-de-murcia,Standard crowdfunding,Culture,Freelance,Spanish,2017-10-09,2017-12-28,80,True
+149,"Nuestros bosques, nuestro futuro / Gure basoak, gure etorkizuna",https://goteo.org/project/nuestros-bosques-nuestro-futuro,Standard crowdfunding,Ecology,NGO,Spanish,2017-10-13,2018-01-01,80,True
+150,Teatro de la Dignidad: para que la última palabra no sea la de ellos,https://goteo.org/project/teatro-de-la-dignidad,Standard crowdfunding,Culture,Association,Spanish,2017-10-16,2018-01-04,80,True
+151,"Tierra, aceite y vida en libertad",https://goteo.org/project/tierra-aceite-y-vida-en-libertad,Standard crowdfunding,Employment,Association,Spanish,2017-10-16,2017-11-25,40,True
+152,Mascaras Que Alumbran,https://goteo.org/project/mascaras-que-alumbran,Standard crowdfunding,Education,Individual,Spanish,2017-10-17,2018-01-05,80,True
+153,Programa terapéutico integral para adolescentes,https://goteo.org/project/programa-terapeutico-integral-para-adolescentes,Standard crowdfunding,Education,Private company,Spanish,2017-10-17,2017-11-26,40,False
+154,9.000 PRAS DERRADEIRAS!,https://goteo.org/project/9000-pras-derradeiras,Standard crowdfunding,Education,Association,Galician,2017-10-18,2017-12-17,60,True
+155,Zarandeo,https://goteo.org/project/zarandeo,Standard crowdfunding,Culture,Individual,Spanish,2017-10-19,2017-11-28,40,False
+156,"Bosc Escola Tataküa, habitant la natura",https://goteo.org/project/bosc-escola-tatakua-habitant-la-natura,Standard crowdfunding,Education,Association,Spanish,2017-10-22,2018-01-10,80,True
+157,Escuela de Navidad con terapia para niños y niñas con autismo,https://goteo.org/project/escuela-de-navidad-con-terapia-para-ninos-y-ninas,Standard crowdfunding,Education,Association,Spanish,2017-10-23,2017-12-01,39,True
+158,#SomHEROIES * / #SomosHÉROAS *,https://goteo.org/project/heroies,Standard crowdfunding,Gender equality,Cooperative,Catalan,2017-10-23,2017-12-21,59,True
+159,#NoMacrovertedero Denunciamos el Contrato entre FCC y la Mancomunidad del Este,https://goteo.org/project/nomacrovertedero-denunciamos-el-contrato-entre-fcc,Standard crowdfunding,Ecology,Other,Spanish,2017-10-24,2017-12-03,40,False
+160,"Himilce y Aníbal, proyecto Cástulo",https://goteo.org/project/himilce-y-anibal-proyecto-castulo,Standard crowdfunding,Education,Individual,Spanish,2017-10-26,2017-12-05,40,False
+161,Graner Infantil de Drets i Comunicacions,https://goteo.org/project/graner-infantil-de-drets-i-comunicacions,Standard crowdfunding,Citizen participation,NGO,Catalan,2017-10-30,2018-01-18,80,True
+162,Ciencia de ALTA TENSIÓN para Tod@s!,https://goteo.org/project/ciencia-de-alta-tension,Standard crowdfunding,Education,Individual,Spanish,2017-11-02,2017-12-12,40,False
+163,Escuela Activa La Realidad,https://goteo.org/project/escuela-activa-la-realidad,Standard crowdfunding,Education,Association,Spanish,2017-11-03,2018-01-22,80,True
+164,El lobo en la frontera,https://goteo.org/project/el-lobo-en-la-frontera,Standard crowdfunding,Ecology,Individual,Spanish,2017-11-06,2018-01-26,81,True
+165,1er Congreso Feminista Romaní.,https://goteo.org/project/1er-congreso-feminista-romani,Standard crowdfunding,Democratic values,Association,Spanish,2017-11-07,2018-01-26,80,True
+166,Intentando comprender cómo funciona el mundo,https://goteo.org/project/intentando-comprender-como-funciona-el-mundo,Standard crowdfunding,Independent journalism,Private company,Spanish,2017-11-09,2018-01-28,80,True
+167,Los tomates de verdad son feos,https://goteo.org/project/los-tomates-de-verdad-son-feos,Standard crowdfunding,Ecology,Association,Spanish,2017-11-10,2017-12-20,40,True
+168,Transición al ciclismo adaptado,https://goteo.org/project/transicion-al-ciclismo-adaptado,Standard crowdfunding,Solidarity,Individual,Spanish,2017-11-14,2017-12-24,40,False
+169,Planta_RES,https://goteo.org/project/planta-res,Standard crowdfunding,Ecology,Other,Spanish,2017-11-16,2018-02-04,80,True
+170,ELIKAGUNEA. Kontsumo eredua eraldatuz,https://goteo.org/project/elikagunea---kontsumo-jasangarria-sustatuz-gure-la,Standard crowdfunding,Solidarity,Cooperative,Basque,2017-11-20,2017-12-30,40,True
+171,Revista eipea (Escoltant i Pensant els Autismes),https://goteo.org/project/revista-eipea-escoltant-i-pensant-els-autismes,Standard crowdfunding,Health & care,Association,Catalan,2017-11-21,2018-02-09,80,True
+172,Denunciando al torturador,https://goteo.org/project/denunciando-al-torturador,End-of-campaign matcher,Democratic values,Association,Spanish,2017-11-27,2018-02-15,80,True
+173,¡Apoya la lucha estudiantil por la Pública!,https://goteo.org/project/apoya-la-lucha-estudiantil-por-la-publica,Standard crowdfunding,Education,Association,Spanish,2017-11-28,2018-02-16,80,True
+174,El DraCoin. Sistema económico experimental,https://goteo.org/project/el-dracoin-sistema-economico-experimental,Standard crowdfunding,Education,NGO,Spanish,2017-11-29,2018-01-08,40,True
+175,Sin Cadenas. Fase II,https://goteo.org/project/sin-cadenas--fase-ii,Standard crowdfunding,Gender equality,Cooperative,Spanish,2017-11-29,2018-01-09,41,True
+176,Programa de atención integral a personas con problemas de adicciones,https://goteo.org/project/programa-de-atencion-integral-a-personas-con-probl,Standard crowdfunding,Solidarity,NGO,Spanish,2017-11-30,2018-01-09,40,False
+177,Vidas en +,https://goteo.org/project/vidas-en-positivo,Standard crowdfunding,Solidarity,NGO,Spanish,2017-12-01,2018-02-19,80,True
+178,Escuela de Navidad con terapia para niños y niñas con autismo - Fase 2,https://goteo.org/project/escuela-de-navidad-autisme-fase-2,Standard crowdfunding,Education,Association,Spanish,2017-12-04,2018-01-13,40,True
+179,MiA Barcelona - Migració i Art,https://goteo.org/project/mia-barcelona-migracio-i-art,Standard crowdfunding,Citizen participation,Association,Spanish,2017-12-05,2018-02-23,80,True
+180,Danza para personas con diversidad,https://goteo.org/project/danza-para-personas-con-diversidad,Standard crowdfunding,Education,Association,Spanish,2017-12-11,2018-03-01,80,True
+181,Piel con Piel,https://goteo.org/project/piel-con-piel,End-of-campaign matcher,Gender equality,Association,Spanish,2017-12-11,2018-01-26,46,True
+182,Sintonízate a Radiópolis,https://goteo.org/project/sintonizate-a-radiopolis,Standard crowdfunding,Citizen participation,Association,Spanish,2017-12-11,2018-01-27,47,True
+183,Teke Lab,https://goteo.org/project/teke-lab,Standard crowdfunding,Education,Other,Spanish,2017-12-11,2018-03-01,80,True
+184,Todos a Escena,https://goteo.org/project/todos-a-escena,Standard crowdfunding,Culture,Association,Spanish,2017-12-11,2018-03-01,80,True
+185,¡A por nuestra segunda aula de la primaria!,https://goteo.org/project/a-por-nuestro-segundo-aula-de-primaria,Standard crowdfunding,Education,Association,Spanish,2017-12-12,2018-03-02,80,True
+186,Pedaladas por la Vega,https://goteo.org/project/pedaladas-por-la-vega,Standard crowdfunding,Ecology,Individual,Spanish,2017-12-12,2018-01-21,40,True
+187,Invierno en Espacio PROA,https://goteo.org/project/invierno-en-espacio-proa,Standard crowdfunding,Culture,Association,Spanish,2017-12-19,2018-01-28,40,True
+188,Sopar de Nit Bona per persones sense llar,https://goteo.org/project/sopar-de-nit-bona-per-persones-sense-llar,Standard crowdfunding,Solidarity,NGO,Catalan,2017-12-19,2018-01-28,40,True
+189,Nuestra basura electrónica,https://goteo.org/project/nuestra-basura-electronica,Standard crowdfunding,Ecology,Private company,Spanish,2017-12-20,2018-01-29,40,False
+190,#beca1vida POR LAS MUJERES DE INDIA,https://goteo.org/project/shakti-becas-para-mujeres-desfavorecidas-en-india,Standard crowdfunding,Solidarity,Association,Spanish,2017-12-22,2018-03-12,80,True
+191,Regala un río,https://goteo.org/project/regala-un-rio,Standard crowdfunding,Ecology,Association,Spanish,2017-12-25,2018-03-15,80,True
+192,Caja de Música...¡Primer Disco de Caranzalem!,https://goteo.org/project/musica-caranzalem,Standard crowdfunding,Culture,Other,Spanish,2017-12-28,2018-02-07,41,True
+193,Proyecto Senda,https://goteo.org/project/proyecto-senda,Standard crowdfunding,Solidarity,Other,Spanish,2017-12-28,2018-03-18,80,True
+194,Obrador quesero para una granja familiar sostenible,https://goteo.org/project/obrador-quesero-para-una-granja-familiar-sostenibl,Standard crowdfunding,Ecology,Individual,Spanish,2018-01-04,2018-03-25,80,True
+195,"EL REY, la peli",https://goteo.org/project/el-rey-la-peli,End-of-campaign matcher,Culture,Cooperative,Spanish,2018-01-05,2018-03-26,80,True
+196,Programación de Artes Escénicas del Centro Cultural Las Cigarreras de Alicante,https://goteo.org/project/programacion-las-cigarreras-de-alicante,Standard crowdfunding,Culture,Association,Spanish,2018-01-08,2018-03-29,80,True
+197,Ayuda a familias en Siria,https://goteo.org/project/ayuda-a-familias-en-siria,Standard crowdfunding,Solidarity,Association,Spanish,2018-01-18,2018-04-11,83,True
+198,Da Salud y Ghana,https://goteo.org/project/da-salud-y-ghana,Standard crowdfunding,Solidarity,Individual,Spanish,2018-01-23,2018-04-16,83,True
+199,Estado del mercado inmobiliario en Madrid,https://goteo.org/project/estado-del-mercado-inmobiliario-en-madrid,End-of-campaign matcher,Democratic values,Association,Spanish,2018-01-23,2018-04-16,83,True
+200,"el Viaje de Vuelta, de Adriana Bertran Anía",https://goteo.org/project/el-viaje-de-vuelta-de-adriana-bertran-ania,Standard crowdfunding,Gender equality,Individual,Spanish,2018-01-26,2018-03-10,43,True
+201,TOMA Teatro,https://goteo.org/project/toma-teatro,End-of-campaign matcher,Citizen participation,Association,Spanish,2018-01-30,2018-04-23,83,True
+202,Inspirando una vocación,https://goteo.org/project/inspirando-una-vocacion,Standard crowdfunding,Solidarity,Private company,Spanish,2018-02-01,2018-07-07,156,True
+203,"Libro ""REFUGIADOS PERMANENTES. Los dilemas del pueblo saharaui""",https://goteo.org/project/libro-refugiados-permanentes,Standard crowdfunding,Solidarity,NGO,Spanish,2018-02-01,2018-04-25,83,True
+204,Multados por defender la escuela pública,https://goteo.org/project/multados-por-defender-la-escuela-publica,Standard crowdfunding,Solidarity,Not stated,Spanish,2018-02-01,2018-03-13,40,False
+205,Raíces para volar,https://goteo.org/project/raices-para-volar,Standard crowdfunding,Ecology,Cooperative,Spanish,2018-02-05,2018-04-29,83,True
+206,1 d'octubre: Litigis per vulneracions de Drets Humans. Saidavi - Irídia,https://goteo.org/project/1-d-octubre-litigis-per-vulneracions-de-drets-huma,Standard crowdfunding,Solidarity,Association,Catalan,2018-02-06,2018-03-20,42,True
+207,Nos organizamos para el cambio social,https://goteo.org/project/nos-organizamos-para-el-cambio-social,Standard crowdfunding,Citizen participation,Association,Spanish,2018-02-08,2018-05-02,83,True
+208,Nos queda Cuba,https://goteo.org/project/nos-queda-cuba,Standard crowdfunding,Culture,Individual,Spanish,2018-02-08,2018-03-20,40,True
+209,Le KET : une scène pour l'art et la politique à Athènes,https://goteo.org/project/le-ket-une-scene-pour-l-art-et-la-politique-a-athe,Standard crowdfunding,Solidarity,Association,French,2018-02-09,2018-03-21,40,True
+210,Gogoan (En la memoria),https://goteo.org/project/gogoan,Standard crowdfunding,Democratic values,Association,Spanish,2018-02-12,2018-05-06,83,True
+211,MACRO Theatre,https://goteo.org/project/macro-theatre,Standard crowdfunding,Education,Freelance,Spanish,2018-02-12,2018-03-24,40,False
+212,Generación Anti Todo',https://goteo.org/project/generacion-anti-todo,Standard crowdfunding,Culture,Association,Spanish,2018-02-15,2018-05-09,83,True
+213,Pago Responsabilidad civil para evitar ingreso en Prisión Enfermo mental,https://goteo.org/project/pago-fianza-para-evitar-ingreso-en-prision-enfermo,Standard crowdfunding,Solidarity,Not stated,Spanish,2018-02-19,2018-05-13,83,True
+214,Trazando Nuestro Hogar -  Casa de la Caridad,https://goteo.org/project/trazando-nuestro-hogar---casa-de-la-caridad,Standard crowdfunding,Solidarity,Individual,Spanish,2018-02-19,2018-03-31,40,True
+215,We lend a Hand,https://goteo.org/project/we-lend-a-hand,Standard crowdfunding,Solidarity,Individual,Spanish,2018-02-19,2018-03-31,40,True
+216,FLORS DE PEDRA,https://goteo.org/project/flors-de-pedra,Standard crowdfunding,Culture,Individual,Catalan,2018-02-20,2018-04-01,40,False
+217,Ser bomber@,https://goteo.org/project/ser-bombero,Standard crowdfunding,Democratic values,Association,Spanish,2018-02-20,2018-05-14,83,True
+218,Documental: LA GUERRA EMPIEZA AQUÍ.,https://goteo.org/project/documental-la-guerra-empieza-aqui,Standard crowdfunding,Independent journalism,Association,Spanish,2018-02-21,2018-05-15,83,True
+219,Soterramiento Ya #HelpMultas,https://goteo.org/project/soterramiento-ya,Standard crowdfunding,Solidarity,Other,Spanish,2018-02-21,2018-05-15,83,True
+220,EntreLíneas,https://goteo.org/project/entrelineas,Standard crowdfunding,Culture,Association,Spanish,2018-02-23,2018-04-12,48,True
+221,La Horizontal,https://goteo.org/project/la-horizontal,End-of-campaign matcher,Culture,Association,Spanish,2018-02-23,2018-05-17,83,True
+222,S.O.S. PROYECTO CLUBES CATS,https://goteo.org/project/s-o-s-proyecto-clubes-cats,Standard crowdfunding,Solidarity,NGO,Spanish,2018-02-23,2018-05-17,83,True
+223,A-cércate,https://goteo.org/project/a-cercate,Standard crowdfunding,Culture,Cooperative,Spanish,2018-02-26,2018-05-20,83,True
+224,El Decálogo de la Ciudad_Sin_Nombre,https://goteo.org/project/el-decalogo-de-la-ciudad-sin-nombre,End-of-campaign matcher,Culture,Association,Spanish,2018-02-26,2018-05-20,83,True
+225,Broken Game,https://goteo.org/project/broken-game,Standard crowdfunding,Culture,Freelance,Spanish,2018-02-27,2018-04-11,43,False
+226,ASOCIACIÓN SIN PAPELES DE MADRID / SINDICATO DE MANTEROS Y LATEROS DE MADRID,https://goteo.org/project/asociacion-sin-papeles-de-madrid,Standard crowdfunding,Democratic values,Other,Spanish,2018-02-28,2018-05-22,83,True
+227,Appodera't. Grup de dones,https://goteo.org/project/appoderat-grup-de-dones,Live match-funding,Gender equality,Association,Catalan,2018-03-01,2018-05-23,83,True
+228,Documental - Barcelona en Beta,https://goteo.org/project/barcelona-en-beta,Live match-funding,Independent journalism,Association,Spanish,2018-03-01,2018-05-23,83,True
+229,BEElive!,https://goteo.org/project/beelive,Standard crowdfunding,Ecology,Other,Spanish,2018-03-01,2018-05-23,83,True
+230,Brewing Oportunitats,https://goteo.org/project/brewing-oportunitats,Live match-funding,Solidarity,NGO,Spanish,2018-03-01,2018-05-23,83,True
+231,Can Masdeu Accesible,https://goteo.org/project/can-masdeu-accesible,Live match-funding,Citizen participation,Association,Spanish,2018-03-01,2018-05-23,83,True
+232,CommonsCloud,https://goteo.org/project/commonscloud,Live match-funding,Citizen participation,Cooperative,Catalan,2018-03-01,2018-05-23,83,True
+233,creaRSA.coop,https://goteo.org/project/crearsa-coop,Live match-funding,Employment,Association,Spanish,2018-03-01,2018-05-23,83,True
+234,El Bosquet Urbà - El Bosque Urbano - The Urban Forest,https://goteo.org/project/el-bosquet-urba,Live match-funding,Citizen participation,Association,Spanish,2018-03-01,2018-05-23,83,True
+235,Productes ecològics i de proximitat a preus socials,https://goteo.org/project/el-cau-cooperativa,Live match-funding,Employment,Cooperative,Catalan,2018-03-01,2018-05-23,83,True
+236,El mirall de Cos,https://goteo.org/project/el-mirall-de-cos,Live match-funding,Health & care,Cooperative,Catalan,2018-03-01,2018-05-23,83,True
+237,"Fem Barceloneta, fem barri!!!",https://goteo.org/project/fem-barceloneta-fem-barri,Live match-funding,Employment,Cooperative,Catalan,2018-03-01,2018-05-23,83,True
+238,Fem Mercat Vallcarca,https://goteo.org/project/fem-mercat-vallcarca,Live match-funding,Ecology,Other,Catalan,2018-03-01,2018-05-23,83,True
+239,Forma part de Zumzeig Cinecooperativa,https://goteo.org/project/forma-part-de-zumzeig-cinecooperativa,Live match-funding,Culture,Cooperative,Catalan,2018-03-01,2018-05-23,83,True
+240,Fundación de la cooperativa Bloody Venus,https://goteo.org/project/fundacion-de-la-cooperativa-bloody-venus,Live match-funding,Employment,Cooperative,Spanish,2018-03-01,2018-05-23,83,True
+241,Feminismes en latituds urbanes,https://goteo.org/project/hemisferia-feminismes-latituds-urbanes,Live match-funding,Independent journalism,Association,Catalan,2018-03-01,2018-05-23,83,True
+242,Huertos in the Sky como agentes de cambio. Azoteas vivas en Barcelona,https://goteo.org/project/huertos-in-the-sky,Live match-funding,Employment,Freelance,Spanish,2018-03-01,2018-05-23,83,True
+243,"I tu, a què jugues? Juguem en igualtat",https://goteo.org/project/i-tu-a-que-jugues-juguem-en-igualtat,Live match-funding,Gender equality,Association,Catalan,2018-03-01,2018-05-23,83,True
+244,Kaos es tu barricada informativa. ¡Sigamos construyendo resistencia!,https://goteo.org/project/kaos-barricada-informativa,Standard crowdfunding,Independent journalism,Association,Spanish,2018-03-01,2018-05-23,83,True
+245,Katuma: Fem fàcil el consum de productes de proximitat,https://goteo.org/project/katuma,Live match-funding,Ecology,Association,Catalan,2018-03-01,2018-05-23,83,True
+246,Lendi,https://goteo.org/project/lendi,Live match-funding,Citizen participation,Association,Spanish,2018-03-01,2018-05-23,83,True
+247,FEM CRÉIXER MUCHA MUJER,https://goteo.org/project/mucha-mujer,Live match-funding,Citizen participation,Association,Catalan,2018-03-01,2018-04-13,43,False
+248,Mudances de protesta,https://goteo.org/project/mudances-de-protesta,Live match-funding,Solidarity,Other,Catalan,2018-03-01,2018-05-23,83,True
+249,Posem en marxa Som Mobilitat a Barcelona,https://goteo.org/project/posem-en-marxa-som-mobilitat-a-barcelona,Live match-funding,Citizen participation,Cooperative,Catalan,2018-03-01,2018-05-23,83,True
+250,The Tile Project,https://goteo.org/project/the-tile-project,Live match-funding,Citizen participation,Other,Catalan,2018-03-01,2018-05-23,83,True
+251,Up! Energía,https://goteo.org/project/up-energia,Live match-funding,Employment,Association,Spanish,2018-03-01,2018-05-23,83,True
+252,Digitalización de la colección de diapositivas Arangurengo Eskautak,https://goteo.org/project/digitalizacion-de-la-coleccion-de-diapositivas-ara,Standard crowdfunding,Culture,Association,Spanish,2018-03-05,2018-04-14,40,True
+253,2n Festival Internacional de Xeremies - FIX II,https://goteo.org/project/2n-festival-internacional-de-xeremies---fix-ii,Standard crowdfunding,Culture,Association,Catalan,2018-03-06,2018-05-28,83,True
+254,Biologia sintètica contra la metàstasi,https://goteo.org/project/biologia-sintetica-contra-la-metastasi,Standard crowdfunding,Health & care,Association,Catalan,2018-03-07,2018-05-29,83,True
+255,IMAGINA TU PATIO,https://goteo.org/project/imagina-tu-patio,Live match-funding,Education,Association,Spanish,2018-03-07,2018-04-19,43,True
+256,Instrumentos para las Orquestas sociales,https://goteo.org/project/instrumentos-para-las-orquestas-sociales,Live match-funding,Culture,Association,Spanish,2018-03-07,2018-04-19,43,True
+257,Naturalizando escuelas,https://goteo.org/project/naturalizando-escuelas,Live match-funding,Health & care,Freelance,Spanish,2018-03-07,2018-04-19,43,True
+258,The Ifs,https://goteo.org/project/the-ifs,Live match-funding,Education,Association,Spanish,2018-03-07,2018-04-19,43,True
+259,Manejo Holístico,https://goteo.org/project/manejo-holistico,Standard crowdfunding,Ecology,Association,Spanish,2018-03-12,2018-06-03,83,True
+260,"No dejes que me utilicen, Edúcame",https://goteo.org/project/no-dejes-que-me-utilicen-educame,Standard crowdfunding,Solidarity,Association,Spanish,2018-03-12,2018-06-03,83,True
+261,Top Manta · Ropa legal hecha por gente ilegal,https://goteo.org/project/top-manta-bcn,Standard crowdfunding,Solidarity,Association,Spanish,2018-03-12,2018-06-03,83,True
+262,II Ciclo Moncayo de Música Solidaria,https://goteo.org/project/ii-ciclo-moncayo-de-musica-solidaria,Standard crowdfunding,Solidarity,NGO,Spanish,2018-03-13,2018-04-14,32,False
+263,Final Mundial VEX-U Robotics Competition,https://goteo.org/project/final-mundial-vex-u-robotics-competition,Standard crowdfunding,Education,Other,Spanish,2018-03-14,2018-06-05,83,True
+264,Minuts Nou Barris,https://goteo.org/project/minuts-nou-barris,Standard crowdfunding,Citizen participation,Association,Spanish,2018-03-14,2018-06-05,83,True
+265,AbeeCloud: Enjambre de colmenas,https://goteo.org/project/abeecloud,Standard crowdfunding,Ecology,Freelance,Spanish,2018-03-19,2018-06-10,83,True
+266,Escuchar es amar (la app),https://goteo.org/project/escuchar-es-amar-la-app,Standard crowdfunding,Free & libre software,Association,Spanish,2018-03-19,2018-06-10,83,True
+267,Ampliación de colmenar ecológico,https://goteo.org/project/ampliacion-de-colmenar-ecologico,Standard crowdfunding,Culture,Individual,Spanish,2018-03-20,2018-05-02,43,True
+268,Azalera Lehen diska/ Primer álbum,https://goteo.org/project/azalera-lehen-diska-primer-album,Standard crowdfunding,Culture,Other,Basque,2018-03-20,2018-05-03,44,True
+269,La Escuelita de la Villana,https://goteo.org/project/la-escuelita-de-la-villana,End-of-campaign matcher,Education,Association,Spanish,2018-03-21,2018-06-12,83,True
+270,Situación de los cuidados en el Madrid Global,https://goteo.org/project/crisis-de-cuidados-en-el-madrid-global,End-of-campaign matcher,Gender equality,Association,Spanish,2018-03-26,2018-06-17,83,True
+271,Enchufa La Corriente,https://goteo.org/project/enchufa-la-corriente,End-of-campaign matcher,Ecology,Cooperative,Spanish,2018-04-04,2018-05-14,40,True
+272,INTERVENCIÓN FOSA DE PARASIMÓN,https://goteo.org/project/intervencion-fosa-de-parasimon,Standard crowdfunding,Democratic values,Association,Spanish,2018-04-04,2018-05-21,47,True
+273,La Fuga,https://goteo.org/project/la-fuga,Standard crowdfunding,Ecology,Freelance,Spanish,2018-04-04,2018-06-15,72,True
+274,Comunidades del Bien Común en España con Edwin John,https://goteo.org/project/comunidades-del-bien-comun-en-espana-edwin-john,Standard crowdfunding,Citizen participation,Other,Spanish,2018-04-06,2018-06-25,80,True
+275,Ferbai: del productor a tu casa.,https://goteo.org/project/ferbai,Standard crowdfunding,Ecology,Individual,Spanish,2018-04-09,2018-05-22,43,True
+276,LA MÚSICA SIN MUROS,https://goteo.org/project/la-musica-sin-muros,End-of-campaign matcher,Education,Association,Spanish,2018-04-09,2018-06-28,80,True
+277,Gure jolastokia amesten,https://goteo.org/project/gure-jolastokia-amesten,Standard crowdfunding,Education,Association,Spanish,2018-04-10,2018-05-23,43,True
+278,Despiertos,https://goteo.org/project/despiertostv,Standard crowdfunding,Independent journalism,Association,Spanish,2018-04-11,2018-06-30,80,True
+279,Un 26 de diciembre,https://goteo.org/project/26-de-diciembre,Standard crowdfunding,Gender equality,Freelance,Spanish,2018-04-12,2018-05-22,40,True
+280,"Wayra, escuela libre y rural",https://goteo.org/project/wayra-escuela-libre-y-rural,Standard crowdfunding,Citizen participation,Association,Spanish,2018-04-12,2018-07-01,80,True
+281,#EcoSailWeek18,https://goteo.org/project/ecosailweek18,Standard crowdfunding,Ecology,Association,Spanish,2018-04-13,2018-05-23,40,False
+282,Shiny Cube,https://goteo.org/project/shiny-cube,Standard crowdfunding,Solidarity,Other,Catalan,2018-04-13,2018-05-23,40,False
+283,Corazonada,https://goteo.org/project/corazonada,Standard crowdfunding,Education,Association,Spanish,2018-04-16,2018-07-05,80,True
+284,Emitir en F.M.,https://goteo.org/project/emitir-en-f-m,Standard crowdfunding,Citizen participation,Association,Spanish,2018-04-16,2018-07-05,80,True
+285,Málaga para ti y para mí,https://goteo.org/project/malaga-para-ti-y-para-mi,Standard crowdfunding,Education,Other,Spanish,2018-04-16,2018-07-05,80,True
+286,Una ventana al exterior,https://goteo.org/project/una-ventana-al-exterior,Standard crowdfunding,Education,Association,Spanish,2018-04-16,2018-05-26,40,False
+287,Viure i aprendre,https://goteo.org/project/viure-i-aprendre,Standard crowdfunding,Education,Other,Catalan,2018-04-16,2018-05-26,40,True
+288,Volem que el Bruc neixi a casa,https://goteo.org/project/volem-que-el-bruc-neixi-a-casa,Standard crowdfunding,Education,Individual,Catalan,2018-04-18,2018-05-29,41,True
+289,Senda de Cuidados,https://goteo.org/project/senda-de-cuidados,End-of-campaign matcher,Employment,Association,Spanish,2018-04-20,2018-07-09,80,True
+290,Bask,https://goteo.org/project/bask,Standard crowdfunding,Ecology,Association,Spanish,2018-04-23,2018-06-05,43,True
+291,Otra educación es posible,https://goteo.org/project/otra-educacion-es-posible,Standard crowdfunding,Education,Private company,Spanish,2018-04-23,2018-07-12,80,True
+292,Confiteor,https://goteo.org/project/confiteor,Standard crowdfunding,Culture,Individual,Spanish,2018-04-24,2018-07-13,80,True
+293,365 HILOS DE SORORIDAD,https://goteo.org/project/365-hilos-de-sororidad,Standard crowdfunding,Gender equality,Association,Spanish,2018-04-25,2018-07-14,80,True
+294,Espai Projecte Gaia,https://goteo.org/project/espai-projecte-gaia,Standard crowdfunding,Education,Association,Catalan,2018-04-25,2018-07-14,80,True
+295,"Euskal Nomads Racing Team - Mongol Rally 2018, un proyecto solidario",https://goteo.org/project/euskal-nomads-racing-team,Standard crowdfunding,Solidarity,Individual,Spanish,2018-04-26,2018-07-15,80,True
+296,Llavors jugant: espai infantil de joc i educació lliure,https://goteo.org/project/llavors-jugant-espai-infantil-de-joc-i-educacio-ll,Standard crowdfunding,Education,Association,Catalan,2018-04-27,2018-06-07,41,True
+297,"Victorias y Derrotas, la Historia a través del balón",https://goteo.org/project/victorias-y-derrotas-la-historia-a-traves-del-balo,Standard crowdfunding,Culture,Individual,Spanish,2018-05-02,2018-07-21,80,True
+298,¡La educación sexual es un derecho!,https://goteo.org/project/la-educacion-sexual-es-un-derecho,End-of-campaign matcher,Education,Freelance,Spanish,2018-05-03,2018-07-22,80,True
+299,LA MEMORIA DEL CUERPO,https://goteo.org/project/la-memoria-del-cuerpo,Standard crowdfunding,Culture,Individual,Spanish,2018-05-04,2018-07-23,80,True
+300,#déjameenpaz,https://goteo.org/project/dejameenpaz,End-of-campaign matcher,Education,Association,Spanish,2018-05-07,2018-07-26,80,True
+301,PRESENTES,https://goteo.org/project/presentes,Standard crowdfunding,Democratic values,Other,Spanish,2018-05-07,2018-07-26,80,True
+302,TRÁNSITOS,https://goteo.org/project/transitos,End-of-campaign matcher,Citizen participation,Cooperative,Spanish,2018-05-07,2018-07-26,80,True
+303,Campamento de Verano MASI 2018,https://goteo.org/project/campamento-de-verano-masi-2018,End-of-campaign matcher,Solidarity,Association,Spanish,2018-05-08,2018-07-27,80,True
+304,#AcompañaCSA. Produciendo en comunidad,https://goteo.org/project/csa-vega-de-jarama,Standard crowdfunding,Ecology,Association,Spanish,2018-05-08,2018-06-19,42,True
+305,Jornada Autismo y mujer: desde dentro del espectro,https://goteo.org/project/jornada-autismo-y-mujer-desde-dentro-del-espectro,Standard crowdfunding,Gender equality,NGO,Spanish,2018-05-08,2018-06-28,51,True
+306,Ya no hay locos,https://goteo.org/project/ya-no-hay-locos,Standard crowdfunding,Culture,Freelance,Spanish,2018-05-09,2018-07-28,80,True
+307,"""UN MUNDO DONDE QUEPAN MUCHOS MUNDOS""",https://goteo.org/project/un-mundo-donde-quepan-muchos-mundos,Standard crowdfunding,Culture,Other,Spanish,2018-05-11,2018-07-30,80,True
+308,EsZenit,https://goteo.org/project/eszenit,End-of-campaign matcher,Culture,Association,Spanish,2018-05-15,2018-08-03,80,True
+309,"Libro-cuento ""Nanuk en el bosque de las emociones""",https://goteo.org/project/libro-cuento-nanuk-en-el-bosque-de-las-emociones,End-of-campaign matcher,Education,Cooperative,Spanish,2018-05-16,2018-06-25,40,True
+310,#ChamartínVerdeySinTorres,https://goteo.org/project/chamartinverdeysintorres,Standard crowdfunding,Ecology,Association,Spanish,2018-05-21,2018-08-09,80,True
+311,Plaza Quívira,https://goteo.org/project/plaza-quivira,Standard crowdfunding,Solidarity,Association,Spanish,2018-05-21,2018-08-09,80,True
+312,Geltoki,https://goteo.org/project/geltoki,Standard crowdfunding,Ecology,Cooperative,Spanish,2018-05-22,2018-07-01,40,True
+313,Like Triana,https://goteo.org/project/like-triana,Standard crowdfunding,Gender equality,Freelance,Spanish,2018-05-22,2018-07-01,40,False
+314,Mensakas • APP de comida a domicilio responsable,https://goteo.org/project/mensakas--app-de-menjar-a-domicili-responsable,Standard crowdfunding,Employment,Cooperative,Catalan,2018-05-22,2018-08-10,80,True
+315,Souvenir,https://goteo.org/project/souvenir,Standard crowdfunding,Culture,Individual,Spanish,2018-05-22,2018-07-01,40,True
+316,Freetime crece. Soñando una escuela en Burgos,https://goteo.org/project/freetime-crece,Standard crowdfunding,Education,Association,Spanish,2018-05-23,2018-08-11,80,True
+317,La Brecha Fest,https://goteo.org/project/la-brecha-fest,Standard crowdfunding,Citizen participation,Other,Spanish,2018-05-23,2018-08-11,80,True
+318,Nueva aula de Primaria para nuestra escuela Waldorf Córdoba,https://goteo.org/project/nueva-aula-de-primaria-para-nuestra-escuela-waldor,Standard crowdfunding,Education,Association,Spanish,2018-05-23,2018-08-11,80,True
+319,City for sale',https://goteo.org/project/city-for-sale,Standard crowdfunding,Citizen participation,Individual,Catalan,2018-05-28,2018-07-04,37,True
+320,IV Festival Reina Loba,https://goteo.org/project/iv-festival-reina-loba,Standard crowdfunding,Culture,Cooperative,Spanish,2018-05-29,2018-07-28,60,True
+321,La Hierba siempre volverá: Una obra de teatro comunitario,https://goteo.org/project/la-hierba-siempre-volvera,Standard crowdfunding,Culture,Association,Spanish,2018-05-31,2018-08-19,80,True
+322,BIBLIOGARDEN,https://goteo.org/project/bibliogarden,Standard crowdfunding,Culture,Association,Spanish,2018-06-01,2018-07-11,40,True
+323,Becas para que dos jóvenes sin recursos puedan participar en el programa ActionxChange.,https://goteo.org/project/becas-para-jovenes-sin-recursos,Standard crowdfunding,Education,NGO,Spanish,2018-06-05,2018-08-24,80,True
+324,La Senda de Magea,https://goteo.org/project/la-senda-de-magea,Standard crowdfunding,Education,Other,Spanish,2018-06-05,2018-08-24,80,True
+325,La Capacidad es lo que Cuenta...,https://goteo.org/project/la-capacidad-es-lo-que-cuenta,Standard crowdfunding,Solidarity,Association,Spanish,2018-06-07,2018-08-26,80,True
+326,"""MUJEREANDO""",https://goteo.org/project/mujereando,Standard crowdfunding,Gender equality,Association,Spanish,2018-06-07,2018-08-26,80,True
+327,Paso a paso se hace camino,https://goteo.org/project/paso-a-paso-se-hace-camino,Standard crowdfunding,Solidarity,Private company,Spanish,2018-06-07,2018-08-26,80,True
+328,Summer time VIH Testing Sevilla,https://goteo.org/project/summer-time-vih-testing-sevilla,Standard crowdfunding,Citizen participation,NGO,Spanish,2018-06-07,2018-08-26,80,True
+329,37 històries,https://goteo.org/project/37-histories,Standard crowdfunding,Gender equality,Other,Catalan,2018-06-11,2018-08-30,80,True
+330,La estrategia del caracol,https://goteo.org/project/la-estrategia-del-caracol,Standard crowdfunding,Ecology,Association,Spanish,2018-06-11,2018-08-30,80,True
+331,Sembrando Conciencia,https://goteo.org/project/sembrando-conciencia1,Standard crowdfunding,Education,Association,Spanish,2018-06-11,2018-08-30,80,True
+332,Siento que mi bebé debe nacer en casa,https://goteo.org/project/sento-que-el-meu-nado-ha-de-neixer-a-casa,Standard crowdfunding,Education,Individual,Spanish,2018-06-13,2018-07-23,40,True
+333,"Entreenate ""tu entrenamiento verde""",https://goteo.org/project/entreenate,Standard crowdfunding,Ecology,Private company,Spanish,2018-06-15,2018-09-03,80,True
+334,#Amazonenlucha,https://goteo.org/project/amazon-en-lucha,Standard crowdfunding,Solidarity,Other,Spanish,2018-06-19,2018-09-07,80,True
+335,Prescribiendo Yoga,https://goteo.org/project/prescribiendo-yoga,Standard crowdfunding,Health & care,Association,Spanish,2018-06-22,2018-09-10,80,True
+336,VACANCES EN PAU per infants refugiats sahrauís. Ajuda'ns a aconseguir els diners pels 7 bitllets que falten per pagar perquè puguin venir tots 28!!!,https://goteo.org/project/vacances-en-pau-per-infants-refugiats-sahrauis--aj,Standard crowdfunding,Solidarity,NGO,Catalan,2018-06-25,2018-09-13,80,True
+337,Rodando Pichi,https://goteo.org/project/rodando-pichi,End-of-campaign matcher,Culture,Individual,Spanish,2018-06-26,2018-09-14,80,True
+338,Colonias de Verano 2018,https://goteo.org/project/colonias-de-verano-2018,Standard crowdfunding,Solidarity,Association,Spanish,2018-06-29,2018-09-17,80,True
+339,IV Encontros Culturais Vivir Vilamarín,https://goteo.org/project/iv-encontro-cultural-vivir-vilamarin,Standard crowdfunding,Education,Association,Galician,2018-06-29,2018-08-09,41,True
+340,Civic Design Book,https://goteo.org/project/civic-design-book,Standard crowdfunding,Open data,Association,Spanish,2018-07-05,2018-09-23,80,True
+341,Tras las huellas del Che,https://goteo.org/project/tras-las-huellas-del-che,Standard crowdfunding,Culture,Association,Spanish,2018-07-05,2018-09-23,80,True
+342,Blue Sky School - Tanque de agua y suelo del nuevo edificio de secundaria,https://goteo.org/project/blue-sky-school-3,Standard crowdfunding,Education,Freelance,Spanish,2018-07-06,2018-08-15,40,True
+343,"Salvem la cala d'Aiguafreda, espai natural de la Costa Brava",https://goteo.org/project/salvem-la-cala-d-aiguafreda-espai-natural-de-la-co,Standard crowdfunding,Solidarity,NGO,Catalan,2018-07-12,2018-09-30,80,True
+344,"Cambiando Realidades en la Costa Caribe, Bluefields, Nicaragua.",https://goteo.org/project/cambiando-realidades-en-la-costa-caribe-bluefields,Standard crowdfunding,Education,NGO,Spanish,2018-07-16,2018-08-25,40,False
+345,MadAIRE,https://goteo.org/project/madaire,End-of-campaign matcher,Health & care,Cooperative,Spanish,2018-07-24,2018-10-12,80,True
+346,MEMORIA HISTORICA: JESUS CARRERA OLASCOAGA,https://goteo.org/project/memoria-historica-jesus-carrera-olascoaga,Standard crowdfunding,Democratic values,Individual,Spanish,2018-07-24,2018-10-12,80,True
+347,La celiaquía: una enfermedad desconocida,https://goteo.org/project/la-celiquia-una-enfermedad-desconocida,Standard crowdfunding,Health & care,Association,Spanish,2018-07-25,2018-10-30,97,True
+348,Los Encuentros de arte de Genalguacil buscan apoyos para salvar su edición de este año,https://goteo.org/project/los-encuentros-de-arte-de-genalguacil-buscan-apoyo,Standard crowdfunding,Culture,Other,Spanish,2018-07-30,2018-09-08,40,False
+349,Transforma con nosotros la experiencia educativa,https://goteo.org/project/transforma-con-nosotros-la-experiencia-educativa,Standard crowdfunding,Education,Other,Spanish,2018-07-31,2018-10-19,80,True
+350,El Taller de Olga,https://goteo.org/project/el-taller-de-olga,Standard crowdfunding,Employment,Freelance,Spanish,2018-08-01,2018-10-20,80,True
+351,Pueblos Vivos Cuenca,https://goteo.org/project/pueblos-vivos-cuenca,Standard crowdfunding,Ecology,Other,Spanish,2018-08-02,2018-10-21,80,True
+352,"""Una lenta impaciencia""",https://goteo.org/project/una-lenta-impaciencia,Standard crowdfunding,Culture,Private company,Spanish,2018-08-03,2018-10-22,80,True
+353,Espai de la vida quotidiana,https://goteo.org/project/espai-de-la-vida-quotidiana,Standard crowdfunding,Citizen participation,Association,Spanish,2018-08-07,2018-10-26,80,True
+354,PROYECTO ESCAN,https://goteo.org/project/proyecto-escan1,Standard crowdfunding,Solidarity,Association,Spanish,2018-08-07,2018-10-26,80,True
+355,"Nibiru, Mostra d'Art Avançada",https://goteo.org/project/nibiru-mostra-d-art-avancada,Standard crowdfunding,Culture,Association,Catalan,2018-08-13,2018-11-01,80,True
+356,El último refugio del Orangutan,https://goteo.org/project/el-ultimo-refugio-del-orangutan,Standard crowdfunding,Ecology,Association,Spanish,2018-08-20,2018-09-29,40,False
+357,Defensem el Castell,https://goteo.org/project/defensem-el-castell,Standard crowdfunding,Ecology,Other,Spanish,2018-08-22,2018-11-10,80,True
+358,"Handbol Poblenou, el somni d'un club de barri",https://goteo.org/project/handbol-poblenou-el-somni-d-un-club-de-barri,Standard crowdfunding,Solidarity,Association,Catalan,2018-08-27,2018-11-15,80,True
+359,Incendiaries Fest,https://goteo.org/project/incendiaries-fest,Standard crowdfunding,Culture,Other,Spanish,2018-08-27,2018-10-23,57,True
+360,FEM CRÉIXER LA FLOR!,https://goteo.org/project/fem-creixer-la-flor,Standard crowdfunding,Citizen participation,Cooperative,Catalan,2018-09-07,2018-10-17,40,True
+361,"Más neuronas, menos depresión",https://goteo.org/project/mas-neuronas-menos-depresion,Standard crowdfunding,Health & care,Individual,Spanish,2018-09-07,2018-11-26,80,True
+362,ESCOLA DE VOLEI,https://goteo.org/project/escola-de-volei,Standard crowdfunding,Culture,Association,Spanish,2018-09-13,2018-12-02,80,True
+363,La Guirlande - Spanish Travelling Virtuosi Vol.1,https://goteo.org/project/la-guirlande-spanish-travelling-virtuosi-vol-1,Standard crowdfunding,Culture,Individual,Spanish,2018-09-17,2018-12-06,80,True
+364,Amalur: música para el desarrollo sostenible,https://goteo.org/project/amalur-musica-para-el-desarrollo-sostenible,Live match-funding,Culture,Individual,Spanish,2018-09-18,2018-11-17,60,True
+365,Aztarnak - Huellas. Un documental sobre el inicio de la vida.,https://goteo.org/project/aztarnak-huellas,Live match-funding,Culture,Individual,Spanish,2018-09-18,2018-11-17,60,True
+366,"Desde 1,50",https://goteo.org/project/desde-1-50,Live match-funding,Culture,Individual,Spanish,2018-09-18,2018-11-17,60,True
+367,Goazen Antzerkira,https://goteo.org/project/didau-teatro,Live match-funding,Culture,Freelance,Spanish,2018-09-18,2018-11-17,60,True
+368,"Difusión ""HILOS""",https://goteo.org/project/difusionhilos,Live match-funding,Gender equality,Association,Spanish,2018-09-18,2018-11-17,60,True
+369,"Documental ""Los héroes de Matxitxako""",https://goteo.org/project/documental-los-heroes-de-matxitxako,Live match-funding,Education,Individual,Spanish,2018-09-18,2018-11-17,60,True
+370,Epikultur,https://goteo.org/project/epikultur,Live match-funding,Solidarity,Association,Spanish,2018-09-18,2018-11-17,60,True
+371,Exposición por cese,https://goteo.org/project/exposicionxcese,Live match-funding,Culture,Freelance,Spanish,2018-09-18,2018-11-17,60,True
+372,Genopharus sp.,https://goteo.org/project/genopharus-sp,Live match-funding,Citizen participation,Other,Spanish,2018-09-18,2018-11-17,60,True
+373,Käffka,https://goteo.org/project/kaffka,Live match-funding,Gender equality,Association,Spanish,2018-09-18,2018-11-17,60,True
+374,"Miles Along, ALL ROADS.",https://goteo.org/project/miles-along-all-roads,Live match-funding,Ecology,Individual,Spanish,2018-09-18,2018-11-17,60,True
+375,Modu Eskola,https://goteo.org/project/modu-eskola,Live match-funding,Culture,Other,Spanish,2018-09-18,2018-10-28,40,False
+376,ROCKY HORROR BANG BANG SHOW,https://goteo.org/project/rocky-horror-bang-bang-show,Live match-funding,Culture,Association,Spanish,2018-09-18,2018-11-17,60,True
+377,ROMAN Y JULIETA,https://goteo.org/project/roman-y-julieta,Live match-funding,Culture,Individual,Spanish,2018-09-18,2018-11-17,60,True
+378,Zinebai: por un cine accesible en euskera,https://goteo.org/project/zinebai-cine-accesible-en-euskera,Live match-funding,Culture,Association,Spanish,2018-09-18,2018-11-17,60,True
+379,¡Ayúdanos a que electomanía pueda continuar!,https://goteo.org/project/electomania,Standard crowdfunding,Independent journalism,Cooperative,Spanish,2018-09-19,2018-12-08,80,True
+380,V Festival Cinemística “2018 La Abolición del Tiempo”,https://goteo.org/project/festival-cinemistica-2018,Standard crowdfunding,Culture,Individual,Spanish,2018-09-21,2018-10-31,40,True
+381,La ZAL: un oasis barrial en Argentina,https://goteo.org/project/la-zal-un-oasis-barrial-en-argentina,Standard crowdfunding,Culture,Other,Spanish,2018-09-24,2018-11-03,40,False
+382,¡Súbete al #CarrodeCombate!,https://goteo.org/project/subete-al-carrodecombate,Standard crowdfunding,Independent journalism,Association,Spanish,2018-09-25,2018-12-14,80,True
+383,UNMUTED! vol.1,https://goteo.org/project/unmuted-vol-1,Standard crowdfunding,Culture,Association,Spanish,2018-09-25,2018-12-14,80,True
+384,Click and Plan,https://goteo.org/project/click-and-plan,Standard crowdfunding,Citizen participation,Other,Spanish,2018-09-26,2018-11-05,40,True
+385,"Proyecto ""Blue""",https://goteo.org/project/proyecto-blue,Standard crowdfunding,Solidarity,Individual,Spanish,2018-09-27,2018-12-16,80,True
+386,"Markaz Tulkarem, el retorno del equipo refugiado",https://goteo.org/project/markaz-tulkarem-el-retorno-del-equipo-refugiado,Standard crowdfunding,Solidarity,Cooperative,Spanish,2018-10-05,2018-12-24,80,True
+387,PUNTES REBELS 2019,https://goteo.org/project/puntes-rebels,Standard crowdfunding,Gender equality,Cooperative,Catalan,2018-10-05,2018-11-14,40,True
+388,Construïm entre tots i totes el nou local pel CAU!,https://goteo.org/project/construyamos-entre-todos-y-todas-el-nuevo-local-de,Standard crowdfunding,Education,Individual,Catalan,2018-10-08,2018-12-27,80,True
+389,#PorTodas,https://goteo.org/project/portodas,Standard crowdfunding,Independent journalism,Cooperative,Spanish,2018-10-10,2018-11-29,50,True
+390,Moviment Ecolocal Mallorquí MEM!,https://goteo.org/project/i-trobada-del-moviment-ecolocal-mallorqui,Standard crowdfunding,Culture,Other,Catalan,2018-10-15,2019-01-03,80,True
+391,LA GUERRA DE LAS VÍAS,https://goteo.org/project/la-guerra-de-las-vias,Standard crowdfunding,Independent journalism,Individual,Spanish,2018-10-15,2018-11-24,40,False
+392,Sala Comunitaria de Acupuntura,https://goteo.org/project/sala-comunitaria-de-acupuntura,Standard crowdfunding,Solidarity,Other,Spanish,2018-10-15,2019-01-03,80,True
+393,El Arenero,https://goteo.org/project/el-arenero,End-of-campaign matcher,Education,Association,Spanish,2018-10-16,2019-01-04,80,True
+394,La Vorágine se muda,https://goteo.org/project/la-voragine-se-muda,Standard crowdfunding,Citizen participation,Association,Spanish,2018-10-16,2018-12-15,60,True
+395,Perjudicats 1 d'Octubre,https://goteo.org/project/perjudicats-1-d-octubre,Standard crowdfunding,Democratic values,Association,Catalan,2018-10-16,2019-01-04,80,True
+396,ACTYVAte,https://goteo.org/project/actyvate,Standard crowdfunding,Employment,Cooperative,Spanish,2018-10-21,2019-01-09,80,True
+397,"OJOS QUE VEN, CORAZÓN QUE SIENTE",https://goteo.org/project/ojos-que-ven-corazon-que-siente,Standard crowdfunding,Solidarity,Individual,Spanish,2018-10-23,2018-12-02,40,False
+398,Primer Encuentro de Rap Originario,https://goteo.org/project/primer-encuentro-de-rap-originario,Standard crowdfunding,Culture,Freelance,Spanish,2018-10-23,2019-01-11,80,True
+399,Educación y Sostenibilidad de Escuela en Kenia,https://goteo.org/project/educacion-y-sostenibilidad-de-escuela-en-kenia,Standard crowdfunding,Education,NGO,Spanish,2018-11-05,2019-01-24,80,True
+400,Fungi natur. Cultivo artesanal de setas en el bosque,https://goteo.org/project/fungi-natur-cultivo-artesanal-de-setas-en-el-bosqu,Standard crowdfunding,Ecology,Other,Spanish,2018-11-05,2018-12-29,54,True
+401,Vamos polo Primário!,https://goteo.org/project/vamos-a-por-primario,Standard crowdfunding,Education,Association,Galician,2018-11-05,2019-01-24,80,True
+402,L'Escola un Espai per Aprendre,https://goteo.org/project/l-escola-un-espai-per-aprendre,Standard crowdfunding,Education,Association,Catalan,2018-11-09,2019-01-28,80,True
+403,#Amazonenlucha II,https://goteo.org/project/amazon-en-lucha-2,Standard crowdfunding,Solidarity,Other,Spanish,2018-11-13,2019-02-01,80,True
+404,Paremos la privatización de la Sanidad Canaria,https://goteo.org/project/defensa-sanidad,Standard crowdfunding,Health & care,Association,Spanish,2018-11-13,2019-02-01,80,True
+405,HOMBRES FEMINISTAS (El Viaje),https://goteo.org/project/hombres-feministas-el-viaje,Standard crowdfunding,Gender equality,Individual,Spanish,2018-11-14,2019-02-02,80,True
+406,O Couso: Una Luz en el Camino,https://goteo.org/project/o-couso-una-luz-en-el-camino,Standard crowdfunding,Solidarity,Other,Spanish,2018-11-16,2019-02-04,80,True
+407,Volem que el Tavi neixi a casa,https://goteo.org/project/volem-que-el-tavi-neixi-a-casa,Standard crowdfunding,Education,Individual,Catalan,2018-11-16,2019-02-04,80,True
+408,UniRaid,https://goteo.org/project/uniraid,Standard crowdfunding,Solidarity,Other,Spanish,2018-11-19,2019-02-07,80,True
+409,La Vida dels Jocs i les Joguines,https://goteo.org/project/la-vida-dels-jocs-i-les-joguines1,Standard crowdfunding,Ecology,Cooperative,Catalan,2018-11-20,2019-02-08,80,True
+410,Ajudeu-nos a aconseguir un aparell de terra de gimnàstica!,https://goteo.org/project/gimnastic-terrassa,Standard crowdfunding,Education,Association,Catalan,2018-11-21,2019-02-09,80,True
+411,Maldita: periodismo para que no te la cuelen #FundaMaldita,https://goteo.org/project/maldita,Standard crowdfunding,Independent journalism,Association,Spanish,2018-11-21,2019-02-09,80,True
+412,Ayúdanos a construir un santuario,https://goteo.org/project/ayudanos-a-construir-un-santuario,Standard crowdfunding,Solidarity,NGO,Spanish,2018-11-22,2019-01-01,40,False
+413,Gira del Bloco SuCa (Sumando Capacidades),https://goteo.org/project/gira-del-bloco-suca-sumando-capacidades,Standard crowdfunding,Citizen participation,Association,Spanish,2018-11-22,2019-02-10,80,True
+414,#SalvarAgaete,https://goteo.org/project/salvar-agaete,Standard crowdfunding,Ecology,Association,Spanish,2018-11-23,2019-01-02,40,True
+415,#ConflictMinerals,https://goteo.org/project/conflictminerals,Standard crowdfunding,Solidarity,Association,Spanish,2018-11-26,2019-02-14,80,True
+416,"Microquesería ""La casa Vieya"" Quesu Gamoneu ecolóxicu",https://goteo.org/project/microqueseria-la-casa-vieya-quesu-gamoneu-ecoloxic,Standard crowdfunding,Ecology,Freelance,Spanish,2018-11-27,2019-02-15,80,True
+417,Hortigas SOStenible,https://goteo.org/project/hortigas-sostenible,Standard crowdfunding,Ecology,Association,Spanish,2018-11-28,2019-02-16,80,True
+418,Geografía de mi cuerpo. Poesías de resistencia (Guatemala - Barcelona),https://goteo.org/project/geografia-de-mi-cuerpo-poesias-de-resistencia,Standard crowdfunding,Culture,Association,Spanish,2018-12-03,2019-02-21,80,True
+419,Inclusive Schoolyards,https://goteo.org/project/inclusive-schoolyards,Standard crowdfunding,Education,Association,English,2018-12-04,2019-02-22,80,True
+420,Espai de l'Harmonia,https://goteo.org/project/espai-de-l-harmonia,Standard crowdfunding,Solidarity,Cooperative,Spanish,2018-12-05,2019-02-23,80,True
+421,M19: Repositorio digital del terremoto en México,https://goteo.org/project/m19-repositorio-digital-del-terremoto-en-mexico-19,Standard crowdfunding,Citizen participation,Freelance,Spanish,2018-12-07,2019-02-25,80,True
+422,GreenPower Jesuitinas,https://goteo.org/project/greenpower-jesuitinas,Standard crowdfunding,Education,Other,Spanish,2018-12-10,2019-02-28,80,True
+423,"Salvemos lo Ferris, defensa legal",https://goteo.org/project/salvemos-lo-ferris,Standard crowdfunding,Ecology,Association,Spanish,2018-12-10,2019-02-28,80,True
+424,Demanda contra la Entidad Urbanística de Conservación (EUC) en Costa Esuri (Ayamonte),https://goteo.org/project/recaudar-fondos-para-presentar-una-demanda-la-enti,Standard crowdfunding,Citizen participation,Other,Spanish,2018-12-11,2019-01-20,40,False
+425,"Documental ""Héroes""",https://goteo.org/project/documental-heroes,Standard crowdfunding,Independent journalism,Association,Spanish,2018-12-14,2019-01-25,42,True
+426,CASI UN AÑO DE DEDICACIÓN A LA MEJORA MEDIOAMBIENTAL,https://goteo.org/project/casi-un-ano-de-dedicacion-a-la-mejora-medioambient,Standard crowdfunding,Ecology,Association,Spanish,2018-12-18,2019-01-27,40,False
+427,Escuela Taller de Iscles,https://goteo.org/project/escuela-taller-de-iscles,Standard crowdfunding,Education,Association,Spanish,2018-12-19,2019-03-09,80,True
+428,Juicio a Martín Villa,https://goteo.org/project/juicio-a-martin-villa,Standard crowdfunding,Democratic values,Association,Spanish,2018-12-19,2019-03-09,80,True
+429,La Higuera con ruedas,https://goteo.org/project/la-higuera-con-ruedas,Standard crowdfunding,Ecology,Individual,Spanish,2018-12-19,2019-01-28,40,True
+430,Support Peruvian kids through education,https://goteo.org/project/support-peruvian-kids-through-education,Standard crowdfunding,Education,NGO,English,2018-12-20,2019-01-29,40,True
+431,Febrero Republicano Sevilla 2019,https://goteo.org/project/febrero-republicano-sevilla-2019,Standard crowdfunding,Democratic values,Individual,Spanish,2018-12-21,2019-03-11,80,True
+432,Osotu Lanbarri: un nuevo patio para disfrutar y aprender con todos los sentidos.,https://goteo.org/project/osotu,Standard crowdfunding,Education,Association,Spanish,2018-12-21,2019-03-11,80,True
+433,Etxebarrie baserria S.O.S.,https://goteo.org/project/etxebarrie-baserria-s-o-s,Standard crowdfunding,Employment,Freelance,Basque,2018-12-26,2019-02-04,40,True
+434,JULIA,https://goteo.org/project/julia,Standard crowdfunding,Culture,Individual,Galician,2019-01-04,2019-03-25,80,True
+435,HECHOS MÍNIMOS,https://goteo.org/project/hechos-minimos,Standard crowdfunding,Culture,Private company,Spanish,2019-01-07,2019-03-28,80,True
+436,Súa Pluma Editorial,https://goteo.org/project/sua-pluma-editorial,Standard crowdfunding,Culture,Private company,Spanish,2019-01-07,2019-03-28,80,True
+437,Calendario Solidario,https://goteo.org/project/calendario-solidario,Standard crowdfunding,Solidarity,NGO,Spanish,2019-01-18,2019-03-04,45,True
+438,#QuerellaBorbón,https://goteo.org/project/querellaborbon,Standard crowdfunding,Citizen participation,Association,Spanish,2019-01-18,2019-01-21,3,True
+439,El miedo a las nubes,https://goteo.org/project/el-miedo-a-las-nubes,Standard crowdfunding,Solidarity,NGO,Spanish,2019-01-21,2019-03-02,40,True
+440,Formación dirigida a Mujeres con Diversidad Funcional para crear un canal en Youtube,https://goteo.org/project/canal-de-youtube-de-azaar-nonina,Standard crowdfunding,Gender equality,Association,Spanish,2019-01-28,2019-04-18,80,True
+441,Construyamos Ciudad Animal,https://goteo.org/project/ciudad-animal,Standard crowdfunding,Ecology,Association,Spanish,2019-01-29,2019-04-19,80,True
+442,Dona Educación en Braille,https://goteo.org/project/apadrina-un-braibook,Standard crowdfunding,Education,Private company,Spanish,2019-01-31,2019-04-21,80,True
+443,Proyecto de Arqueologia en la Guarguera (Huesca),https://goteo.org/project/proyecto-de-arqueologia-en-la-guarguera-huesca,Standard crowdfunding,Culture,Other,Spanish,2019-01-31,2019-04-21,80,True
+444,PLAN DE VIDA. Ayuda integral a jóvenes extutelados.,https://goteo.org/project/plan-de-vida-programa-de-emancipacion-y-autonomia-,Standard crowdfunding,Solidarity,Association,Spanish,2019-02-03,2019-04-24,80,True
+445,¨Cortar por lo sano¨,https://goteo.org/project/cortar-por-lo-sano,Standard crowdfunding,Ecology,Private company,Spanish,2019-02-04,2019-04-25,80,True
+446,#fundaelUPP,https://goteo.org/project/fundaelupp,Standard crowdfunding,Citizen participation,Association,Spanish,2019-02-04,2019-04-25,80,True
+447,MARÍA,https://goteo.org/project/maria,Standard crowdfunding,Solidarity,Private company,Spanish,2019-02-04,2019-04-25,80,True
+448,"O Dentón, un filme que leveda co fungo que nos conecta co mundo",https://goteo.org/project/o-denton-un-documental-sobre-o-caruncho-do-centeo,Standard crowdfunding,Democratic values,Private company,Galician,2019-02-04,2019-04-25,80,True
+449,ORGULLO TRANS 2019,https://goteo.org/project/orgullo-trans-2019,Standard crowdfunding,Gender equality,Association,Spanish,2019-02-04,2019-03-16,40,True
+450,"ReseteArt, un espacio creativo y libre de violencia de género",https://goteo.org/project/reseteart-un-espacio-para-promover-un-ocio-sano-y-,Standard crowdfunding,Gender equality,Association,Spanish,2019-02-04,2019-04-25,80,True
+451,FOOD TRUCK ASTURSABOR,https://goteo.org/project/food-truck-astursabor,Standard crowdfunding,Culture,Private company,Spanish,2019-02-05,2019-03-11,34,True
+452,LBQ TALENT SHOWCASE,https://goteo.org/project/lbq-talent-showcase,Standard crowdfunding,Solidarity,NGO,English,2019-02-05,2019-03-02,25,False
+453,Apropem la música clàssica a tots els barris de Barcelona,https://goteo.org/project/musica-classica-barris-bcn,Standard crowdfunding,Culture,Association,Catalan,2019-02-05,2019-03-17,40,False
+454,"Support CREANDO, an inspirational school based in love and creativity",https://goteo.org/project/support-creando-a-school-of-love,Standard crowdfunding,Education,Association,English,2019-02-06,2019-04-27,80,True
+455,FEMbook Network,https://goteo.org/project/fembook-network,Standard crowdfunding,Gender equality,Other,Spanish,2019-02-09,2019-03-21,40,False
+456,A mesa: Actuaciones endanza,https://goteo.org/project/no-aqui,Standard crowdfunding,Citizen participation,Association,Spanish,2019-02-14,2019-03-26,40,False
+457,Tracks del 21 - Kudos a un heroi - 10 anys sense Dani Jarque 2009-2019,https://goteo.org/project/tracks-del-21-kudos-a-un-heroi,Standard crowdfunding,Solidarity,Association,Catalan,2019-02-14,2019-05-05,80,True
+458,Festival de verano CUERPO MENTE ALMA,https://goteo.org/project/festival-de-verano-cuerpo-mente-alma,Standard crowdfunding,Culture,Association,Spanish,2019-02-15,2019-03-27,40,False
+459,Colecta Bierzo Aire Limpio,https://goteo.org/project/bierzo-aire-limpio,Standard crowdfunding,Ecology,NGO,Spanish,2019-02-18,2019-04-15,56,True
+460,La ZAL als tribunals,https://goteo.org/project/la-zal-als-tribunals,Standard crowdfunding,Ecology,Association,Catalan,2019-02-21,2019-05-12,80,True
+461,Talía,https://goteo.org/project/talia,Standard crowdfunding,Culture,Individual,Spanish,2019-02-21,2019-05-12,80,True
+462,Vuelta a nado Isla de Gran Canaria,https://goteo.org/project/vuelta-a-nado-isla-de-gran-canaria,Standard crowdfunding,Solidarity,Association,Spanish,2019-02-21,2019-05-12,80,True
+463,#404 Comunicación Popular,https://goteo.org/project/404-comunicacion-popular,Standard crowdfunding,Independent journalism,Association,Spanish,2019-02-25,2019-05-16,80,True
+464,Financiación del XIV Congreso de la Juventud Comunista,https://goteo.org/project/congreso-juventud-comunista,Standard crowdfunding,Solidarity,Not stated,Spanish,2019-02-26,2019-04-30,63,True
+465,INCUBADORA SOCIAL para personas en riesgo de exclusión social,https://goteo.org/project/incubadora-social-para-personas-en-riesgo-de-exclu,Standard crowdfunding,Employment,NGO,Spanish,2019-02-27,2019-05-18,80,True
+466,Mediterranean Fragility,https://goteo.org/project/mediterranean-fragility,Standard crowdfunding,Solidarity,Association,Spanish,2019-02-27,2019-05-18,80,True
+467,Redes Vivas,https://goteo.org/project/redes-vivas,Standard crowdfunding,Culture,Freelance,Spanish,2019-02-28,2019-05-20,81,True
+468,Ayuda al Club Baloncesto Ría de Ribadeo,https://goteo.org/project/ayuda-al-club-baloncesto-ria-de-ribadeo,Standard crowdfunding,Education,Individual,Spanish,2019-03-04,2019-05-23,80,True
+469,La Maranya més sostenible,https://goteo.org/project/la-maranya-mes-sostenible,Standard crowdfunding,Ecology,Association,Catalan,2019-03-04,2019-05-23,80,True
+470,Maquis,https://goteo.org/project/maquis,Standard crowdfunding,Culture,Individual,Spanish,2019-03-05,2019-05-24,80,True
+471,Vall Racing Team - Universidad de Valladolid,https://goteo.org/project/vall-racing-team-universidad-de-valladolid,Standard crowdfunding,Education,Association,Spanish,2019-03-05,2019-05-24,80,True
+472,Un abogado para Ano,https://goteo.org/project/abogado-para-ano,Standard crowdfunding,Democratic values,Other,Spanish,2019-03-07,2019-05-26,80,True
+473,REMANDOXUNTAS,https://goteo.org/project/remandoxuntas,Standard crowdfunding,Culture,Other,Spanish,2019-03-07,2019-05-26,80,True
+474,"SeniorDomo, la nueva teleasistencia!",https://goteo.org/project/seniordomo-la-nueva-teleasistencia,Standard crowdfunding,Health & care,Private company,Spanish,2019-03-07,2019-04-16,40,True
+475,Agricultura con derechos,https://goteo.org/project/agricultura-con-derechos,Standard crowdfunding,Citizen participation,Association,Spanish,2019-03-11,2019-04-20,40,False
+476,Lista Viernes,https://goteo.org/project/lista-viernes,Standard crowdfunding,Democratic values,NGO,Spanish,2019-03-11,2019-04-20,40,False
+477,Nueva estrategia antidepresiva,https://goteo.org/project/nueva-estrategia-antidepresiva,Standard crowdfunding,Health & care,Other,Spanish,2019-03-12,2019-05-31,80,True
+478,ALTER NATIVAS: Hacia un futuro sostenible,https://goteo.org/project/alter-nativas,Standard crowdfunding,Education,Association,Spanish,2019-03-13,2019-06-01,80,True
+479,Biela y Tierra: Nuestra alimentación como motor de cambio,https://goteo.org/project/biela-y-tierra-nuevas-narrativas-para-la-soberania,Standard crowdfunding,Ecology,Association,Spanish,2019-03-15,2019-06-04,81,True
+480,Europe.Netting,https://goteo.org/project/europe-netting,Standard crowdfunding,Independent journalism,Association,Spanish,2019-03-20,2019-04-19,30,True
+481,7th EMES Research Conference Solidarity Fund,https://goteo.org/project/7emes-research-conference-solidarity-fund,Standard crowdfunding,Education,Individual,English,2019-03-21,2019-04-30,40,False
+482,Foráneo,https://goteo.org/project/foraneo,Standard crowdfunding,Culture,Individual,Spanish,2019-03-25,2019-05-06,42,True
+483,"Social, Environmental & Sustainable International Project",https://goteo.org/project/social-environmental-&-sustainable-international-p,Standard crowdfunding,Ecology,Private company,English,2019-03-29,2019-05-08,40,False
+484,"La casa dels llacs, casa de retiro",https://goteo.org/project/la-casa-dels-llacs-casa-de-retiro,Standard crowdfunding,Health & care,Association,Spanish,2019-04-08,2019-05-18,40,False
+485,#MésQueUnLlaç,https://goteo.org/project/mesqueunllac,Standard crowdfunding,Democratic values,Association,Catalan,2019-04-12,2019-05-22,40,False
+486,Campaña solidaria con la Fundación Nemo,https://goteo.org/project/fundacion-nemo,Standard crowdfunding,Solidarity,Association,Spanish,2019-04-15,2019-05-25,40,True
+487,#LibertadParaInformar: Pago colectivo de la multa a Clemente Bernad,https://goteo.org/project/libertadparainformar,Standard crowdfunding,Independent journalism,Other,Spanish,2019-05-23,2019-05-27,4,True

@@ -1,0 +1,11 @@
+check_name,expected,actual,difference,passed,note
+"Backers: paper's 55,419 'donations' = SUM(BACKERS)",55419.0,55419.0,0.0,True,The paper's donation count is the sum of campaign backers
+Campaigns whose donations differ from the published amount,0.0,0.0,0.0,True,Checked one by one for 483 campaigns
+Campaigns: published = loaded,487.0,487.0,0.0,True,Paper states 487
+Donation amount: source = loaded + quarantined,4095937.0,4095937.0,0.0,True,EUR
+Donation rows: source = loaded + quarantined,75840.0,75840.0,0.0,True,No row is lost or created
+Institutional match: campaign table = donation rows,277149.0,277149.0,0.0,True,"EUR, all statuses"
+Pledged: campaign table = donation rows + silent campaigns,3497502.0,3497502.0,0.0,True,EUR 5 belongs to a campaign without donation rows
+Published total: paper = campaign table,3497502.0,3497502.0,0.0,True,"Paper states EUR 3,497,502"
+Returned to bank: campaign table = donation rows,91285.0,91285.0,0.0,True,EUR
+Returned to wallet: campaign table = donation rows,10584.0,10584.0,0.0,True,EUR

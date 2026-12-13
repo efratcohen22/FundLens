@@ -1,0 +1,4 @@
+status_key,status_name,is_collected
+1,Collected,True
+2,Returned to bank account,False
+3,Returned to Goteo wallet,False

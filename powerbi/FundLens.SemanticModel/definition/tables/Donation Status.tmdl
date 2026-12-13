@@ -1,0 +1,55 @@
+/// What happened to the money.
+table 'Donation Status'
+	lineageTag: 3cba4c75-7036-5afd-973e-151011910217
+
+	column 'Status Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8bff0d23-b82d-5ce0-b8be-283fac7373bb
+		summarizeBy: none
+		sourceColumn: Status Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Donation Status'
+		dataType: string
+		lineageTag: b1439acf-38fc-59ae-b48b-57394dc10026
+		summarizeBy: none
+		sourceColumn: Donation Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Collected'
+		dataType: boolean
+		lineageTag: 0a809ae7-cc7c-5923-a83f-e66a12b60857
+		summarizeBy: none
+		sourceColumn: Is Collected
+
+		annotation SummarizationSetBy = User
+
+	partition 'Donation Status' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("dim_donation_status"),
+				    Selected = Table.SelectColumns(Source, {"status_key", "status_name", "is_collected"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"status_key", Int64.Type},
+				            {"status_name", type text},
+				            {"is_collected", type logical}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"status_key", "Status Key"},
+				            {"status_name", "Donation Status"},
+				            {"is_collected", "Is Collected"}
+				        }
+				    )
+				in
+				    Renamed

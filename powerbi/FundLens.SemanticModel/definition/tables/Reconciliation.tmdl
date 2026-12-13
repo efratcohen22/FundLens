@@ -1,0 +1,86 @@
+/// Control totals checked before each load.
+table Reconciliation
+	lineageTag: ede631a8-48b1-50e2-9d4e-026b373afbc3
+
+	column Check
+		dataType: string
+		lineageTag: 558f082c-9c41-5257-b632-563c1c790f7e
+		summarizeBy: none
+		sourceColumn: Check
+
+		annotation SummarizationSetBy = User
+
+	column Expected
+		dataType: decimal
+		formatString: #,0
+		lineageTag: 009ea789-f03b-5c65-93ff-a29f91de1745
+		summarizeBy: none
+		sourceColumn: Expected
+
+		annotation SummarizationSetBy = User
+
+	column Actual
+		dataType: decimal
+		formatString: #,0
+		lineageTag: 58bdefb3-39fb-5d73-829e-6a68d63521b4
+		summarizeBy: none
+		sourceColumn: Actual
+
+		annotation SummarizationSetBy = User
+
+	column Difference
+		dataType: decimal
+		formatString: #,0
+		lineageTag: 0c26e8dc-7d15-5bbb-abd1-b0386c8348b6
+		summarizeBy: none
+		sourceColumn: Difference
+
+		annotation SummarizationSetBy = User
+
+	column Passed
+		dataType: boolean
+		lineageTag: 02873d41-cd68-5a10-8e91-8fbc05af3df9
+		summarizeBy: none
+		sourceColumn: Passed
+
+		annotation SummarizationSetBy = User
+
+	column Note
+		dataType: string
+		lineageTag: 89e0b62a-350a-5288-9acf-23535748c645
+		summarizeBy: none
+		sourceColumn: Note
+
+		annotation SummarizationSetBy = User
+
+	partition Reconciliation = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("reconciliation"),
+				    Selected = Table.SelectColumns(Source, {"check_name", "expected", "actual", "difference", "passed", "note"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"check_name", type text},
+				            {"expected", Currency.Type},
+				            {"actual", Currency.Type},
+				            {"difference", Currency.Type},
+				            {"passed", type logical},
+				            {"note", type text}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"check_name", "Check"},
+				            {"expected", "Expected"},
+				            {"actual", "Actual"},
+				            {"difference", "Difference"},
+				            {"passed", "Passed"},
+				            {"note", "Note"}
+				        }
+				    )
+				in
+				    Renamed

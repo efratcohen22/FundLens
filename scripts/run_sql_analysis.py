@@ -68,8 +68,8 @@ def main() -> None:
         owner = create_engine(settings.url())
         statement = (
             "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY ON) SELECT SUM(amount_eur) "
-            "FROM warehouse.fact_donations WHERE campaign_key = 290 "
-            "AND date_key BETWEEN 20180301 AND 20180331"
+            "FROM warehouse.fact_donations WHERE campaign_key = 389 "
+            "AND date_key BETWEEN 20181101 AND 20181130"
         )
         plans = {}
         with owner.connect() as admin:

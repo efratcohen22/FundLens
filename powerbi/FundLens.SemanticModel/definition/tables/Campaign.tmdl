@@ -1,0 +1,142 @@
+/// One row per campaign: descriptive attributes.
+table Campaign
+	lineageTag: ecd98bac-3a5e-5f1b-8603-7060663052e5
+
+	column 'Campaign Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b5876c4e-8c20-51f9-9989-02dd14a17623
+		summarizeBy: none
+		sourceColumn: Campaign Key
+
+		annotation SummarizationSetBy = User
+
+	/// Original language
+	column 'Campaign Name'
+		dataType: string
+		lineageTag: a260fef8-e70a-58f8-94d4-c421c27dfeb8
+		summarizeBy: none
+		sourceColumn: Campaign Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Campaign URL'
+		dataType: string
+		lineageTag: e8695852-b7d3-5646-ad01-e509692f19f4
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Campaign URL
+
+		annotation SummarizationSetBy = User
+
+	column 'Funding Type'
+		dataType: string
+		lineageTag: 489cdb4d-94b7-579c-8887-467de149b6f5
+		summarizeBy: none
+		sourceColumn: Funding Type
+
+		annotation SummarizationSetBy = User
+
+	/// Goteo social commitment
+	column Category
+		dataType: string
+		lineageTag: aebf5e5d-f19a-5224-b73a-2884909de7af
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = User
+
+	column 'Organizer Type'
+		dataType: string
+		lineageTag: a4399a66-29dc-530a-98d8-d93d585c1126
+		summarizeBy: none
+		sourceColumn: Organizer Type
+
+		annotation SummarizationSetBy = User
+
+	column Language
+		dataType: string
+		lineageTag: 30a72219-d7f1-5304-9387-08a71af98657
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = User
+
+	column 'Launch Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7f723063-64a6-58c0-9575-2cb70085a20b
+		summarizeBy: none
+		sourceColumn: Launch Date
+
+		annotation SummarizationSetBy = User
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f1bb20dc-e2bf-5ffc-9937-57b4826521dc
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = User
+
+	/// About 40 days for one round. Funded campaigns get a second round.
+	column 'Duration Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 729890b9-115e-5da2-ab83-9a6299a40345
+		summarizeBy: none
+		sourceColumn: Duration Days
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Successful'
+		dataType: boolean
+		lineageTag: 87246e86-0c1a-57ac-81a8-a7070d69b6ae
+		summarizeBy: none
+		sourceColumn: Is Successful
+
+		annotation SummarizationSetBy = User
+
+	partition Campaign = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("dim_campaign"),
+				    Selected = Table.SelectColumns(Source, {"campaign_key", "campaign_name", "url", "funding_type", "category_name", "legal_type", "language", "published_date", "finished_date", "duration_days", "is_successful"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"campaign_key", Int64.Type},
+				            {"campaign_name", type text},
+				            {"url", type text},
+				            {"funding_type", type text},
+				            {"category_name", type text},
+				            {"legal_type", type text},
+				            {"language", type text},
+				            {"published_date", type date},
+				            {"finished_date", type date},
+				            {"duration_days", Int64.Type},
+				            {"is_successful", type logical}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"campaign_key", "Campaign Key"},
+				            {"campaign_name", "Campaign Name"},
+				            {"url", "Campaign URL"},
+				            {"funding_type", "Funding Type"},
+				            {"category_name", "Category"},
+				            {"legal_type", "Organizer Type"},
+				            {"language", "Language"},
+				            {"published_date", "Launch Date"},
+				            {"finished_date", "End Date"},
+				            {"duration_days", "Duration Days"},
+				            {"is_successful", "Is Successful"}
+				        }
+				    )
+				in
+				    Renamed

@@ -1,0 +1,111 @@
+/// Pipeline history.
+table 'ETL Runs'
+	lineageTag: add29832-70f8-5921-9397-5ae6b8328c43
+
+	column Run
+		dataType: int64
+		formatString: 0
+		lineageTag: c5671134-c691-5d60-951d-8ebb8f0c9d68
+		summarizeBy: none
+		sourceColumn: Run
+
+		annotation SummarizationSetBy = User
+
+	column Started
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 5ed9ebc9-911c-50e1-9c07-7204dcc028f3
+		summarizeBy: none
+		sourceColumn: Started
+
+		annotation SummarizationSetBy = User
+
+	column Finished
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 3b472a75-0ad0-5db1-8763-ee0c5edbd144
+		summarizeBy: none
+		sourceColumn: Finished
+
+		annotation SummarizationSetBy = User
+
+	column 'Run Status'
+		dataType: string
+		lineageTag: 9fe4087f-7052-555d-86bd-2f12c1e1b69c
+		summarizeBy: none
+		sourceColumn: Run Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Rows Extracted'
+		dataType: int64
+		formatString: #,0
+		lineageTag: dd41f1e5-99a8-58d8-b896-ce1affe52467
+		summarizeBy: none
+		sourceColumn: Rows Extracted
+
+		annotation SummarizationSetBy = User
+
+	column 'Rows Loaded'
+		dataType: int64
+		formatString: #,0
+		lineageTag: ba753fcb-7ef6-5e65-b5e7-779e6da614f5
+		summarizeBy: none
+		sourceColumn: Rows Loaded
+
+		annotation SummarizationSetBy = User
+
+	column 'Rows Quarantined'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 36f1598d-dcea-5687-a3d4-c28942e13b4c
+		summarizeBy: none
+		sourceColumn: Rows Quarantined
+
+		annotation SummarizationSetBy = User
+
+	column Seconds
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2f60f136-acfa-5b60-83d6-53ca04d93d50
+		summarizeBy: none
+		sourceColumn: Seconds
+
+		annotation SummarizationSetBy = User
+
+	partition 'ETL Runs' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("etl_runs"),
+				    Selected = Table.SelectColumns(Source, {"run_id", "started_at", "finished_at", "status", "rows_extracted", "rows_loaded", "rows_quarantined", "duration_seconds"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"run_id", Int64.Type},
+				            {"started_at", type datetime},
+				            {"finished_at", type datetime},
+				            {"status", type text},
+				            {"rows_extracted", Int64.Type},
+				            {"rows_loaded", Int64.Type},
+				            {"rows_quarantined", Int64.Type},
+				            {"duration_seconds", type number}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"run_id", "Run"},
+				            {"started_at", "Started"},
+				            {"finished_at", "Finished"},
+				            {"status", "Run Status"},
+				            {"rows_extracted", "Rows Extracted"},
+				            {"rows_loaded", "Rows Loaded"},
+				            {"rows_quarantined", "Rows Quarantined"},
+				            {"duration_seconds", "Seconds"}
+				        }
+				    )
+				in
+				    Renamed

@@ -1,0 +1,131 @@
+/// One row per campaign: goal, backers and totals. Dated by launch.
+table 'Campaign Results'
+	lineageTag: 0eaa5a61-0ff4-5a14-b8c5-6037f31b0c1a
+
+	column 'Campaign Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 424a9dac-132c-5a63-b1c3-0188d3a18124
+		summarizeBy: none
+		sourceColumn: Campaign Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Launch Date Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16a6718a-6e9a-58bf-ac26-400d39b2a956
+		summarizeBy: none
+		sourceColumn: Launch Date Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Minimum Goal'
+		dataType: decimal
+		isHidden
+		formatString: \€#,0
+		lineageTag: 0f3ff0cb-902b-52ac-9fd4-73a1b9186442
+		summarizeBy: none
+		sourceColumn: Minimum Goal
+
+		annotation SummarizationSetBy = User
+
+	column 'Pledged Amount'
+		dataType: decimal
+		isHidden
+		formatString: \€#,0
+		lineageTag: 759d09b8-c710-5ec3-b138-b4027cb9902f
+		summarizeBy: none
+		sourceColumn: Pledged Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Individual Gifts'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b2695119-ac23-5abf-a524-cb5e0fc2330b
+		summarizeBy: none
+		sourceColumn: Individual Gifts
+
+		annotation SummarizationSetBy = User
+
+	column Backers
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 753741f2-a39a-5733-8256-432b5618774a
+		summarizeBy: none
+		sourceColumn: Backers
+
+		annotation SummarizationSetBy = User
+
+	column 'New Backers'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 76c2cc84-15a3-5257-863d-438bf70d0ff1
+		summarizeBy: none
+		sourceColumn: New Backers
+
+		annotation SummarizationSetBy = User
+
+	column 'Returning Backers'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: cba2b1d9-c07e-5f6d-a911-9b29d20552e0
+		summarizeBy: none
+		sourceColumn: Returning Backers
+
+		annotation SummarizationSetBy = User
+
+	column 'Days to Goal'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8665393a-8883-52e1-b9ab-3f652a30f8d5
+		summarizeBy: none
+		sourceColumn: Days to Goal
+
+		annotation SummarizationSetBy = User
+
+	partition 'Campaign Results' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("fact_campaign_performance"),
+				    Selected = Table.SelectColumns(Source, {"campaign_key", "published_date_key", "min_goal", "pledged_amount", "individual_gifts", "backers", "new_backers", "returning_backers", "days_to_goal"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"campaign_key", Int64.Type},
+				            {"published_date_key", Int64.Type},
+				            {"min_goal", Currency.Type},
+				            {"pledged_amount", Currency.Type},
+				            {"individual_gifts", Int64.Type},
+				            {"backers", Int64.Type},
+				            {"new_backers", Int64.Type},
+				            {"returning_backers", Int64.Type},
+				            {"days_to_goal", Int64.Type}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"campaign_key", "Campaign Key"},
+				            {"published_date_key", "Launch Date Key"},
+				            {"min_goal", "Minimum Goal"},
+				            {"pledged_amount", "Pledged Amount"},
+				            {"individual_gifts", "Individual Gifts"},
+				            {"backers", "Backers"},
+				            {"new_backers", "New Backers"},
+				            {"returning_backers", "Returning Backers"},
+				            {"days_to_goal", "Days to Goal"}
+				        }
+				    )
+				in
+				    Renamed

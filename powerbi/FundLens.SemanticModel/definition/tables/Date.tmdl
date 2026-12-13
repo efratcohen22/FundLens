@@ -1,0 +1,169 @@
+/// Calendar, 2017-2019. One row per day.
+table Date
+	lineageTag: 5ba7d0cd-84ed-5eb9-aea6-f8475fe94347
+	dataCategory: Time
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0466355d-2f66-559e-b64c-de1674315ae6
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: b18a8d8c-7376-5aa4-afea-5c795d97e96f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b88dc8b-4eaf-5796-b3f9-fc9597976639
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6fff5710-b345-5ae7-b851-9e3aa6a42247
+		summarizeBy: none
+		sourceColumn: Quarter Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42c943e0-bda3-5748-a5fe-24fe819ab6a0
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: fd758d09-20ef-5388-abb4-c438e488b840
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = User
+
+	/// First day of the month
+	column Month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fd06f706-8712-571e-a607-fc31259e91ae
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: aebb9732-8123-5023-af63-f00552a936bb
+		summarizeBy: none
+		sourceColumn: Year Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Weekday Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ead9b4d4-24e0-5ee1-97ff-70c9afbe568e
+		summarizeBy: none
+		sourceColumn: Weekday Number
+
+		annotation SummarizationSetBy = User
+
+	column Weekday
+		dataType: string
+		lineageTag: 0cda92b9-310f-534f-ac8b-8acc4c812b3f
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Weekday Number'
+
+		annotation SummarizationSetBy = User
+
+	/// True where campaign coverage is complete, May 2017 to February 2019
+	column 'Is Stable Window'
+		dataType: boolean
+		lineageTag: 6b3621a0-cc53-5d26-83e4-1263bc85e9f2
+		summarizeBy: none
+		sourceColumn: Is Stable Window
+
+		annotation SummarizationSetBy = User
+
+	hierarchy Calendar
+		lineageTag: f8216f12-8d3f-52af-b6d3-ca6cb5f83765
+
+		level Year
+			lineageTag: 6e7116aa-2a28-563d-b5fa-6c4725333cde
+			column: Year
+
+		level Quarter
+			lineageTag: e03dad5b-7937-5ac6-95cd-ebdf8ba24790
+			column: 'Quarter Number'
+
+		level Month
+			lineageTag: 47d36e2c-6238-554f-84fd-0d62883155e0
+			column: Month
+
+		level Date
+			lineageTag: 5275d9e0-739b-59e4-8841-66ef14423c41
+			column: Date
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("dim_date"),
+				    Selected = Table.SelectColumns(Source, {"date_key", "full_date", "year", "quarter", "month", "month_name", "month_start", "year_month", "iso_weekday", "weekday_name", "is_stable_window"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"date_key", Int64.Type},
+				            {"full_date", type date},
+				            {"year", Int64.Type},
+				            {"quarter", Int64.Type},
+				            {"month", Int64.Type},
+				            {"month_name", type text},
+				            {"month_start", type date},
+				            {"year_month", type text},
+				            {"iso_weekday", Int64.Type},
+				            {"weekday_name", type text},
+				            {"is_stable_window", type logical}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"date_key", "Date Key"},
+				            {"full_date", "Date"},
+				            {"year", "Year"},
+				            {"quarter", "Quarter Number"},
+				            {"month", "Month Number"},
+				            {"month_name", "Month Name"},
+				            {"month_start", "Month"},
+				            {"year_month", "Year Month"},
+				            {"iso_weekday", "Weekday Number"},
+				            {"weekday_name", "Weekday"},
+				            {"is_stable_window", "Is Stable Window"}
+				        }
+				    )
+				in
+				    Renamed

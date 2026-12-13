@@ -1,0 +1,113 @@
+/// One row per transaction: a gift or an institutional match.
+table Donations
+	lineageTag: ddfc9ad1-9319-5d8f-8e65-5788e5694841
+
+	column 'Campaign Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8ec8b40a-d4ec-53fc-b68b-fa2f68a3466a
+		summarizeBy: none
+		sourceColumn: Campaign Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 130f743c-753e-57a9-b796-037251f1088e
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Status Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43b04a20-8c22-5d26-8a04-bde751d29592
+		summarizeBy: none
+		sourceColumn: Status Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Gift Band Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d47cac5-fcc0-525b-9df0-e70023a61a2c
+		summarizeBy: none
+		sourceColumn: Gift Band Key
+
+		annotation SummarizationSetBy = User
+
+	column Amount
+		dataType: decimal
+		isHidden
+		formatString: \€#,0.00
+		lineageTag: e6e6974c-e11d-5e0f-a19a-f16884e6a809
+		summarizeBy: none
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Donation Type'
+		dataType: string
+		lineageTag: bb2761eb-4411-5d46-86ab-562fd20ef189
+		summarizeBy: none
+		sourceColumn: Donation Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Anonymous'
+		dataType: boolean
+		lineageTag: b466c2b2-1473-5ed7-91dd-581a992844eb
+		summarizeBy: none
+		sourceColumn: Is Anonymous
+
+		annotation SummarizationSetBy = User
+
+	column 'Received Match'
+		dataType: boolean
+		lineageTag: 84914640-79a3-5543-ad46-af76142368a4
+		summarizeBy: none
+		sourceColumn: Received Match
+
+		annotation SummarizationSetBy = User
+
+	partition Donations = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("fact_donations"),
+				    Selected = Table.SelectColumns(Source, {"campaign_key", "date_key", "status_key", "gift_band_key", "amount_eur", "donation_type", "is_anonymous", "received_match"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"campaign_key", Int64.Type},
+				            {"date_key", Int64.Type},
+				            {"status_key", Int64.Type},
+				            {"gift_band_key", Int64.Type},
+				            {"amount_eur", Currency.Type},
+				            {"donation_type", type text},
+				            {"is_anonymous", type logical},
+				            {"received_match", type logical}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"campaign_key", "Campaign Key"},
+				            {"date_key", "Date Key"},
+				            {"status_key", "Status Key"},
+				            {"gift_band_key", "Gift Band Key"},
+				            {"amount_eur", "Amount"},
+				            {"donation_type", "Donation Type"},
+				            {"is_anonymous", "Is Anonymous"},
+				            {"received_match", "Received Match"}
+				        }
+				    )
+				in
+				    Renamed

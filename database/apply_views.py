@@ -61,3 +61,10 @@ def apply_views(engine: Engine) -> None:
         raise
     finally:
         connection.close()
+
+
+if __name__ == "__main__":
+    from sqlalchemy import create_engine
+
+    apply_views(create_engine(settings.url()))
+    print("views recreated")

@@ -1,0 +1,74 @@
+/// Definitions from semantic/metrics/metrics.yaml.
+table 'Metric Catalog'
+	lineageTag: 08776601-5816-5d91-98b9-d88f618d503d
+
+	column 'Metric ID'
+		dataType: string
+		isHidden
+		lineageTag: c197468a-72ce-5b23-a742-f1015da8a638
+		summarizeBy: none
+		sourceColumn: Metric ID
+
+		annotation SummarizationSetBy = User
+
+	column Metric
+		dataType: string
+		lineageTag: 88b16efe-e708-5736-b201-a4aeb0bec9ab
+		summarizeBy: none
+		sourceColumn: Metric
+
+		annotation SummarizationSetBy = User
+
+	column Availability
+		dataType: string
+		lineageTag: c7d96c56-e2d2-51f7-9f11-483fba62db9b
+		summarizeBy: none
+		sourceColumn: Availability
+
+		annotation SummarizationSetBy = User
+
+	column Definition
+		dataType: string
+		lineageTag: df35ed18-3499-5262-b6d8-b865c3446709
+		summarizeBy: none
+		sourceColumn: Definition
+
+		annotation SummarizationSetBy = User
+
+	column Limitations
+		dataType: string
+		lineageTag: 962d31bf-f2fb-5abe-9d1d-7156931a484e
+		summarizeBy: none
+		sourceColumn: Limitations
+
+		annotation SummarizationSetBy = User
+
+	partition 'Metric Catalog' = m
+		mode: import
+		source =
+				let
+				    Source = LoadTable("metric_catalog"),
+				    Selected = Table.SelectColumns(Source, {"metric_id", "name", "status", "definition", "limitations"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"metric_id", type text},
+				            {"name", type text},
+				            {"status", type text},
+				            {"definition", type text},
+				            {"limitations", type text}
+				        },
+				        "en-US"
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Typed,
+				        {
+				            {"metric_id", "Metric ID"},
+				            {"name", "Metric"},
+				            {"status", "Availability"},
+				            {"definition", "Definition"},
+				            {"limitations", "Limitations"}
+				        }
+				    )
+				in
+				    Renamed

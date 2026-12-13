@@ -1,0 +1,13 @@
+rule_code,severity,entity,description,action,record_count,amount_eur
+AMOUNT_OUTLIER,info,donation,Gift is above the log-scale Tukey fence; genuine large gifts are expected,"loaded, flagged",70,293342.0
+ANONYMOUS_GIFT,info,donation,Donor chose to give anonymously (D_USER = 0),"loaded, flagged",11114,631036.0
+BACKER_SPLIT_DERIVED,info,campaign,Returning backers were blank and were derived as BACKERS minus NEW BACKERS,derived,10,
+BACKER_SPLIT_MISSING,warning,campaign,New/returning backer split is not published for campaigns that missed their goal; they are excluded from returning-backer metrics,loaded with NULL split,76,
+BEFORE_LAUNCH,warning,donation,Donation is dated before the campaign's published date,"loaded, flagged",22,400.0
+CAMPAIGN_WITHOUT_DONATIONS,warning,campaign,Campaign has no donation rows in the source,loaded,4,5.0
+DONOR_ID_NOT_PERSISTENT,error,donation,"D_USER numbers runs of consecutive rows, not people. One person gets a new code each time another donor gives in between, so donors cannot be linked across gifts. Retention, cohort, reactivation and RFM metrics per donor are reported as N/A.",donor-level metrics blocked,63243,
+DUPLICATE_CANDIDATE,warning,donation,"Same campaign, amount, donor code, timestamp and type as another row","loaded, flagged",4,360.0
+FUNDED_BELOW_GOAL,warning,campaign,Source status is 'funded' although the amount is below the minimum goal,source status kept,2,
+ORPHAN_CAMPAIGN,error,donation,Donation refers to a project that is missing from the campaign table,quarantined,10289,598440.0
+SDG_FLAG_BLANK,warning,campaign,SDG flag is blank; treated as not assigned,treated as 0,2,
+STATUS_CONFLICT,warning,donation,Money was returned although the campaign succeeded,"loaded, flagged",30,975.0

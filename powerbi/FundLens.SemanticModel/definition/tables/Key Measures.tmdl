@@ -1,0 +1,316 @@
+/// All measures. The table itself holds no data.
+table 'Key Measures'
+	lineageTag: ab2f1189-f0c1-5930-8e2c-fcab87e794c6
+
+	/// Money that Goteo actually transferred to campaigns, from individuals and matching institutions. Limits: Covers the 487 campaigns in the published dataset, not all Goteo activity.
+	measure 'Total Collected Funding' = CALCULATE ( SUM ( 'Donations'[Amount] ), 'Donation Status'[Is Collected] = TRUE () )
+		formatString: \€#,0
+		displayFolder: Metrics\Funding
+		lineageTag: 32f9f812-77f7-5259-907a-e1f9dd3f91cd
+
+	/// Everything promised to campaigns, including money later returned because a campaign missed its goal. Limits: Not revenue. Goteo is all-or-nothing, so pledges to failed campaigns are refunded.
+	measure 'Gross Pledged Funding' = SUM ( 'Donations'[Amount] )
+		formatString: \€#,0
+		displayFolder: Metrics\Funding
+		lineageTag: 84ba80bc-c6ef-549a-b280-c33f84234c4b
+
+	/// Collected money given by people, without institutional matches. Limits: Includes top-ups by the institution ahoracomparte, which the source does not flag as matches.
+	measure 'Individual Contributions' = CALCULATE ( [Total Collected Funding], 'Donations'[Donation Type] = "individual" )
+		formatString: \€#,0
+		displayFolder: Metrics\Funding
+		lineageTag: f5f8b606-9a94-538c-b90d-2142ceb3b6cf
+
+	/// Collected money added by institutions to match individual gifts during match-funding calls. Limits: Lower bound. End-of-campaign top-ups by ahoracomparte are not flagged in the source.
+	measure 'Institutional Matching Contributions' = CALCULATE ( [Total Collected Funding], 'Donations'[Donation Type] = "institutional_match" )
+		formatString: \€#,0
+		displayFolder: Metrics\Funding
+		lineageTag: 18c89f53-97ec-509b-bc01-3b4e78b0b481
+
+	/// Share of collected funding that came from institutional matches. Limits: Lower bound, for the same reason as institutional matching.
+	measure 'Matching Contribution Share' = DIVIDE ( [Institutional Matching Contributions], [Total Collected Funding] )
+		formatString: 0.0%
+		displayFolder: Metrics\Funding
+		lineageTag: da9e7f8d-74c7-5edf-9904-f6a85a82be65
+
+	/// Share of pledged money that went back to donors, to their bank or their Goteo wallet. Limits: Driven by campaigns missing their goal, not by donor dissatisfaction.
+	measure 'Refund Rate' = DIVIDE ( [Gross Pledged Funding] - [Total Collected Funding], [Gross Pledged Funding] )
+		formatString: 0.0%
+		displayFolder: Metrics\Funding
+		lineageTag: 3e9f54a4-38ce-5a45-98e1-ce4e0c2ea53f
+
+	/// Change in collected funding between two comparable ten-month periods, May 2018-Feb 2019 against May 2017-Feb 2018. Limits: Reflects which campaigns ran in each window. It is not a like-for-like campaign comparison.
+	measure 'Funding Growth Rate' = DIVIDE ( [Collected Current Window], [Collected Prior Window] ) - 1
+		formatString: 0.0%
+		displayFolder: Metrics\Funding
+		lineageTag: 193b9aa5-3673-5745-a4fb-32b60adec47f
+
+	/// Number of individual gifts whose money was collected. Limits: The source paper quotes 55,419 donations; that number is the sum of campaign backers.
+	measure 'Total Donations' = CALCULATE ( COUNTROWS ( 'Donations' ), 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = "individual" ) + 0
+		formatString: #,0
+		displayFolder: Metrics\Gifts
+		lineageTag: ad42ffcb-4133-5069-8bcf-e1941cfa28be
+
+	/// Mean collected individual gift. Limits: A few very large gifts pull the mean up. Read it together with the median.
+	measure 'Average Donation Amount' = DIVIDE ( [Individual Contributions], [Total Donations] )
+		formatString: \€#,0.00
+		displayFolder: Metrics\Gifts
+		lineageTag: 2af1b64a-b2f3-5514-ae73-1bea8fd8787a
+
+	/// The middle collected individual gift. Half are smaller, half are larger. Limits: Gifts cluster at round amounts, so the median moves in steps.
+	measure 'Median Donation Amount' = CALCULATE ( MEDIAN ( 'Donations'[Amount] ), 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = "individual" )
+		formatString: \€#,0.00
+		displayFolder: Metrics\Gifts
+		lineageTag: b4078ce7-6d67-569a-a503-0b004f4fec63
+
+	/// Share of individual gifts where the donor chose to be anonymous. Limits: Counts gifts, not people. Anonymous gifts stay in every funding total.
+	measure 'Anonymous Donation Share' = DIVIDE ( CALCULATE ( COUNTROWS ( 'Donations' ), 'Donations'[Is Anonymous] = TRUE (), 'Donations'[Donation Type] = "individual" ), CALCULATE ( COUNTROWS ( 'Donations' ), 'Donations'[Donation Type] = "individual" ) )
+		formatString: 0.0%
+		displayFolder: Metrics\Gifts
+		lineageTag: db51cf1b-8bed-5198-b29d-8cb449ba1e83
+
+	/// Share of individual contributions that comes from the largest 10% of gifts. Limits: Measures concentration across gifts, not donors, because donors cannot be linked.
+	measure 'Top 10% Gift Concentration' = VAR Gifts = CALCULATETABLE ( 'Donations', 'Donation Status'[Is Collected] = TRUE (), 'Donations'[Donation Type] = "individual" ) VAR N = ROUNDUP ( 0.1 * COUNTROWS ( Gifts ), 0 ) VAR Cutoff = MINX ( TOPN ( N, Gifts, 'Donations'[Amount], DESC ), 'Donations'[Amount] ) VAR Above = FILTER ( Gifts, 'Donations'[Amount] > Cutoff ) RETURN DIVIDE ( SUMX ( Above, 'Donations'[Amount] ) + ( N - COUNTROWS ( Above ) ) * Cutoff, SUMX ( Gifts, 'Donations'[Amount] ) )
+		formatString: 0.0%
+		displayFolder: Metrics\Gifts
+		lineageTag: b48b0488-3146-5267-90d0-d57e8d78cc91
+
+	/// Campaigns published in the period. Limits: The date filter uses the campaign's launch date.
+	measure 'Campaigns Launched' = COUNTROWS ( 'Campaign Results' ) + 0
+		formatString: #,0
+		displayFolder: Metrics\Campaigns
+		lineageTag: d70467ce-9531-50a3-98a4-aa8f348b2960
+
+	/// Share of campaigns that Goteo marked as funded. Limits: Goteo screens projects before launch, so the rate does not carry over to other platforms. Two campaigns are marked funded below their goal.
+	measure 'Campaign Success Rate' = DIVIDE ( CALCULATE ( COUNTROWS ( 'Campaign Results' ), 'Campaign'[Is Successful] = TRUE () ) + 0, COUNTROWS ( 'Campaign Results' ) )
+		formatString: 0.0%
+		displayFolder: Metrics\Campaigns
+		lineageTag: 6020f22e-917b-52fe-a234-8e20e22382dd
+
+	/// Pledged money as a share of the minimum goals. Limits: A ratio of sums, so large campaigns weigh more. It can exceed 100%.
+	measure 'Campaign Goal Achievement' = DIVIDE ( [Gross Pledged by Launch], SUM ( 'Campaign Results'[Minimum Goal] ) )
+		formatString: 0.0%
+		displayFolder: Metrics\Campaigns
+		lineageTag: 7cc7aebd-dc41-5c37-95dc-b0e015cd7d9b
+
+	/// Mean number of days from launch until the minimum goal was reached. Limits: Covers successful campaigns only, so it understates how hard funding is.
+	measure 'Average Days to Goal' = AVERAGE ( 'Campaign Results'[Days to Goal] )
+		formatString: 0.00
+		displayFolder: Metrics\Campaigns
+		lineageTag: ffcca68f-d3c0-5eda-93ed-882cdffda4b2
+
+	/// Backers per campaign, added up over campaigns. Goteo counts each person once per campaign. Limits: Someone who backs three campaigns counts three times. This is not a number of unique donors.
+	measure 'Campaign Backers' = SUM ( 'Campaign Results'[Backers] ) + 0
+		formatString: #,0
+		displayFolder: Metrics\Backers
+		lineageTag: 01889ad4-b70b-57aa-8299-084390d0a923
+
+	/// Backers who opened their Goteo account during the campaign they supported, as reported by Goteo. Limits: New to the Goteo platform, not necessarily first-time charitable donors.
+	measure 'New Backers' = SUM ( 'Campaign Results'[New Backers] ) + 0
+		formatString: #,0
+		displayFolder: Metrics\Backers
+		lineageTag: c818ebab-3189-5995-bbe2-667d3af3b48e
+
+	/// Backers who already had a Goteo account before the campaign, as reported by Goteo. Limits: Counted per campaign. The dates of earlier gifts are unknown.
+	measure 'Returning Backers' = SUM ( 'Campaign Results'[Returning Backers] ) + 0
+		formatString: #,0
+		displayFolder: Metrics\Backers
+		lineageTag: 1550de32-49fe-50c6-9938-14836258db07
+
+	/// Share of a campaign's backers who already belonged to the Goteo community. Limits: The closest available signal of loyalty. It is not a retention rate, because it does not follow the same people over time.
+	measure 'Returning Backer Share' = DIVIDE ( [Returning Backers], [New Backers] + [Returning Backers] )
+		formatString: 0.0%
+		displayFolder: Metrics\Backers
+		lineageTag: 70ebdde5-fd80-5f55-ab5e-c495094c1c9a
+
+	/// Average number of individual gifts a backer makes to the same campaign. Limits: Frequency inside one campaign only. Giving across campaigns cannot be observed.
+	measure 'Gifts per Backer' = DIVIDE ( SUM ( 'Campaign Results'[Individual Gifts] ), [Campaign Backers] )
+		formatString: 0.00
+		displayFolder: Metrics\Backers
+		lineageTag: fe544b1a-c6c8-5d63-a99b-d827f84090d5
+
+	/// Collected funding, May 2018 to February 2019
+	measure 'Collected Current Window' =
+				CALCULATE (
+				    [Total Collected Funding],
+				    REMOVEFILTERS ( 'Date' ),
+				    'Date'[Date] >= DATE ( 2018, 5, 1 ),
+				    'Date'[Date] <= DATE ( 2019, 2, 28 )
+				)
+		formatString: \€#,0
+		displayFolder: Time comparison
+		lineageTag: 6323ab06-4bc5-5cdd-8a24-ac828927b77e
+
+	/// Collected funding, May 2017 to February 2018
+	measure 'Collected Prior Window' =
+				CALCULATE (
+				    [Total Collected Funding],
+				    REMOVEFILTERS ( 'Date' ),
+				    'Date'[Date] >= DATE ( 2017, 5, 1 ),
+				    'Date'[Date] <= DATE ( 2018, 2, 28 )
+				)
+		formatString: \€#,0
+		displayFolder: Time comparison
+		lineageTag: 7e6e6bfd-0c1e-5baa-ae6f-2a20c1889720
+
+	/// Same months one year earlier
+	measure 'Collected Same Period Last Year' = CALCULATE ( [Total Collected Funding], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \€#,0
+		displayFolder: Time comparison
+		lineageTag: 9022ed15-172a-57c6-b39b-2935d46c74e7
+
+	/// Blank unless both months have complete campaign coverage
+	measure 'Monthly Growth vs Last Year' =
+				VAR Stable = CALCULATE ( COUNTROWS ( 'Date' ), 'Date'[Is Stable Window] = TRUE () )
+				VAR StableBefore = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Is Stable Window] = TRUE () )
+				RETURN IF ( Stable > 0 && StableBefore > 0, DIVIDE ( [Total Collected Funding], [Collected Same Period Last Year] ) - 1 )
+		formatString: 0.0%
+		displayFolder: Time comparison
+		lineageTag: be46421f-c6e9-5502-be1d-29f9cbd33260
+
+	/// Everything pledged to campaigns launched in the period
+	measure 'Gross Pledged by Launch' = SUM ( 'Campaign Results'[Pledged Amount] ) + 0
+		formatString: \€#,0
+		displayFolder: Campaigns
+		lineageTag: a6cdf132-d92c-50c6-8290-09b88926fd38
+
+	/// Sum of minimum goals of campaigns launched in the period
+	measure 'Minimum Goals' = SUM ( 'Campaign Results'[Minimum Goal] ) + 0
+		formatString: \€#,0
+		displayFolder: Campaigns
+		lineageTag: 07d01811-066b-535c-9d11-38009794ca51
+
+	/// Average collected funding per campaign with donations
+	measure 'Collected per Campaign' = DIVIDE ( [Total Collected Funding], CALCULATE ( DISTINCTCOUNT ( 'Donations'[Campaign Key] ) ) )
+		formatString: \€#,0
+		displayFolder: Campaigns
+		lineageTag: f9eaa5df-20ab-5388-abf3-6ac3b9f2b606
+
+	/// Position by collected funding within the current filters
+	measure 'Campaign Funding Rank' = IF ( HASONEVALUE ( 'Campaign'[Campaign Key] ), RANKX ( ALLSELECTED ( 'Campaign' ), [Total Collected Funding],, DESC, SKIP ) )
+		formatString: 0
+		displayFolder: Campaigns
+		lineageTag: feb1bf23-bdb9-5bb8-8d09-035e46c67d4f
+
+	/// Share of collected funding raised by the ten largest campaigns
+	measure 'Top 10 Campaign Share' = DIVIDE ( SUMX ( TOPN ( 10, ALLSELECTED ( 'Campaign'[Campaign Key] ), [Total Collected Funding], DESC ), [Total Collected Funding] ), CALCULATE ( [Total Collected Funding], ALLSELECTED ( 'Campaign' ) ) )
+		formatString: 0.0%
+		displayFolder: Campaigns
+		lineageTag: c7badde9-207c-59ea-a5bf-31a4444c42a5
+
+	/// Campaigns linked to the goal. One campaign can count under several goals.
+	measure 'SDG Campaigns' = CALCULATE ( [Campaigns Launched], CROSSFILTER ( 'Campaign SDG'[Campaign Key], 'Campaign'[Campaign Key], BOTH ) )
+		formatString: #,0
+		displayFolder: SDG
+		lineageTag: 3a5a2fec-9216-5a5a-9ea1-39138876e0ae
+
+	/// Success rate of campaigns linked to the goal
+	measure 'SDG Success Rate' = CALCULATE ( [Campaign Success Rate], CROSSFILTER ( 'Campaign SDG'[Campaign Key], 'Campaign'[Campaign Key], BOTH ) )
+		formatString: 0.0%
+		displayFolder: SDG
+		lineageTag: 430735cc-7262-509d-a7d3-75e52bf846f6
+
+	/// Collected funding split evenly over a campaign's goals, so goals add up
+	measure 'SDG Allocated Funding' =
+				SUMX (
+				    SUMMARIZE ( 'Campaign SDG', 'Campaign'[Campaign Key], 'Campaign SDG'[SDG Number], 'Campaign SDG'[Allocation Weight] ),
+				    'Campaign SDG'[Allocation Weight] * [Total Collected Funding]
+				)
+		formatString: \€#,0
+		displayFolder: SDG
+		lineageTag: 893ecafb-a3af-5a1e-b74d-c70e6b754bdc
+
+	/// Share of the cohort's final pledges raised by the end of the week
+	measure 'Cohort Cumulative Share' = AVERAGE ( 'Launch Cohort'[Cumulative Share] )
+		formatString: 0%
+		displayFolder: Cohorts
+		lineageTag: 96a9ba9f-8b95-55d9-878e-503396e5d36c
+
+	/// Share of collected individual gifts within the current filters
+	measure 'Share of Gifts' = DIVIDE ( [Total Donations], CALCULATE ( [Total Donations], ALLSELECTED ( 'Gift Band' ) ) )
+		formatString: 0.0%
+		displayFolder: Gifts
+		lineageTag: d9bf6e1a-a2b9-5335-973b-a56ac51cd96a
+
+	/// Share of individual contributions within the current filters
+	measure 'Share of Money' = DIVIDE ( [Individual Contributions], CALCULATE ( [Individual Contributions], ALLSELECTED ( 'Gift Band' ) ) )
+		formatString: 0.0%
+		displayFolder: Gifts
+		lineageTag: 322fd793-f671-5390-a1b7-8b6ede2fd5f7
+
+	/// The published donor code does not identify people. See Returning Backer Share.
+	measure 'Donor Retention' = "N/A"
+		displayFolder: Not available
+		lineageTag: eea64456-729d-5300-b037-108a781335ce
+
+	/// Donation rows read
+	measure 'Source Rows' = CALCULATE ( MAX ( 'ETL Runs'[Rows Extracted] ), 'ETL Runs'[Run Status] = "success" )
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: cb022a64-cb35-528d-969e-069e8e577ccc
+
+	/// Donation rows loaded
+	measure 'Loaded Rows' = CALCULATE ( MAX ( 'ETL Runs'[Rows Loaded] ), 'ETL Runs'[Run Status] = "success" )
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 92d12a8d-b237-59db-b478-540ca32b89cf
+
+	/// Donation rows held back
+	measure 'Quarantined Rows' = CALCULATE ( MAX ( 'ETL Runs'[Rows Quarantined] ), 'ETL Runs'[Run Status] = "success" )
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 7f983fa7-0866-518e-8abd-943e377158fe
+
+	/// Reconciliation checks that passed
+	measure 'Checks Passed' =
+				VAR Passed = CALCULATE ( COUNTROWS ( 'Reconciliation' ), 'Reconciliation'[Passed] = TRUE () ) + 0
+				RETURN Passed & " of " & COUNTROWS ( 'Reconciliation' )
+		displayFolder: Data quality
+		lineageTag: f14519cb-a2ef-5e21-bc68-5e662b3881ea
+
+	/// Mean completeness over source columns
+	measure 'Average Completeness' = AVERAGE ( 'Column Profile'[Completeness] )
+		formatString: 0.0%
+		displayFolder: Data quality
+		lineageTag: 2a5304d3-dd9b-5f20-86e9-09f6c104be48
+
+	/// Date of the latest successful load
+	measure 'Last Load' = FORMAT ( CALCULATE ( MAX ( 'ETL Runs'[Finished] ), 'ETL Runs'[Run Status] = "success" ), "d mmm yyyy", "en-US" )
+		displayFolder: Data quality
+		lineageTag: 7f2d8ed7-cd4e-5ada-90a3-399ec197476e
+
+	/// Dynamic chart title
+	measure 'Title Funding Trend' = "Collected funding by month" & IF ( ISFILTERED ( 'Campaign'[Category] ), ": " & CONCATENATEX ( VALUES ( 'Campaign'[Category] ), 'Campaign'[Category], ", " ) )
+		isHidden
+		displayFolder: Titles
+		lineageTag: 19613df6-d840-5a81-aa77-49e6fb0e5976
+
+	/// Dynamic page title
+	measure 'Title Campaign' = SELECTEDVALUE ( 'Campaign'[Campaign Name], "All campaigns" )
+		isHidden
+		displayFolder: Titles
+		lineageTag: 82b77026-f4ce-5a72-8ef0-8f2eef0f3716
+
+	/// Summary sentence that follows the filters
+	measure 'Executive Summary' =
+				"Donors and institutions funded campaigns with " & FORMAT ( [Total Collected Funding], "€#,0" )
+				    & " from " & FORMAT ( [Total Donations], "#,0" ) & " gifts. "
+				    & FORMAT ( [Campaign Success Rate], "0.0%" ) & " of campaigns were funded. The largest 10% of gifts brought "
+				    & FORMAT ( [Top 10% Gift Concentration], "0.0%" ) & " of individual money, and "
+				    & FORMAT ( [Returning Backer Share], "0.0%" ) & " of backers had been on Goteo before."
+		displayFolder: Titles
+		lineageTag: da3c4045-eb2c-5422-8c15-a44ed7b08170
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 873d29be-0c11-5078-84ad-20296379099a
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source

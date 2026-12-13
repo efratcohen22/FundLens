@@ -795,21 +795,22 @@ With the index:
 
 ```text
 Aggregate (actual rows=1 loops=1)
-  ->  Bitmap Heap Scan on fact_donations (actual rows=0 loops=1)
-        Recheck Cond: ((campaign_key = 290) AND (date_key >= 20180301) AND (date_key <= 20180331))
-        ->  Bitmap Index Scan on ix_fact_donations_campaign_date (actual rows=0 loops=1)
-              Index Cond: ((campaign_key = 290) AND (date_key >= 20180301) AND (date_key <= 20180331))
-Planning Time: 0.202 ms
-Execution Time: 0.080 ms
+  ->  Bitmap Heap Scan on fact_donations (actual rows=2396 loops=1)
+        Recheck Cond: ((campaign_key = 389) AND (date_key >= 20181101) AND (date_key <= 20181130))
+        Heap Blocks: exact=29
+        ->  Bitmap Index Scan on ix_fact_donations_campaign_date (actual rows=2396 loops=1)
+              Index Cond: ((campaign_key = 389) AND (date_key >= 20181101) AND (date_key <= 20181130))
+Planning Time: 0.179 ms
+Execution Time: 0.782 ms
 ```
 
 Indexes disabled:
 
 ```text
 Aggregate (actual rows=1 loops=1)
-  ->  Seq Scan on fact_donations (actual rows=0 loops=1)
-        Filter: ((date_key >= 20180301) AND (date_key <= 20180331) AND (campaign_key = 290))
-        Rows Removed by Filter: 65551
-Planning Time: 0.120 ms
-Execution Time: 3.661 ms
+  ->  Seq Scan on fact_donations (actual rows=2396 loops=1)
+        Filter: ((date_key >= 20181101) AND (date_key <= 20181130) AND (campaign_key = 389))
+        Rows Removed by Filter: 63155
+Planning Time: 0.095 ms
+Execution Time: 3.752 ms
 ```

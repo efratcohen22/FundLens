@@ -1,0 +1,69 @@
+source_table,column_name,row_count,missing_count,distinct_count,completeness
+campaigns,AMOUNT MATCHED,487,4,68,0.9918
+campaigns,MINCOST,487,0,306,1.0
+campaigns,MAXCOST,487,0,360,1.0
+campaigns,% REACHED,487,0,482,1.0
+campaigns,REACH DATE,487,76,287,0.8439
+campaigns,DAYS TO REACH,487,76,45,0.8439
+campaigns,NUM REWARDS OFFERED,487,0,33,1.0
+campaigns,TOTAL REWARDS CHOSEN,487,8,201,0.9836
+campaigns,TOTAL REWARDS RESIGN,487,7,92,0.9856
+campaigns,AMOUNT RETURNED,487,4,70,0.9918
+campaigns,AMOUNT REINVESTED,487,4,48,0.9918
+campaigns,AMOUNT BACKED,487,4,471,0.9918
+campaigns,PROJECT ID,487,0,487,1.0
+campaigns,NAME,487,0,487,1.0
+campaigns,SUBTITLE,487,1,485,0.9979
+campaigns,URL,487,0,487,1.0
+campaigns,FUNDING TYPE,487,0,3,1.0
+campaigns,MATCHFUNDING CALL,487,0,7,1.0
+campaigns,MATCHER,487,0,2,1.0
+campaigns,MATCHFUNDING_D,487,0,2,1.0
+campaigns,MATCHER_D,487,0,2,1.0
+campaigns,PUBLISHED,487,0,287,1.0
+campaigns,FINISHED,487,0,300,1.0
+campaigns,LANG,487,0,7,1.0
+campaigns,DESCRIPTION,487,0,487,1.0
+campaigns,GOAL,487,320,167,0.3429
+campaigns,MOTIVATION,487,0,485,1.0
+campaigns,ABOUT,487,0,485,1.0
+campaigns,LEGAL TYPE,487,3,7,0.9938
+campaigns,LOCATION,487,0,321,1.0
+campaigns,SOCIAL COMMITMENT,487,0,484,1.0
+campaigns,SC ID,487,0,12,1.0
+campaigns,sdg_1,487,1,2,0.9979
+campaigns,sdg_2,487,0,2,1.0
+campaigns,sdg_3,487,0,2,1.0
+campaigns,sdg_4,487,0,2,1.0
+campaigns,sdg_5,487,0,2,1.0
+campaigns,sdg_6,487,0,2,1.0
+campaigns,sdg_7,487,0,2,1.0
+campaigns,sdg_8,487,0,2,1.0
+campaigns,sdg_9,487,1,2,0.9979
+campaigns,sdg_10,487,0,2,1.0
+campaigns,sdg_11,487,0,2,1.0
+campaigns,sdg_12,487,0,2,1.0
+campaigns,sdg_13,487,0,2,1.0
+campaigns,sdg_14,487,0,2,1.0
+campaigns,sdg_15,487,0,2,1.0
+campaigns,sdg_16,487,0,2,1.0
+campaigns,sdg_17,487,0,2,1.0
+campaigns,FP ID 1,487,0,2,1.0
+campaigns,FP ID 2,487,0,2,1.0
+campaigns,FP ID 3,487,0,2,1.0
+campaigns,STATUS,487,0,2,1.0
+campaigns,AMOUNT,487,0,474,1.0
+campaigns,BACKERS,487,0,208,1.0
+campaigns,NEW BACKERS,487,76,172,0.8439
+campaigns,MULTIBACKERS,487,24,105,0.9507
+donations,D_STATUS,75840,0,3,1.0
+donations,D_AMOUNT,75840,0,341,1.0
+donations,D_USER,75840,0,60755,1.0
+donations,D_DATETIME,75840,0,75698,1.0
+donations,REWARD RESIGN,75840,0,2,1.0
+donations,D_CALL,75840,0,7,1.0
+donations,D_MATCHER,75840,0,2,1.0
+donations,D_MATCHES,75840,0,2,1.0
+donations,D_MATCHED,75840,0,2,1.0
+donations,SUPPORT MSG,75840,66977,8617,0.1169
+donations,PROJECT ID,75840,0,539,1.0

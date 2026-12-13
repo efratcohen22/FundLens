@@ -1,0 +1,139 @@
+{
+  "name": "FundLensTheme",
+  "dataColors": [
+    "#008E7F",
+    "#3F63B5",
+    "#C77F12",
+    "#7A8797",
+    "#7C4F9E",
+    "#B5483A",
+    "#4F7D3B",
+    "#33506B"
+  ],
+  "good": "#1E7F4F",
+  "neutral": "#C77F12",
+  "bad": "#B3372B",
+  "maximum": "#008E7F",
+  "center": "#8CCBC4",
+  "minimum": "#E3F2F0",
+  "null": "#F0F2F4",
+  "background": "#FFFFFF",
+  "foreground": "#14233B",
+  "backgroundLight": "#F6F8F8",
+  "foregroundNeutralSecondary": "#5B6B82",
+  "backgroundNeutral": "#DDE3EA",
+  "tableAccent": "#008E7F",
+  "textClasses": {
+    "callout": {
+      "fontSize": 22,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14233B"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14233B"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14233B"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#5B6B82"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DDE3EA"
+              }
+            },
+            "radius": 4
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#14233B"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI Semibold",
+            "titleWrap": true
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "gridlineShow": false,
+            "showAxisTitle": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#EBEFF3"
+              }
+            },
+            "showAxisTitle": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F6F8F8"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F6F8F8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
